@@ -14,6 +14,7 @@ import com.lowagie.text.Phrase;
 import com.lowagie.text.Rectangle;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
+
 import org.displaytag.render.ItextTableWriter.ItextDecorator;
 
 /**
@@ -21,8 +22,7 @@ import org.displaytag.render.ItextTableWriter.ItextDecorator;
  *
  * @see org.displaytag.render.ItextTableWriter
  */
-public class ItextTotalWrapper extends TotalWrapperTemplate
-        implements ItextDecorator {
+public class ItextTotalWrapper extends TotalWrapperTemplate implements ItextDecorator {
 
     /**
      * The iText table in which the totals are rendered.

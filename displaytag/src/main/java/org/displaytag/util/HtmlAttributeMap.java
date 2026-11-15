@@ -9,8 +9,8 @@ package org.displaytag.util;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Set;
 import java.util.Map.Entry;
+import java.util.Set;
 
 /**
  * Extends Map providing only a different toString() method which can be used in printing attributes inside an html tag.

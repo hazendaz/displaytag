@@ -166,25 +166,23 @@ public final class HtmlTagUtil {
                 if (Character.isWhitespace(c)) {
                     count++;
                 }
-            } else {
                 // handle entities
-                if (c == '&') {
-                    entityChars = 1;
-                } else if (entityChars == 0) {
+            } else if (c == '&') {
+                entityChars = 1;
+            } else if (entityChars == 0) {
+                count++;
+            } else {
+                // end entity
+                if (entityChars > 0 && c == ';') {
+                    entityChars = 0;
                     count++;
                 } else {
-                    // end entity
-                    if (entityChars > 0 && c == ';') {
-                        entityChars = 0;
-                        count++;
-                    } else {
-                        entityChars++;
-                    }
-                    if (entityChars > 5) {
-                        // assume an unescaped & if entity doesn't close after max 5 chars
-                        count += entityChars;
-                        entityChars = 0;
-                    }
+                    entityChars++;
+                }
+                if (entityChars > 5) {
+                    // assume an unescaped & if entity doesn't close after max 5 chars
+                    count += entityChars;
+                    entityChars = 0;
                 }
             }
 
