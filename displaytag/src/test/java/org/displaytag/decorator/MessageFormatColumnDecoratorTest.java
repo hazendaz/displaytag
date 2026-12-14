@@ -19,6 +19,12 @@ import org.junit.jupiter.api.Test;
 class MessageFormatColumnDecoratorTest {
 
     /**
+     * Instantiates a new message format column decorator test.
+     */
+    MessageFormatColumnDecoratorTest() {
+    }
+
+    /**
      * Test with <code>day is {0, date, EEEE}</code>.
      */
     @Test

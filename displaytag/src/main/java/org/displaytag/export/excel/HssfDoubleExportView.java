@@ -25,6 +25,12 @@ import org.displaytag.render.HssfTableWriter;
 public class HssfDoubleExportView extends DefaultHssfExportView {
 
     /**
+     * Instantiates a new hssf double export view.
+     */
+    public HssfDoubleExportView() {
+    }
+
+    /**
      * Do export.
      *
      * @param out

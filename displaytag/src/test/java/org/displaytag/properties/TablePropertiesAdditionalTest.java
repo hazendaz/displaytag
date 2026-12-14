@@ -22,6 +22,18 @@ import org.junit.jupiter.api.Test;
  */
 class TablePropertiesAdditionalTest {
 
+    /**
+     * Instantiates a new table properties additional test.
+     */
+    TablePropertiesAdditionalTest() {
+    }
+
+    /**
+     * Test default fallback getters and boolean branches.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testDefaultFallbackGettersAndBooleanBranches() throws Exception {
         TableProperties.clearProperties();
@@ -67,6 +79,9 @@ class TablePropertiesAdditionalTest {
         Assertions.assertTrue(properties.getAddExportBannerBottom());
     }
 
+    /**
+     * Test factory and comparator loading branches.
+     */
     @Test
     void testFactoryAndComparatorLoadingBranches() {
         TableProperties.clearProperties();
@@ -95,6 +110,12 @@ class TablePropertiesAdditionalTest {
         Assertions.assertTrue(provider instanceof TestResourceProvider);
     }
 
+    /**
+     * Test fallback factories and provider when not configured.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testFallbackFactoriesAndProviderWhenNotConfigured() throws Exception {
         TableProperties.clearProperties();
@@ -113,6 +134,9 @@ class TablePropertiesAdditionalTest {
         Assertions.assertNotNull(properties.geResourceProvider());
     }
 
+    /**
+     * Test invalid class and invalid numeric configuration branches.
+     */
     @Test
     void testInvalidClassAndInvalidNumericConfigurationBranches() {
         TableProperties.clearProperties();
@@ -130,6 +154,17 @@ class TablePropertiesAdditionalTest {
         Assertions.assertEquals(8, properties.getPagingGroupSize());
     }
 
+    /**
+     * Remove property.
+     *
+     * @param properties
+     *            the properties
+     * @param key
+     *            the key
+     *
+     * @throws Exception
+     *             the exception
+     */
     private static void removeProperty(final TableProperties properties, final String key) throws Exception {
         final Field field = TableProperties.class.getDeclaredField("properties");
         field.setAccessible(true);
@@ -137,23 +172,56 @@ class TablePropertiesAdditionalTest {
         raw.remove(key);
     }
 
+    /**
+     * The Class InvalidClass.
+     */
     public static class InvalidClass {
+
+        /**
+         * Instantiates a new invalid class.
+         */
+        public InvalidClass() {
+        }
     }
 
+    /**
+     * The Class TestRequestHelperFactory.
+     */
     public static class TestRequestHelperFactory extends org.displaytag.util.DefaultRequestHelperFactory {
     }
 
+    /**
+     * The Class TestDecoratorFactory.
+     */
     public static class TestDecoratorFactory extends org.displaytag.decorator.DefaultDecoratorFactory {
     }
 
+    /**
+     * The Class TestComparator.
+     */
     public static class TestComparator implements Comparator<Object> {
+        /**
+         * Instantiates a new test comparator.
+         */
+        public TestComparator() {
+        }
+
         @Override
         public int compare(final Object left, final Object right) {
             return String.valueOf(left).compareTo(String.valueOf(right));
         }
     }
 
+    /**
+     * The Class TestResourceProvider.
+     */
     public static class TestResourceProvider implements I18nResourceProvider {
+        /**
+         * Instantiates a new test resource provider.
+         */
+        public TestResourceProvider() {
+        }
+
         @Override
         public String getResource(final String resourceKey, final String defaultValue,
                 final jakarta.servlet.jsp.tagext.Tag tag, final jakarta.servlet.jsp.PageContext pageContext) {

@@ -27,6 +27,12 @@ public class LongDateWrapper implements DisplaytagColumnDecorator {
     private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss"); //$NON-NLS-1$
 
     /**
+     * Instantiates a new long date wrapper.
+     */
+    public LongDateWrapper() {
+    }
+
+    /**
      * transform the given object into a String representation. The object is supposed to be a date.
      *
      * @see org.displaytag.decorator.DisplaytagColumnDecorator#decorate(Object, PageContext, MediaTypeEnum)

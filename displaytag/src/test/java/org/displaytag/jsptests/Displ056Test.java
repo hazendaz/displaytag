@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class Displ056Test extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ056 test.
+     */
+    Displ056Test() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class ExternalSortTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new external sort test.
+     */
+    ExternalSortTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

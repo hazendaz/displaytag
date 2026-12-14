@@ -304,6 +304,12 @@ public class TableTag extends HtmlTableTag {
     private String totalerName;
 
     /**
+     * Instantiates a new table tag.
+     */
+    public TableTag() {
+    }
+
+    /**
      * Is this the last iteration?.
      *
      * @return boolean <code>true</code> if this is the last iteration

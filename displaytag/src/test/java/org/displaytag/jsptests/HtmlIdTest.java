@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class HtmlIdTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new html id test.
+     */
+    HtmlIdTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

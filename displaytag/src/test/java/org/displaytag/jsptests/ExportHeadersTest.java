@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class ExportHeadersTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export headers test.
+     */
+    ExportHeadersTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

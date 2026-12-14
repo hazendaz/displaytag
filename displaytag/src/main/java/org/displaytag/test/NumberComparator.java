@@ -16,6 +16,12 @@ import org.apache.commons.beanutils2.ConvertUtils;
 public class NumberComparator implements Comparator<Object> {
 
     /**
+     * Instantiates a new number comparator.
+     */
+    public NumberComparator() {
+    }
+
+    /**
      * Compare.
      *
      * @param obj1

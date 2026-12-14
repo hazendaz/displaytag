@@ -54,6 +54,12 @@ abstract class Decorator {
     protected TableModel tableModel;
 
     /**
+     * Instantiates a new decorator.
+     */
+    Decorator() {
+    }
+
+    /**
      * Initialize the TableTecorator instance.
      *
      * @param pageContext

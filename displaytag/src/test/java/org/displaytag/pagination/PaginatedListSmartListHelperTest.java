@@ -20,6 +20,15 @@ import org.junit.jupiter.api.Test;
  */
 class PaginatedListSmartListHelperTest {
 
+    /**
+     * Instantiates a new paginated list smart list helper test.
+     */
+    PaginatedListSmartListHelperTest() {
+    }
+
+    /**
+     * Test indexes and list access.
+     */
     @Test
     void testIndexesAndListAccess() {
         final ExposedHelper helper = new ExposedHelper(
@@ -34,6 +43,9 @@ class PaginatedListSmartListHelperTest {
         Assertions.assertEquals(3, helper.listFor(2).size());
     }
 
+    /**
+     * Test page navigation and search summary branches.
+     */
     @Test
     void testPageNavigationAndSearchSummaryBranches() {
         final TableProperties properties = TableProperties.getInstance(null);
@@ -58,30 +70,81 @@ class PaginatedListSmartListHelperTest {
         Assertions.assertTrue(some.toString().contains("paginatedList"));
     }
 
+    /**
+     * The Class ExposedHelper.
+     */
     private static final class ExposedHelper extends PaginatedListSmartListHelper {
+        /**
+         * Instantiates a new exposed helper.
+         *
+         * @param paginatedList
+         *            the paginated list
+         * @param tableProperties
+         *            the table properties
+         */
         private ExposedHelper(final PaginatedList<Row> paginatedList, final TableProperties tableProperties) {
             super(paginatedList, tableProperties);
         }
 
+        /**
+         * Last index current.
+         *
+         * @return the int
+         */
         private int lastIndexCurrent() {
             return this.getLastIndexForCurrentPage();
         }
 
+        /**
+         * Last index for.
+         *
+         * @param pageNumber
+         *            the page number
+         *
+         * @return the int
+         */
         private int lastIndexFor(final int pageNumber) {
             return this.getLastIndexForPage(pageNumber);
         }
 
+        /**
+         * List for.
+         *
+         * @param pageNumber
+         *            the page number
+         *
+         * @return the list
+         */
         private List<Row> listFor(final int pageNumber) {
             return this.getListForPage(pageNumber);
         }
     }
 
+    /**
+     * The Class TestPaginatedList.
+     */
     private static final class TestPaginatedList implements PaginatedList<Row> {
+        /** The page number. */
         private final int pageNumber;
+        /** The per page. */
         private final int perPage;
+        /** The full size. */
         private final int fullSize;
+        /** The list. */
         private final List<Row> list;
 
+        /**
+         * Instantiates a new test paginated list.
+         *
+         * @param pageNumber
+         *            the page number
+         * @param perPage
+         *            the per page
+         * @param fullSize
+         *            the full size
+         * @param list
+         *            the list
+         */
         private TestPaginatedList(final int pageNumber, final int perPage, final int fullSize, final List<Row> list) {
             this.pageNumber = pageNumber;
             this.perPage = perPage;

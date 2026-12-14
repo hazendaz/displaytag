@@ -76,6 +76,12 @@ public class MockFilterSupport extends HttpServlet {
     public static class MockFilterChain implements FilterChain {
 
         /**
+         * Instantiates a new mock filter chain.
+         */
+        public MockFilterChain() {
+        }
+
+        /**
          * Do filter.
          *
          * @param request

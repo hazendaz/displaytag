@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 public abstract class AbstractTitleKeyTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new abstract title key test.
+     */
+    public AbstractTitleKeyTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

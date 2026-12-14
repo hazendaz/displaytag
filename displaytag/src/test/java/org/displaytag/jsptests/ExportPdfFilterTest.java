@@ -27,6 +27,12 @@ import org.junit.jupiter.api.Test;
 class ExportPdfFilterTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export pdf filter test.
+     */
+    ExportPdfFilterTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

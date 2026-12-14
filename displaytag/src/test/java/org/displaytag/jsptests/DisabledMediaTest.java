@@ -20,6 +20,12 @@ import org.junit.jupiter.api.Test;
 class DisabledMediaTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new disabled media test.
+     */
+    DisabledMediaTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

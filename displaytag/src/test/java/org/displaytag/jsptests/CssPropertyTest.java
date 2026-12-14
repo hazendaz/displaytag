@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class CssPropertyTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new css property test.
+     */
+    CssPropertyTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

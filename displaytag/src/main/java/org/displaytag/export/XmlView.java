@@ -14,6 +14,12 @@ import org.apache.commons.text.StringEscapeUtils;
 public class XmlView extends BaseExportView {
 
     /**
+     * Instantiates a new xml view.
+     */
+    public XmlView() {
+    }
+
+    /**
      * Gets the row start.
      *
      * @return the row start

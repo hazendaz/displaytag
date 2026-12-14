@@ -25,6 +25,12 @@ import org.junit.jupiter.api.Test;
 class ExportUTF8Test extends DisplaytagCase {
 
     /**
+     * Instantiates a new export utf8 test.
+     */
+    ExportUTF8Test() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

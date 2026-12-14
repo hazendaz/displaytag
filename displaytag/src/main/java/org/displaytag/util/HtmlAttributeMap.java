@@ -38,6 +38,12 @@ public class HtmlAttributeMap extends HashMap<String, Object> {
     private static final char SPACE = ' ';
 
     /**
+     * Instantiates a new html attribute map.
+     */
+    public HtmlAttributeMap() {
+    }
+
+    /**
      * toString method: returns attributes in the format: attributename="attributevalue" attr2="attrValue2" ...
      *
      * @return String representation of the HtmlAttributeMap

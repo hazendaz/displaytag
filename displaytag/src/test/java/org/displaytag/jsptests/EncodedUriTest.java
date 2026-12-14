@@ -25,6 +25,12 @@ import org.junit.jupiter.api.Test;
 class EncodedUriTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new encoded uri test.
+     */
+    EncodedUriTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

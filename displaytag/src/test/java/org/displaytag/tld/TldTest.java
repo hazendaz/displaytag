@@ -44,6 +44,12 @@ class TldTest {
     private static Logger log = LoggerFactory.getLogger(TldTest.class);
 
     /**
+     * Instantiates a new tld test.
+     */
+    TldTest() {
+    }
+
+    /**
      * Check displaytag 1.2 dtd.
      *
      * @throws Exception
@@ -253,6 +259,12 @@ class TldTest {
     public static class ClasspathEntityResolver implements EntityResolver {
 
         /**
+         * Instantiates a new classpath entity resolver.
+         */
+        public ClasspathEntityResolver() {
+        }
+
+        /**
          * Resolve entity.
          *
          * @param publicID
@@ -313,6 +325,12 @@ class TldTest {
          * Atttribute type (can be null).
          */
         private String attributeType;
+
+        /**
+         * Instantiates a new tag attribute.
+         */
+        public TagAttribute() {
+        }
 
         /**
          * Gets the attribute name.

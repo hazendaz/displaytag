@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class TitleKeyJstlFmtBundleTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new title key jstl fmt bundle test.
+     */
+    TitleKeyJstlFmtBundleTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

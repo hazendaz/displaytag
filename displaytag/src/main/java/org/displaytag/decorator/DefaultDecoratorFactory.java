@@ -21,6 +21,12 @@ import org.displaytag.util.ReflectHelper;
 public class DefaultDecoratorFactory implements DecoratorFactory {
 
     /**
+     * Instantiates a new default decorator factory.
+     */
+    public DefaultDecoratorFactory() {
+    }
+
+    /**
      * <p>
      * If the user has specified a decorator, then this method takes care of creating the decorator (and checking to
      * make sure it is a subclass of the TableDecorator object). If there are any problems loading the decorator then

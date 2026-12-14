@@ -18,6 +18,18 @@ import org.springframework.mock.web.MockHttpServletResponse;
  */
 class BufferedResponseWrapper13ImplTest {
 
+    /**
+     * Instantiates a new buffered response wrapper13 impl test.
+     */
+    BufferedResponseWrapper13ImplTest() {
+    }
+
+    /**
+     * Test content type encoding and buffered writers.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testContentTypeEncodingAndBufferedWriters() throws Exception {
         final MockHttpServletResponse response = new MockHttpServletResponse();
@@ -36,6 +48,12 @@ class BufferedResponseWrapper13ImplTest {
         Assertions.assertTrue(wrapper.getContentAsString().contains("hello"));
     }
 
+    /**
+     * Test state switch and header filtering.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testStateSwitchAndHeaderFiltering() throws Exception {
         final MockHttpServletResponse response = new MockHttpServletResponse();

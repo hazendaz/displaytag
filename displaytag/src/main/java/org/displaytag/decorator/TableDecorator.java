@@ -32,6 +32,12 @@ public abstract class TableDecorator extends Decorator {
     private int listIndex = -1;
 
     /**
+     * Instantiates a new table decorator.
+     */
+    public TableDecorator() {
+    }
+
+    /**
      * Return the index in the displayed list.
      *
      * @return int index in the displayed list

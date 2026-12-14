@@ -16,6 +16,12 @@ import jakarta.servlet.jsp.PageContext;
 public class DefaultRequestHelperFactory implements RequestHelperFactory {
 
     /**
+     * Instantiates a new default request helper factory.
+     */
+    public DefaultRequestHelperFactory() {
+    }
+
+    /**
      * Gets the request helper instance.
      *
      * @param pageContext

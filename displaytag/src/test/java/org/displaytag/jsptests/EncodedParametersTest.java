@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class EncodedParametersTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new encoded parameters test.
+     */
+    EncodedParametersTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

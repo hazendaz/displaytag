@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 public class TitleKeyJstlFmtBundlePrefixTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new title key jstl fmt bundle prefix test.
+     */
+    public TitleKeyJstlFmtBundlePrefixTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

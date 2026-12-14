@@ -48,6 +48,12 @@ public abstract class DisplaytagCase {
     protected ServletRunner runner;
 
     /**
+     * Instantiates a new displaytag case.
+     */
+    public DisplaytagCase() {
+    }
+
+    /**
      * Runs the test.
      *
      * @throws Exception

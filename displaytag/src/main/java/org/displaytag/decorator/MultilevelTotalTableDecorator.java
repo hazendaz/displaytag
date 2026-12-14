@@ -109,6 +109,12 @@ public class MultilevelTotalTableDecorator extends TableDecorator {
     private final List<String> headerRows = new ArrayList<>(5);
 
     /**
+     * Instantiates a new multilevel total table decorator.
+     */
+    public MultilevelTotalTableDecorator() {
+    }
+
+    /**
      * Inits the.
      *
      * @param context

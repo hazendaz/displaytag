@@ -16,6 +16,12 @@ import org.displaytag.localization.LocaleResolver;
 public class TitleKeyJstlTest extends AbstractTitleKeyTest {
 
     /**
+     * Instantiates a new title key jstl test.
+     */
+    public TitleKeyJstlTest() {
+    }
+
+    /**
      * Gets the expected suffix.
      *
      * @return the expected suffix

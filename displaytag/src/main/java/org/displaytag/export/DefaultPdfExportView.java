@@ -24,6 +24,12 @@ import java.io.OutputStream;
 public class DefaultPdfExportView extends DefaultItextExportView {
 
     /**
+     * Instantiates a new default pdf export view.
+     */
+    public DefaultPdfExportView() {
+    }
+
+    /**
      * Gets the mime type.
      *
      * @return "application/pdf"

@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class ExcludedParamsStarTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new excluded params star test.
+     */
+    ExcludedParamsStarTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

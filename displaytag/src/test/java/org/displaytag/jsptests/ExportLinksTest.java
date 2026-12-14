@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class ExportLinksTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export links test.
+     */
+    ExportLinksTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

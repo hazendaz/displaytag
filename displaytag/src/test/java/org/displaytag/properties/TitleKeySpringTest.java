@@ -18,6 +18,12 @@ import org.springframework.web.servlet.DispatcherServlet;
 class TitleKeySpringTest extends AbstractTitleKeyTest {
 
     /**
+     * Instantiates a new title key spring test.
+     */
+    TitleKeySpringTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

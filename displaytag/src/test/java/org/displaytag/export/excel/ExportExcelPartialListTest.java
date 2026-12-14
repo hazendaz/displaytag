@@ -62,6 +62,12 @@ class ExportExcelPartialListTest {
     public static final String CONTEXT = "/context";
 
     /**
+     * Instantiates a new export excel partial list test.
+     */
+    ExportExcelPartialListTest() {
+    }
+
+    /**
      * Gets the jsp url.
      *
      * @param jsp

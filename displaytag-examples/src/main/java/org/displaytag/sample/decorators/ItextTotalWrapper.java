@@ -35,6 +35,12 @@ public class ItextTotalWrapper extends TotalWrapperTemplate implements ItextDeco
     private Font font;
 
     /**
+     * Instantiates a new itext total wrapper.
+     */
+    public ItextTotalWrapper() {
+    }
+
+    /**
      * Set the table required to render the totals line.
      *
      * @param table

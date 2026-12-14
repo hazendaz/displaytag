@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class Displ145Test extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ145 test.
+     */
+    Displ145Test() {
+    }
+
+    /**
      * 4 generated tables.
      *
      * @throws Exception

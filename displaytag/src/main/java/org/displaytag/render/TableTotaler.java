@@ -63,6 +63,12 @@ public class TableTotaler {
     public static final Integer WHOLE_TABLE = 0;
 
     /**
+     * Instantiates a new table totaler.
+     */
+    public TableTotaler() {
+    }
+
+    /**
      * Inits the.
      *
      * @param model

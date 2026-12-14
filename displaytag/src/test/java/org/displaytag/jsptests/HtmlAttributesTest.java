@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class HtmlAttributesTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new html attributes test.
+     */
+    HtmlAttributesTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

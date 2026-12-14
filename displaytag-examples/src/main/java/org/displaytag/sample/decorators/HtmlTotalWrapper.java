@@ -14,6 +14,12 @@ package org.displaytag.sample.decorators;
 public class HtmlTotalWrapper extends TotalWrapperTemplate {
 
     /**
+     * Instantiates a new html total wrapper.
+     */
+    public HtmlTotalWrapper() {
+    }
+
+    /**
      * Write the city in HTML.
      *
      * @param city

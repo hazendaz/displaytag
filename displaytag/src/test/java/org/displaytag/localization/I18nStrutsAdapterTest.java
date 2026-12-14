@@ -23,8 +23,20 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockPageContext;
 import org.springframework.mock.web.MockServletContext;
 
+/**
+ * The Class I18nStrutsAdapterTest.
+ */
 class I18nStrutsAdapterTest {
 
+    /**
+     * Instantiates a new i18n struts adapter test.
+     */
+    I18nStrutsAdapterTest() {
+    }
+
+    /**
+     * Test resolve locale from session and request.
+     */
     @Test
     void testResolveLocaleFromSessionAndRequest() {
         final I18nStrutsAdapter adapter = new I18nStrutsAdapter();
@@ -38,6 +50,9 @@ class I18nStrutsAdapterTest {
         Assertions.assertEquals(Locale.ITALIAN, adapter.resolveLocale(pageContext));
     }
 
+    /**
+     * Test get resource lookup paths and undefined fallback.
+     */
     @Test
     void testGetResourceLookupPathsAndUndefinedFallback() {
         final I18nStrutsAdapter adapter = new I18nStrutsAdapter();
@@ -63,11 +78,22 @@ class I18nStrutsAdapterTest {
         Assertions.assertNull(adapter.getResource(null, "missingDefault", null, pageContext));
     }
 
+    /**
+     * The Class TestMessageResources.
+     */
     private static class TestMessageResources extends MessageResources {
+        /** The serial version uid. */
         private static final long serialVersionUID = 1L;
 
+        /** The messages. */
         private final Map<String, String> messages = new HashMap<>();
 
+        /**
+         * Instantiates a new test message resources.
+         *
+         * @param messages
+         *            the messages
+         */
         TestMessageResources(final Map<String, String> messages) {
             super(null, "test");
             this.messages.putAll(messages);
@@ -79,9 +105,19 @@ class I18nStrutsAdapterTest {
         }
     }
 
+    /**
+     * The Class ModuleConfigHandler.
+     */
     private static class ModuleConfigHandler implements InvocationHandler {
+        /** The prefix. */
         private final String prefix;
 
+        /**
+         * Instantiates a new module config handler.
+         *
+         * @param prefix
+         *            the prefix
+         */
         ModuleConfigHandler(final String prefix) {
             this.prefix = prefix;
         }

@@ -17,6 +17,12 @@ import org.displaytag.properties.MediaTypeEnum;
 public class NoDecorationColumnDecorator implements DisplaytagColumnDecorator {
 
     /**
+     * Instantiates a new no decoration column decorator.
+     */
+    public NoDecorationColumnDecorator() {
+    }
+
+    /**
      * Decorate.
      *
      * @param columnValue

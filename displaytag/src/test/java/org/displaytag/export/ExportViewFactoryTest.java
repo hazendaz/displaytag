@@ -20,6 +20,18 @@ import org.junit.jupiter.api.Test;
  */
 class ExportViewFactoryTest {
 
+    /**
+     * Instantiates a new export view factory test.
+     */
+    ExportViewFactoryTest() {
+    }
+
+    /**
+     * Test register and get view paths.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testRegisterAndGetViewPaths() throws Exception {
         resetSingleton();
@@ -36,6 +48,12 @@ class ExportViewFactoryTest {
         Assertions.assertEquals("test/type", view.getMimeType());
     }
 
+    /**
+     * Test get view wraps instantiation failure.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testGetViewWrapsInstantiationFailure() throws Exception {
         resetSingleton();
@@ -51,12 +69,21 @@ class ExportViewFactoryTest {
         FlakyExportView.failOnConstruct = false;
     }
 
+    /**
+     * Reset singleton.
+     *
+     * @throws Exception
+     *             the exception
+     */
     private static void resetSingleton() throws Exception {
         final Field field = ExportViewFactory.class.getDeclaredField("instance");
         field.setAccessible(true);
         field.set(null, null);
     }
 
+    /**
+     * The Class TestExportView.
+     */
     public static class TestExportView extends BaseExportView {
         @Override
         public String getMimeType() {
@@ -84,9 +111,16 @@ class ExportViewFactoryTest {
         }
     }
 
+    /**
+     * The Class FlakyExportView.
+     */
     public static class FlakyExportView extends BaseExportView {
+        /** The fail on construct. */
         private static boolean failOnConstruct;
 
+        /**
+         * Instantiates a new flaky export view.
+         */
         public FlakyExportView() {
             if (failOnConstruct) {
                 throw new IllegalStateException("boom");
@@ -119,7 +153,13 @@ class ExportViewFactoryTest {
         }
     }
 
+    /**
+     * The Class PrivateCtorExportView.
+     */
     public static class PrivateCtorExportView extends BaseExportView {
+        /**
+         * Instantiates a new private ctor export view.
+         */
         private PrivateCtorExportView() {
         }
 
@@ -149,6 +189,9 @@ class ExportViewFactoryTest {
         }
     }
 
+    /**
+     * The Class AbstractTestExportView.
+     */
     public abstract static class AbstractTestExportView extends BaseExportView {
     }
 }

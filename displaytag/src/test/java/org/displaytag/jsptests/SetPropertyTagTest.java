@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class SetPropertyTagTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new set property tag test.
+     */
+    SetPropertyTagTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

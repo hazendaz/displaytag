@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class PaginationGroupingPageTwoTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new pagination grouping page two test.
+     */
+    PaginationGroupingPageTwoTest() {
+    }
+
+    /**
      * Do test.
      *
      * @throws Exception

@@ -15,6 +15,12 @@ import org.junit.jupiter.api.Test;
 class AutolinkColumnDecoratorTest {
 
     /**
+     * Instantiates a new autolink column decorator test.
+     */
+    AutolinkColumnDecoratorTest() {
+    }
+
+    /**
      * Test for [952129] column:autolink throwing exception.
      */
     @Test

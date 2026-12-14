@@ -59,6 +59,12 @@ class ExportExcelTest {
     public static final String CONTEXT = "/context";
 
     /**
+     * Instantiates a new export excel test.
+     */
+    ExportExcelTest() {
+    }
+
+    /**
      * Gets the jsp url.
      *
      * @param jsp

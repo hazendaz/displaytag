@@ -35,6 +35,12 @@ public class KnownTypes {
     public static final Long LONG_VALUE = Long.valueOf(123456);
 
     /**
+     * Instantiates a new known types.
+     */
+    public KnownTypes() {
+    }
+
+    /**
      * getter for the <code>TIME_PROPERTY</code> property.
      *
      * @return <code>TIME_VALUE</code>

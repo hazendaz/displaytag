@@ -62,6 +62,12 @@ class ExportExcelHssfTest {
     public static final String CONTEXT = "/context";
 
     /**
+     * Instantiates a new export excel hssf test.
+     */
+    ExportExcelHssfTest() {
+    }
+
+    /**
      * Gets the jsp url.
      *
      * @param jsp

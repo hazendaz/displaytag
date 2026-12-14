@@ -35,6 +35,12 @@ public class I18nSpringAdapter implements LocaleResolver, I18nResourceProvider {
     private static Logger log = LoggerFactory.getLogger(I18nSpringAdapter.class);
 
     /**
+     * Instantiates a new i18n spring adapter.
+     */
+    public I18nSpringAdapter() {
+    }
+
+    /**
      * Resolve locale.
      *
      * @param pageContext

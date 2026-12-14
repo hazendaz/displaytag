@@ -17,6 +17,12 @@ import org.displaytag.properties.MediaTypeEnum;
 public class PageContextPrefixColumnDecorator implements DisplaytagColumnDecorator {
 
     /**
+     * Instantiates a new page context prefix column decorator.
+     */
+    public PageContextPrefixColumnDecorator() {
+    }
+
+    /**
      * Decorate.
      *
      * @param columnValue

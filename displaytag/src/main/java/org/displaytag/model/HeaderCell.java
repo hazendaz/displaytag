@@ -121,6 +121,12 @@ public class HeaderCell {
     private Comparator<Object> comparator;
 
     /**
+     * Instantiates a new header cell.
+     */
+    public HeaderCell() {
+    }
+
+    /**
      * getter for the grouping index.
      *
      * @return 0 if the column is not grouped or the grouping order

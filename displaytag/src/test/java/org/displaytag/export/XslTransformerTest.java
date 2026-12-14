@@ -137,4 +137,10 @@ class XslTransformerTest {
             + "            <subtotal-cell text-align=\"right\">23</subtotal-cell>\n"
             + "            <subtotal-cell></subtotal-cell>\n" + "        </subtotal>\n" + "\n" + "        </subgroup>\n"
             + "\n" + "    </data>\n" + "</table>";
+
+    /**
+     * Instantiates a new xsl transformer test.
+     */
+    XslTransformerTest() {
+    }
 }

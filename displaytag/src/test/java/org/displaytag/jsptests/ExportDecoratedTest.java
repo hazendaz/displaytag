@@ -26,6 +26,12 @@ import org.junit.jupiter.api.Test;
 class ExportDecoratedTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export decorated test.
+     */
+    ExportDecoratedTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

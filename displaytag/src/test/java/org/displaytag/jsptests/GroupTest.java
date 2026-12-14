@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class GroupTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new group test.
+     */
+    GroupTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

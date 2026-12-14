@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class ExportFilterErrorTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export filter error test.
+     */
+    ExportFilterErrorTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

@@ -81,6 +81,12 @@ public class ResponseOverrideFilter implements Filter {
     private boolean buffer = true;
 
     /**
+     * Instantiates a new response override filter.
+     */
+    public ResponseOverrideFilter() {
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

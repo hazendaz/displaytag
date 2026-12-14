@@ -25,6 +25,12 @@ import org.junit.jupiter.api.Test;
 class TableDecoratorPaginationTest {
 
     /**
+     * Instantiates a new table decorator pagination test.
+     */
+    TableDecoratorPaginationTest() {
+    }
+
+    /**
      * Test single page.
      */
     @Test

@@ -31,6 +31,12 @@ public class HssfTotalWrapper extends TotalWrapperTemplate implements DecoratesH
     /** The col num. */
     private int colNum;
 
+    /**
+     * Instantiates a new hssf total wrapper.
+     */
+    public HssfTotalWrapper() {
+    }
+
     @Override
     protected void writeCityTotal(final String city, final double total) {
         this.writeTotal(city, total);

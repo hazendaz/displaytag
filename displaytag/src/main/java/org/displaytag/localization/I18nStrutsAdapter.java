@@ -29,6 +29,12 @@ public class I18nStrutsAdapter implements I18nResourceProvider, LocaleResolver {
     public static final String UNDEFINED_KEY = "???"; //$NON-NLS-1$
 
     /**
+     * Instantiates a new i18n struts adapter.
+     */
+    public I18nStrutsAdapter() {
+    }
+
+    /**
      * @see LocaleResolver#resolveLocale(PageContext)
      */
     @Override

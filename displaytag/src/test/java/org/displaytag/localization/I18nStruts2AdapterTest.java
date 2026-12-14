@@ -26,8 +26,20 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockPageContext;
 import org.springframework.mock.web.MockServletContext;
 
+/**
+ * The Class I18nStruts2AdapterTest.
+ */
 class I18nStruts2AdapterTest {
 
+    /**
+     * Instantiates a new i18n struts2 adapter test.
+     */
+    I18nStruts2AdapterTest() {
+    }
+
+    /**
+     * Test resolve locale from locale provider and fallback.
+     */
     @Test
     void testResolveLocaleFromLocaleProviderAndFallback() {
         final I18nStruts2Adapter adapter = new I18nStruts2Adapter();
@@ -64,6 +76,9 @@ class I18nStruts2AdapterTest {
         }
     }
 
+    /**
+     * Test get resource from text provider and undefined fallback.
+     */
     @Test
     void testGetResourceFromTextProviderAndUndefinedFallback() {
         final I18nStruts2Adapter adapter = new I18nStruts2Adapter();
@@ -89,7 +104,16 @@ class I18nStruts2AdapterTest {
         }
     }
 
+    /**
+     * The Class TextProviderHandler.
+     */
     private static class TextProviderHandler implements InvocationHandler {
+        /**
+         * Instantiates a new text provider handler.
+         */
+        private TextProviderHandler() {
+        }
+
         @Override
         public Object invoke(final Object proxy, final java.lang.reflect.Method method, final Object[] args) {
             if ("getText".equals(method.getName()) && args != null && args.length >= 1 && args[0] instanceof String) {
@@ -106,15 +130,33 @@ class I18nStruts2AdapterTest {
         }
     }
 
+    /**
+     * The Class SimpleValueStack.
+     */
     private static class SimpleValueStack implements ValueStack {
+        /** The root. */
         private final CompoundRoot root;
+        /** The context. */
         private final Map<String, Object> context = new HashMap<>();
+        /** The action context. */
         private ActionContext actionContext;
 
+        /**
+         * Instantiates a new simple value stack.
+         *
+         * @param objects
+         *            the objects
+         */
         SimpleValueStack(final List<Object> objects) {
             this.root = new CompoundRoot(objects);
         }
 
+        /**
+         * Sets the action context.
+         *
+         * @param actionContext
+         *            the action context
+         */
         void setActionContext(final ActionContext actionContext) {
             this.actionContext = actionContext;
         }

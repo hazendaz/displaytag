@@ -29,6 +29,12 @@ import org.junit.jupiter.api.condition.OS;
 class Displ292Test extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ292 test.
+     */
+    Displ292Test() {
+    }
+
+    /**
      * Gets the mime type.
      *
      * @return the mime type

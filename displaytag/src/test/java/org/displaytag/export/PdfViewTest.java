@@ -19,8 +19,23 @@ import org.displaytag.util.HtmlAttributeMap;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+/**
+ * The Class PdfViewTest.
+ */
 class PdfViewTest {
 
+    /**
+     * Instantiates a new pdf view test.
+     */
+    PdfViewTest() {
+    }
+
+    /**
+     * Test do export generates pdf.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testDoExportGeneratesPdf() throws Exception {
         final PdfView view = new PdfView();
@@ -34,6 +49,9 @@ class PdfViewTest {
         Assertions.assertTrue(out.size() > 0);
     }
 
+    /**
+     * Test do export wraps failures.
+     */
     @Test
     void testDoExportWrapsFailures() {
         final PdfView view = new PdfView() {
@@ -50,6 +68,11 @@ class PdfViewTest {
         Assertions.assertEquals(SeverityEnum.ERROR, ex.getSeverity());
     }
 
+    /**
+     * Create model.
+     *
+     * @return the table model
+     */
     private static TableModel createModel() {
         final TableProperties properties = TableProperties.getInstance(null);
         final TableModel model = new TableModel(properties, "pdf", null);
@@ -71,19 +94,42 @@ class PdfViewTest {
         return model;
     }
 
+    /**
+     * The Class PdfBean.
+     */
     public static class PdfBean {
+        /** The first. */
         private final String first;
+        /** The second. */
         private final String second;
 
+        /**
+         * Instantiates a new pdf bean.
+         *
+         * @param first
+         *            the first
+         * @param second
+         *            the second
+         */
         PdfBean(final String first, final String second) {
             this.first = first;
             this.second = second;
         }
 
+        /**
+         * Gets the first.
+         *
+         * @return the first
+         */
         public String getFirst() {
             return this.first;
         }
 
+        /**
+         * Gets the second.
+         *
+         * @return the second
+         */
         public String getSecond() {
             return this.second;
         }

@@ -25,6 +25,12 @@ import org.junit.jupiter.api.Test;
 class RequestUriTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new request uri test.
+     */
+    RequestUriTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

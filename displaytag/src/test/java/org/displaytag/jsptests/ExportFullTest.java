@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class ExportFullTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export full test.
+     */
+    ExportFullTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

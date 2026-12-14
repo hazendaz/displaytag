@@ -49,6 +49,12 @@ public abstract class BaseExportView implements TextExportView {
     private boolean decorated;
 
     /**
+     * Instantiates a new base export view.
+     */
+    public BaseExportView() {
+    }
+
+    /**
      * Sets the parameters.
      *
      * @param tableModel

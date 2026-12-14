@@ -39,6 +39,12 @@ public class I18nStruts2Adapter implements LocaleResolver, I18nResourceProvider 
     private static Logger log = LoggerFactory.getLogger(I18nStruts2Adapter.class);
 
     /**
+     * Instantiates a new i18n struts2 adapter.
+     */
+    public I18nStruts2Adapter() {
+    }
+
+    /**
      * Resolve locale.
      *
      * @param pageContext

@@ -18,6 +18,12 @@ import org.springframework.web.servlet.DispatcherServlet;
 class TitleKeyAutoColumnSpringTest extends AbstractTitleKeyAutoColumnTest {
 
     /**
+     * Instantiates a new title key auto column spring test.
+     */
+    TitleKeyAutoColumnSpringTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

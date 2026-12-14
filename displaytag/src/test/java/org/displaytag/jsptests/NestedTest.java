@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class NestedTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new nested test.
+     */
+    NestedTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

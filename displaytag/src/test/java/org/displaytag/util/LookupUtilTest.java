@@ -20,6 +20,18 @@ import org.springframework.mock.web.MockPageContext;
  */
 class LookupUtilTest {
 
+    /**
+     * Instantiates a new lookup util test.
+     */
+    LookupUtilTest() {
+    }
+
+    /**
+     * Test get bean value simple and nested.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testGetBeanValueSimpleAndNested() throws Exception {
         final MockPageContext pageContext = new MockPageContext();
@@ -32,6 +44,12 @@ class LookupUtilTest {
         Assertions.assertNull(LookupUtil.getBeanValue(pageContext, "missing.property", MockPageContext.PAGE_SCOPE));
     }
 
+    /**
+     * Test get bean property and get property for map and indexed values.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testGetBeanPropertyAndGetPropertyForMapAndIndexedValues() throws Exception {
         final ParentBean bean = new ParentBean(new ChildBean("x"));
@@ -48,6 +66,9 @@ class LookupUtilTest {
         Assertions.assertNull(LookupUtil.getProperty(nullMap, "child.value"));
     }
 
+    /**
+     * Test lookup failures and null checks.
+     */
     @Test
     void testLookupFailuresAndNullChecks() {
         Assertions.assertThrows(NullPointerException.class, () -> LookupUtil.getBeanProperty(null, "x"));
@@ -59,40 +80,99 @@ class LookupUtilTest {
                 () -> LookupUtil.getBeanProperty(new ParentBean(new ChildBean("x")), "missing"));
     }
 
+    /**
+     * The Class ParentBean.
+     */
     public static class ParentBean {
+        /** The child. */
         private final ChildBean child;
+        /** The list. */
         private List<String> list;
 
+        /**
+         * Instantiates a new parent bean.
+         *
+         * @param child
+         *            the child
+         */
         ParentBean(final ChildBean child) {
             this.child = child;
         }
 
+        /**
+         * Gets the child.
+         *
+         * @return the child
+         */
         public ChildBean getChild() {
             return this.child;
         }
 
+        /**
+         * Gets the list.
+         *
+         * @return the list
+         */
         public List<String> getList() {
             return this.list;
         }
 
+        /**
+         * Sets the list.
+         *
+         * @param list
+         *            the list
+         */
         public void setList(final List<String> list) {
             this.list = list;
         }
     }
 
+    /**
+     * The Class MappedBean.
+     */
     public static class MappedBean {
+        /**
+         * Instantiates a new mapped bean.
+         */
+        public MappedBean() {
+        }
+
+        /**
+         * Get mapped.
+         *
+         * @param key
+         *            the key
+         *
+         * @return the string
+         */
         public String getMapped(final String key) {
             return "m".equals(key) ? "mappedValue" : null;
         }
     }
 
+    /**
+     * The Class ChildBean.
+     */
     public static class ChildBean {
+        /** The value. */
         private final String value;
 
+        /**
+         * Instantiates a new child bean.
+         *
+         * @param value
+         *            the value
+         */
         ChildBean(final String value) {
             this.value = value;
         }
 
+        /**
+         * Gets the value.
+         *
+         * @return the value
+         */
         public String getValue() {
             return this.value;
         }
