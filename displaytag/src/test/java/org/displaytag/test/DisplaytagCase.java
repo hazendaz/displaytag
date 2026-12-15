@@ -13,6 +13,7 @@ import java.io.File;
 import java.net.URL;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.Properties;
 
 import org.apache.commons.lang3.ArrayUtils;
@@ -24,6 +25,7 @@ import org.gaul.modernizer_maven_annotations.SuppressModernizer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -46,6 +48,12 @@ public abstract class DisplaytagCase {
      * HttpUnit ServletRunner.
      */
     protected ServletRunner runner;
+
+    /**
+     * Temporary directory used by Jasper for generated JSP files.
+     */
+    @TempDir
+    private Path scratchDirectory;
 
     /**
      * Instantiates a new displaytag case.
@@ -84,7 +92,7 @@ public abstract class DisplaytagCase {
      * Sets the up.
      *
      * @throws Exception
-     *             the exception
+     *             any exception thrown during test.
      */
     @SuppressModernizer
     @BeforeEach
@@ -108,23 +116,23 @@ public abstract class DisplaytagCase {
 
         final Properties params = new Properties();
         params.put("javaEncoding", StandardCharsets.UTF_8.name());
-        params.put("scratchdir", "target");
+        params.put("scratchdir", this.scratchDirectory.toAbsolutePath().toString());
         this.runner.registerServlet("*.jsp", "org.apache.jasper.servlet.JspServlet", params);
 
         this.log.debug("ServletRunner setup OK");
-
     }
 
     /**
      * Tear down.
      *
      * @throws Exception
-     *             the exception
+     *             any exception thrown during cleanup.
      */
     @AfterEach
     public void tearDown() throws Exception {
-        // shutdown servlet engine
-        this.runner.shutDown();
+        if (this.runner != null) {
+            this.runner.shutDown();
+        }
     }
 
     /**

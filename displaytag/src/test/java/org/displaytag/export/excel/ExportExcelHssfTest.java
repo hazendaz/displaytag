@@ -12,13 +12,11 @@ import com.meterware.httpunit.WebRequest;
 import com.meterware.httpunit.WebResponse;
 import com.meterware.servletunit.ServletRunner;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.URL;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
@@ -38,6 +36,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -55,6 +54,12 @@ class ExportExcelHssfTest {
      * HttpUnit ServletRunner.
      */
     protected ServletRunner runner;
+
+    /**
+     * Jasper scratch directory.
+     */
+    @TempDir
+    private Path scratchDirectory;
 
     /**
      * Context mapped to the test application.
@@ -107,28 +112,28 @@ class ExportExcelHssfTest {
 
         final Properties params = new Properties();
         params.put("javaEncoding", StandardCharsets.UTF_8.name());
-        params.put("scratchdir", "target");
+        params.put("scratchdir", this.scratchDirectory.toAbsolutePath().toString());
         this.runner.registerServlet("*.jsp", "org.apache.jasper.servlet.JspServlet", params);
 
         this.log.debug("ServletRunner setup OK");
-
     }
 
     /**
      * Tear down.
-     *
-     * @throws Exception
-     *             e
      */
     @AfterEach
     void tearDown() throws Exception {
-        // shutdown servlet engine
-        TableProperties.clearProperties();
-        this.runner.shutDown();
+        try {
+            if (this.runner != null) {
+                this.runner.shutDown();
+            }
+        } finally {
+            TableProperties.clearProperties();
+        }
     }
 
     /**
-     * Test for content disposition and filename. jspName jsp name, with full path
+     * Test for content disposition and filename.
      *
      * @throws Exception
      *             any exception thrown during test.
@@ -136,19 +141,13 @@ class ExportExcelHssfTest {
     @Test
     void doDefaultTest() throws Exception {
         final byte[] res = this.runPage("exportExcel.jsp");
-        final Path f = Files.createTempFile("exporttest", ".xls");
-        try (OutputStream fw = Files.newOutputStream(f)) {
-            fw.write(res);
+
+        try (ByteArrayInputStream input = new ByteArrayInputStream(res);
+                Workbook wb = new HSSFWorkbook(input)) {
+            final Sheet sh = wb.getSheetAt(0);
+            Assertions.assertNotNull(sh.getRow(4), "Not all rows have been exported");
+            Assertions.assertEquals("bee", sh.getRow(4).getCell(0).getStringCellValue());
         }
-
-        final InputStream istr = Files.newInputStream(f);
-        final Workbook wb = new HSSFWorkbook(istr);
-
-        final Sheet sh = wb.getSheetAt(0);
-        Assertions.assertNotNull(sh.getRow(4), "Not all rows have been exported");
-        Assertions.assertEquals("bee", sh.getRow(4).getCell(0).getStringCellValue());
-        istr.close();
-        wb.close();
     }
 
     /**
@@ -181,10 +180,9 @@ class ExportExcelHssfTest {
         Assertions.assertEquals("application/vnd.ms-excel", response.getContentType(),
                 "Expected a different content type.");
 
-        final InputStream stream = response.getInputStream();
-        final byte[] result = new byte[9000];
-        stream.read(result);
-        return result;
+        try (var stream = response.getInputStream()) {
+            return stream.readAllBytes();
+        }
     }
 
 }

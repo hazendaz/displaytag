@@ -12,20 +12,17 @@ import com.meterware.httpunit.WebRequest;
 import com.meterware.httpunit.WebResponse;
 import com.meterware.servletunit.ServletRunner;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
-import java.io.InputStream;
-import java.io.OutputStream;
 import java.net.URL;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
 import org.apache.jasper.servlet.JasperInitializer;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Sheet;
-import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.tomcat.InstanceManager;
 import org.apache.tomcat.SimpleInstanceManager;
 import org.displaytag.export.ExportViewFactory;
@@ -38,6 +35,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -60,6 +58,12 @@ class ExportExcelPartialListTest {
      * Context mapped to the test application.
      */
     public static final String CONTEXT = "/context";
+
+    /**
+     * Temporary directory used by Jasper for generated JSP files.
+     */
+    @TempDir
+    private Path scratchDirectory;
 
     /**
      * Instantiates a new export excel partial list test.
@@ -107,11 +111,10 @@ class ExportExcelPartialListTest {
 
         final Properties params = new Properties();
         params.put("javaEncoding", StandardCharsets.UTF_8.name());
-        params.put("scratchdir", "target");
+        params.put("scratchdir", this.scratchDirectory.toAbsolutePath().toString());
         this.runner.registerServlet("*.jsp", "org.apache.jasper.servlet.JspServlet", params);
 
         this.log.debug("ServletRunner setup OK");
-
     }
 
     /**
@@ -122,13 +125,18 @@ class ExportExcelPartialListTest {
      */
     @AfterEach
     void tearDown() throws Exception {
-        // shutdown servlet engine
-        TableProperties.clearProperties();
-        this.runner.shutDown();
+        try {
+            // shutdown servlet engine
+            if (this.runner != null) {
+                this.runner.shutDown();
+            }
+        } finally {
+            TableProperties.clearProperties();
+        }
     }
 
     /**
-     * Test for content disposition and filename. jspName jsp name, with full path
+     * Test for content disposition and filename.
      *
      * @throws Exception
      *             any exception thrown during test.
@@ -136,18 +144,13 @@ class ExportExcelPartialListTest {
     @Test
     void doDefaultTest() throws Exception {
         final byte[] res = this.runPage("exportExcelPartialList.jsp");
-        final Path f = Files.createTempFile("exporttest", ".xls");
-        try (OutputStream fw = Files.newOutputStream(f)) {
-            fw.write(res);
+
+        try (var istr = new ByteArrayInputStream(res);
+                var wb = new HSSFWorkbook(istr)) {
+            final Sheet sh = wb.getSheetAt(0);
+            Assertions.assertNotNull(sh.getRow(4), "Not all rows have been exported");
+            Assertions.assertEquals("bee", sh.getRow(4).getCell(0).getStringCellValue());
         }
-
-        final InputStream istr = Files.newInputStream(f);
-        final Workbook wb = new HSSFWorkbook(istr);
-
-        final Sheet sh = wb.getSheetAt(0);
-        Assertions.assertNotNull(sh.getRow(4), "Not all rows have been exported");
-        Assertions.assertEquals("bee", sh.getRow(4).getCell(0).getStringCellValue());
-        wb.close();
     }
 
     /**
@@ -180,10 +183,8 @@ class ExportExcelPartialListTest {
         Assertions.assertEquals("application/vnd.ms-excel", response.getContentType(),
                 "Expected a different content type.");
 
-        final InputStream stream = response.getInputStream();
-        final byte[] result = new byte[9000];
-        stream.read(result);
-        return result;
+        try (var stream = response.getInputStream()) {
+            return stream.readAllBytes();
+        }
     }
-
 }
