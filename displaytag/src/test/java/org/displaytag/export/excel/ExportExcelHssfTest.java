@@ -121,7 +121,8 @@ class ExportExcelHssfTest {
     /**
      * Tear down.
      *
-     * @throws Exception the exception
+     * @throws Exception
+     *             the exception
      */
     @AfterEach
     void tearDown() throws Exception {
