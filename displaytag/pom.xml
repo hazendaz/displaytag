@@ -186,12 +186,6 @@
             <artifactId>spring-webmvc</artifactId>
             <version>7.1.0</version>
             <optional>true</optional>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.springframework</groupId>
-                    <artifactId>spring-jcl</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
         <dependency>
