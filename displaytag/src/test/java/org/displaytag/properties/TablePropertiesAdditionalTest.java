@@ -188,12 +188,24 @@ class TablePropertiesAdditionalTest {
      * The Class TestRequestHelperFactory.
      */
     public static class TestRequestHelperFactory extends org.displaytag.util.DefaultRequestHelperFactory {
+
+        /**
+         * Instantiates a new test request helper factory.
+         */
+        public TestRequestHelperFactory() {
+        }
     }
 
     /**
      * The Class TestDecoratorFactory.
      */
     public static class TestDecoratorFactory extends org.displaytag.decorator.DefaultDecoratorFactory {
+
+        /**
+         * Instantiates a new test decorator factory.
+         */
+        public TestDecoratorFactory() {
+        }
     }
 
     /**

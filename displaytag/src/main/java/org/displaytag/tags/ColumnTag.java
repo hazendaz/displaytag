@@ -217,6 +217,12 @@ public class ColumnTag extends BodyTagSupport implements MediaUtil.SupportsMedia
     private transient Object value;
 
     /**
+     * Instantiates a new column tag.
+     */
+    public ColumnTag() {
+    }
+
+    /**
      * Setter for totals.
      *
      * @param totals

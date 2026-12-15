@@ -12,6 +12,12 @@ package org.displaytag.decorator;
 public class TableDecoratorPageContext extends TableDecorator {
 
     /**
+     * Instantiates a new table decorator page context.
+     */
+    public TableDecoratorPageContext() {
+    }
+
+    /**
      * Gets the use page context.
      *
      * @return the use page context

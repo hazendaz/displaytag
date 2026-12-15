@@ -23,6 +23,12 @@ public class SimpleServletOutputStream extends ServletOutputStream {
     ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
 
     /**
+     * Instantiates a new simple servlet output stream.
+     */
+    public SimpleServletOutputStream() {
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

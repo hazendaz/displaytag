@@ -35,6 +35,12 @@ class TableWriterAdapterTest {
      */
     private static class ExposedTableWriterAdapter extends TableWriterAdapter {
         /**
+         * Instantiates a new exposed table writer adapter.
+         */
+        private ExposedTableWriterAdapter() {
+        }
+
+        /**
          * Invoke all.
          *
          * @throws Exception

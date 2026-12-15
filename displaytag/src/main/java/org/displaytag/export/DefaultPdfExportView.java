@@ -64,6 +64,12 @@ public class DefaultPdfExportView extends DefaultItextExportView {
     private static class PageNumber extends PdfPageEventHelper {
 
         /**
+         * Instantiates a new page number.
+         */
+        private PageNumber() {
+        }
+
+        /**
          * On end page.
          *
          * @param writer

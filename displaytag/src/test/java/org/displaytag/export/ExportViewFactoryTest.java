@@ -85,6 +85,12 @@ class ExportViewFactoryTest {
      * The Class TestExportView.
      */
     public static class TestExportView extends BaseExportView {
+        /**
+         * Instantiates a new test export view.
+         */
+        public TestExportView() {
+        }
+
         @Override
         public String getMimeType() {
             return "test/type";
@@ -193,5 +199,11 @@ class ExportViewFactoryTest {
      * The Class AbstractTestExportView.
      */
     public abstract static class AbstractTestExportView extends BaseExportView {
+
+        /**
+         * Instantiates a new abstract test export view.
+         */
+        public AbstractTestExportView() {
+        }
     }
 }

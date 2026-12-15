@@ -11,4 +11,10 @@ package org.displaytag.decorator;
  */
 public class NoDecorationDecorator extends TableDecorator {
 
+    /**
+     * Instantiates a new no decoration decorator.
+     */
+    public NoDecorationDecorator() {
+    }
+
 }

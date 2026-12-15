@@ -14,6 +14,12 @@ import java.util.Date;
 public class TableDecoratorDate extends TableDecorator {
 
     /**
+     * Instantiates a new table decorator date.
+     */
+    public TableDecoratorDate() {
+    }
+
+    /**
      * getter property for "decoratorDate".
      *
      * @return a fixed date

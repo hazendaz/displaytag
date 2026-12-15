@@ -23,6 +23,12 @@ public abstract class TemplateTag extends BodyTagSupport {
     private static final long serialVersionUID = 42L;
 
     /**
+     * Instantiates a new template tag.
+     */
+    public TemplateTag() {
+    }
+
+    /**
      * <p>
      * evaluate an expression in a way similar to LE in jstl.
      * </p>

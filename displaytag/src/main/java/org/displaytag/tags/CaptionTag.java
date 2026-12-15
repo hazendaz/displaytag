@@ -44,6 +44,12 @@ public class CaptionTag extends BodyTagSupport implements MediaUtil.SupportsMedi
     private transient List<MediaTypeEnum> supportedMedia;
 
     /**
+     * Instantiates a new caption tag.
+     */
+    public CaptionTag() {
+    }
+
+    /**
      * setter for the "style" html attribute.
      *
      * @param value

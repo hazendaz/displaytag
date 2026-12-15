@@ -38,6 +38,12 @@ public class SetPropertyTag extends BodyTagSupport {
     private boolean firstIteration;
 
     /**
+     * Instantiates a new set property tag.
+     */
+    public SetPropertyTag() {
+    }
+
+    /**
      * Sets the name of the property.
      *
      * @param propertyName
