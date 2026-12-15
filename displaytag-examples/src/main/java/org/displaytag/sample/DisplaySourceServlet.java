@@ -31,6 +31,12 @@ public class DisplaySourceServlet extends HttpServlet {
     private static final String EXAMPLE_FOLDER = "/"; //$NON-NLS-1$
 
     /**
+     * Instantiates a new display source servlet.
+     */
+    public DisplaySourceServlet() {
+    }
+
+    /**
      * @see jakarta.servlet.http.HttpServlet#doGet(HttpServletRequest, HttpServletResponse)
      */
     @Override

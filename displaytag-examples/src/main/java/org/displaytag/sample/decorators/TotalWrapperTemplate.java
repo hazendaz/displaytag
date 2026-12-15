@@ -35,6 +35,12 @@ public abstract class TotalWrapperTemplate extends TableDecorator {
     private StringBuilder buffer;
 
     /**
+     * Instantiates a new total wrapper template.
+     */
+    public TotalWrapperTemplate() {
+    }
+
+    /**
      * After every row completes we evaluate to see if we should be drawing a new total line and summing the results
      * from the previous group.
      *
