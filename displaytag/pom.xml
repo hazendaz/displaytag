@@ -170,18 +170,6 @@
 
         <!-- optional dependencies for LocaleResolvers -->
         <dependency>
-            <groupId>io.github.weblegacy</groupId>
-            <artifactId>struts-core</artifactId>
-            <version>1.5.0-RC2</version>
-            <optional>true</optional>
-            <exclusions>
-                <exclusion>
-                    <groupId>*</groupId>
-                    <artifactId>*</artifactId>
-                </exclusion>
-            </exclusions>
-        </dependency>
-        <dependency>
             <groupId>org.apache.struts</groupId>
             <artifactId>struts2-core</artifactId>
             <version>7.5.1</version>
