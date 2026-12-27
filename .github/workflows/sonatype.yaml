@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - javax-support
+  workflow_dispatch:
 
 permissions: read-all
 
@@ -26,7 +27,7 @@ jobs:
           distribution: temurin
           java-version: 25
       - name: Deploy to Sonatype
-        run: ./mvnw deploy --batch-mode --no-transfer-progress --settings ./.mvn/settings.xml --show-version -Dlicense.skip=true -DskipTests
+        run: ./mvnw deploy --batch-mode --no-transfer-progress --settings ./.mvn/settings.xml --show-version -Dlicense.skip=true -DskipTests -Djacoco.skip=true
         env:
           CI_DEPLOY_USERNAME: ${{ secrets.CI_DEPLOY_USERNAME }}
           CI_DEPLOY_PASSWORD: ${{ secrets.CI_DEPLOY_PASSWORD }}
