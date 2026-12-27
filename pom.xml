@@ -31,11 +31,6 @@
     <url>https://github.com/hazendaz/displaytag/</url>
     <inceptionYear>2002</inceptionYear>
 
-    <organization>
-        <name>the Displaytag team</name>
-        <url>http://sourceforge.net/projects/displaytag</url>
-    </organization>
-
     <licenses>
         <license>
             <name>MIT</name>
