@@ -29,6 +29,12 @@ public class DefaultHssfExportView implements BinaryExportView {
     protected TableModel model;
 
     /**
+     * Instantiates a new default hssf export view.
+     */
+    public DefaultHssfExportView() {
+    }
+
+    /**
      * Do export.
      *
      * @param out

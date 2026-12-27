@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class FilterTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new filter test.
+     */
+    FilterTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

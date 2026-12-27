@@ -34,6 +34,12 @@ public class TableFooterTag extends BodyTagSupport implements MediaUtil.Supports
     private transient List<MediaTypeEnum> supportedMedia;
 
     /**
+     * Instantiates a new table footer tag.
+     */
+    public TableFooterTag() {
+    }
+
+    /**
      * Do end tag.
      *
      * @return the int

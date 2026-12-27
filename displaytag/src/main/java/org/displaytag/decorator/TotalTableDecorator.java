@@ -63,6 +63,12 @@ public class TotalTableDecorator extends TableDecorator {
     private String totalLabel = "Total";
 
     /**
+     * Instantiates a new total table decorator.
+     */
+    public TotalTableDecorator() {
+    }
+
+    /**
      * Setter for <code>subtotalLabel</code>.
      *
      * @param subtotalLabel

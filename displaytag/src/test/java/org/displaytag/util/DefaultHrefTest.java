@@ -19,6 +19,12 @@ import org.junit.jupiter.api.Test;
 class DefaultHrefTest {
 
     /**
+     * Instantiates a new default href test.
+     */
+    DefaultHrefTest() {
+    }
+
+    /**
      * Test a simple URL without parameters.
      */
     @Test

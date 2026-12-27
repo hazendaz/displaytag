@@ -35,6 +35,12 @@ public abstract class TotalWrapperTemplate extends TableDecorator {
     private StringBuilder buffer;
 
     /**
+     * Instantiates a new total wrapper template.
+     */
+    public TotalWrapperTemplate() {
+    }
+
+    /**
      * After every row completes we evaluate to see if we should be drawing a new total line and summing the results
      * from the previous group.
      *
@@ -43,8 +49,8 @@ public abstract class TotalWrapperTemplate extends TableDecorator {
     @SuppressWarnings("deprecation")
     @Override
     public final String finishRow() {
-        int listindex = ((List<ReportableListObject>) getDecoratedObject()).indexOf(this.getCurrentRowObject());
-        ReportableListObject reportableObject = (ReportableListObject) this.getCurrentRowObject();
+        final int listindex = ((List<ReportableListObject>) getDecoratedObject()).indexOf(this.getCurrentRowObject());
+        final ReportableListObject reportableObject = (ReportableListObject) this.getCurrentRowObject();
         String nextCity = null;
 
         this.cityTotal += reportableObject.getAmount();

@@ -121,6 +121,12 @@ public class HeaderCell {
     private Comparator<Object> comparator;
 
     /**
+     * Instantiates a new header cell.
+     */
+    public HeaderCell() {
+    }
+
+    /**
      * getter for the grouping index.
      *
      * @return 0 if the column is not grouped or the grouping order
@@ -608,7 +614,7 @@ public class HeaderCell {
             try {
                 final Object val = column.getValue(false);
                 this.addToTotal(val);
-            } catch (ObjectLookupException | DecoratorException e) {
+            } catch (final ObjectLookupException | DecoratorException e) {
                 throw new RuntimeException(e);
             }
         }

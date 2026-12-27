@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class PaginationLinksTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new pagination links test.
+     */
+    PaginationLinksTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

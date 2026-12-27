@@ -30,6 +30,12 @@ public class DateColumnDecorator implements DisplaytagColumnDecorator {
     DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH);
 
     /**
+     * Instantiates a new date column decorator.
+     */
+    public DateColumnDecorator() {
+    }
+
+    /**
      * Decorate.
      *
      * @param columnValue

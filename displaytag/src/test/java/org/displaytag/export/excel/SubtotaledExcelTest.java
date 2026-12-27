@@ -33,6 +33,12 @@ import org.junit.jupiter.api.Test;
 class SubtotaledExcelTest {
 
     /**
+     * Instantiates a new subtotaled excel test.
+     */
+    SubtotaledExcelTest() {
+    }
+
+    /**
      * Gets the model.
      *
      * @return the model

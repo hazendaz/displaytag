@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class ColumnBodyTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new column body test.
+     */
+    ColumnBodyTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

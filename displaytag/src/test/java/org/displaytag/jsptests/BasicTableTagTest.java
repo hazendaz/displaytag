@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class BasicTableTagTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new basic table tag test.
+     */
+    BasicTableTagTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

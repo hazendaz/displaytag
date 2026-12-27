@@ -72,6 +72,12 @@ public abstract class TableWriterTemplate {
     int lowestStartedGroup;
 
     /**
+     * Instantiates a new table writer template.
+     */
+    public TableWriterTemplate() {
+    }
+
+    /**
      * Given a table model, this method creates a table, sorting and grouping it per its configuration, while delegating
      * where and how it writes the table to subclass objects. (Background: This method refactors
      * TableTagData.writeHTMLData method. See above.)

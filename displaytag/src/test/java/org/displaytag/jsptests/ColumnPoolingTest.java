@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class ColumnPoolingTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new column pooling test.
+     */
+    ColumnPoolingTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

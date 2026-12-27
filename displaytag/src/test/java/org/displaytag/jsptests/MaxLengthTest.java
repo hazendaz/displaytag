@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class MaxLengthTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new max length test.
+     */
+    MaxLengthTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

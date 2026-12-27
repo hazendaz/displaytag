@@ -16,6 +16,12 @@ import java.util.List;
 public class ShuffledNumberedList {
 
     /**
+     * Instantiates a new shuffled numbered list.
+     */
+    public ShuffledNumberedList() {
+    }
+
+    /**
      * Returns an iterator on a list made of 4 unordered NumberedItems objects.
      *
      * @return iterator on a list made of 4 unordered NumberedItems objects

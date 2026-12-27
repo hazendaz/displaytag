@@ -24,6 +24,12 @@ import java.io.OutputStream;
 public class DefaultPdfExportView extends DefaultItextExportView {
 
     /**
+     * Instantiates a new default pdf export view.
+     */
+    public DefaultPdfExportView() {
+    }
+
+    /**
      * Gets the mime type.
      *
      * @return "application/pdf"
@@ -58,6 +64,12 @@ public class DefaultPdfExportView extends DefaultItextExportView {
     private static class PageNumber extends PdfPageEventHelper {
 
         /**
+         * Instantiates a new page number.
+         */
+        private PageNumber() {
+        }
+
+        /**
          * On end page.
          *
          * @param writer
@@ -78,7 +90,7 @@ public class DefaultPdfExportView extends DefaultItextExportView {
             BaseFont helv = null;
             try {
                 helv = BaseFont.createFont("Helvetica", BaseFont.WINANSI, false);
-            } catch (DocumentException | IOException e) {
+            } catch (final DocumentException | IOException e) {
             }
             final PdfContentByte cb = writer.getDirectContent();
             // write the headertable

@@ -27,13 +27,20 @@ public class LongDateWrapper implements DisplaytagColumnDecorator {
     private DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss"); //$NON-NLS-1$
 
     /**
+     * Instantiates a new long date wrapper.
+     */
+    public LongDateWrapper() {
+    }
+
+    /**
      * transform the given object into a String representation. The object is supposed to be a date.
      *
      * @see org.displaytag.decorator.DisplaytagColumnDecorator#decorate(Object, PageContext, MediaTypeEnum)
      */
     @Override
-    public Object decorate(Object columnValue, PageContext pageContext, MediaTypeEnum media) throws DecoratorException {
-        Date date = (Date) columnValue;
+    public Object decorate(final Object columnValue, final PageContext pageContext, final MediaTypeEnum media)
+            throws DecoratorException {
+        final Date date = (Date) columnValue;
         return this.dateFormatter.format(date.toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
     }
 }

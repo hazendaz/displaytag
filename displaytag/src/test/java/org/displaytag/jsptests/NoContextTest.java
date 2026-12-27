@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class NoContextTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new no context test.
+     */
+    NoContextTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

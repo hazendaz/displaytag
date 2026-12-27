@@ -18,6 +18,12 @@ import org.displaytag.properties.MediaTypeEnum;
 public class PercentualColumnDecorator implements DisplaytagColumnDecorator {
 
     /**
+     * Instantiates a new percentual column decorator.
+     */
+    public PercentualColumnDecorator() {
+    }
+
+    /**
      * Decorate.
      *
      * @param columnValue

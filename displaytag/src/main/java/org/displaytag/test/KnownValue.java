@@ -54,6 +54,12 @@ public class KnownValue {
     public static final int TWO = 2;
 
     /**
+     * Instantiates a new known value.
+     */
+    public KnownValue() {
+    }
+
+    /**
      * getter for the "ant" property.
      *
      * @return ANT

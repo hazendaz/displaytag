@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class ColumnLinksTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new column links test.
+     */
+    ColumnLinksTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

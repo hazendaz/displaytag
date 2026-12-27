@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class TotalsTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new totals test.
+     */
+    TotalsTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

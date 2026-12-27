@@ -12,6 +12,12 @@ package org.displaytag.decorator;
 public class TableDecoratorOne extends TableDecorator {
 
     /**
+     * Instantiates a new table decorator one.
+     */
+    public TableDecoratorOne() {
+    }
+
+    /**
      * getter property for "one".
      *
      * @return "one"

@@ -15,6 +15,12 @@ import org.junit.jupiter.api.Test;
 class HtmlTagUtilTest {
 
     /**
+     * Instantiates a new html tag util test.
+     */
+    HtmlTagUtilTest() {
+    }
+
+    /**
      * Test for the stripHTMLTags() method.
      */
     @Test

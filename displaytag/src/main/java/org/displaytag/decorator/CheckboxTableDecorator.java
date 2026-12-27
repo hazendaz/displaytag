@@ -32,6 +32,12 @@ public class CheckboxTableDecorator extends TableDecorator {
     private String fieldName = "_chk";
 
     /**
+     * Instantiates a new checkbox table decorator.
+     */
+    public CheckboxTableDecorator() {
+    }
+
+    /**
      * Setter for <code>id</code>.
      *
      * @param id

@@ -12,6 +12,9 @@ import org.displaytag.properties.SortOrderEnum;
 
 /**
  * Interface describing an externally sorted and paginated list.
+ *
+ * @param <T>
+ *            the t
  */
 public interface PaginatedList<T> {
 

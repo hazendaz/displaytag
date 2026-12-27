@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class OffsetTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new offset test.
+     */
+    OffsetTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

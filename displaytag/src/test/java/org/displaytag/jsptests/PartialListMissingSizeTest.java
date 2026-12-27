@@ -20,6 +20,12 @@ import org.junit.jupiter.api.Test;
 class PartialListMissingSizeTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new partial list missing size test.
+     */
+    PartialListMissingSizeTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

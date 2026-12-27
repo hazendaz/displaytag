@@ -19,6 +19,12 @@ import java.util.List;
 public class TableTagBeanInfo extends SimpleBeanInfo {
 
     /**
+     * Instantiates a new table tag bean info.
+     */
+    public TableTagBeanInfo() {
+    }
+
+    /**
      * Gets the property descriptors.
      *
      * @return the property descriptors

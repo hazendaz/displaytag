@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class ExportHeadersFilterTest extends ExportHeadersTest {
 
     /**
+     * Instantiates a new export headers filter test.
+     */
+    ExportHeadersFilterTest() {
+    }
+
+    /**
      * Test that headers are correctly removed.
      *
      * @throws Exception

@@ -1238,11 +1238,9 @@ public final class TableProperties implements Cloneable {
                             new Object[] { ClassUtils.getShortClassName(I18nResourceProvider.class),
                                     e.getClass().getName(), e.getMessage() }));
                 }
-            } else {
-                if (log.isInfoEnabled()) {
-                    TableProperties.log.info(Messages.getString("TableProperties.noconfigured", //$NON-NLS-1$
-                            new Object[] { ClassUtils.getShortClassName(I18nResourceProvider.class) }));
-                }
+            } else if (log.isInfoEnabled()) {
+                TableProperties.log.info(Messages.getString("TableProperties.noconfigured", //$NON-NLS-1$
+                        new Object[] { ClassUtils.getShortClassName(I18nResourceProvider.class) }));
             }
 
             // still null?

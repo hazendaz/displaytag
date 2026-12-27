@@ -15,6 +15,12 @@ import org.junit.jupiter.api.Test;
 public class TableTagExtraInfoTest {
 
     /**
+     * Instantiates a new table tag extra info test.
+     */
+    public TableTagExtraInfoTest() {
+    }
+
+    /**
      * Test for isJavaId().
      */
     @Test

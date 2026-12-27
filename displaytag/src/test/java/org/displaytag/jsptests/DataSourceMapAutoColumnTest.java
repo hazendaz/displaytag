@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class DataSourceMapAutoColumnTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new data source map auto column test.
+     */
+    DataSourceMapAutoColumnTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

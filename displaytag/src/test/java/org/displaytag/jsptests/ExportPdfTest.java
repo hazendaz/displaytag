@@ -35,6 +35,12 @@ import org.junit.jupiter.api.Test;
 class ExportPdfTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export pdf test.
+     */
+    ExportPdfTest() {
+    }
+
+    /**
      * Do test.
      *
      * @throws Exception

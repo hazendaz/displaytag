@@ -47,6 +47,12 @@ public class MockFilterSupport extends HttpServlet {
     private static final long serialVersionUID = 899149338534L;
 
     /**
+     * Instantiates a new mock filter support.
+     */
+    public MockFilterSupport() {
+    }
+
+    /**
      * Do get.
      *
      * @param request
@@ -74,6 +80,12 @@ public class MockFilterSupport extends HttpServlet {
      * Simple FilterChain used to test Filters.
      */
     public static class MockFilterChain implements FilterChain {
+
+        /**
+         * Instantiates a new mock filter chain.
+         */
+        public MockFilterChain() {
+        }
 
         /**
          * Do filter.

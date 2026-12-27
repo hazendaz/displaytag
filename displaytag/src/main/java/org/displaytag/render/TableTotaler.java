@@ -63,6 +63,12 @@ public class TableTotaler {
     public static final Integer WHOLE_TABLE = 0;
 
     /**
+     * Instantiates a new table totaler.
+     */
+    public TableTotaler() {
+    }
+
+    /**
      * Inits the.
      *
      * @param model
@@ -184,10 +190,9 @@ public class TableTotaler {
                 oldTotal = (Number) total;
             }
             return oldTotal.doubleValue() + ((Number) value).doubleValue();
-        } else {
-            throw new UnsupportedOperationException(
-                    "Cannot add a value of " + value + " in column " + column.getHeaderCell().getTitle());
         }
+        throw new UnsupportedOperationException(
+                "Cannot add a value of " + value + " in column " + column.getHeaderCell().getTitle());
     }
 
     /**
@@ -227,7 +232,7 @@ public class TableTotaler {
                     Object value = null;
                     try {
                         value = column.getValue(false);
-                    } catch (ObjectLookupException | DecoratorException e) {
+                    } catch (final ObjectLookupException | DecoratorException e) {
                         this.logger.error("", e);
                     }
                     if (value != null && !"".equals(value)) {

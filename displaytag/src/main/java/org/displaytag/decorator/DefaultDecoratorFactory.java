@@ -21,6 +21,12 @@ import org.displaytag.util.ReflectHelper;
 public class DefaultDecoratorFactory implements DecoratorFactory {
 
     /**
+     * Instantiates a new default decorator factory.
+     */
+    public DefaultDecoratorFactory() {
+    }
+
+    /**
      * <p>
      * If the user has specified a decorator, then this method takes care of creating the decorator (and checking to
      * make sure it is a subclass of the TableDecorator object). If there are any problems loading the decorator then
@@ -79,8 +85,9 @@ public class DefaultDecoratorFactory implements DecoratorFactory {
         if (decorator == null) {
             try {
                 decorator = ReflectHelper.classForName(decoratorName).getDeclaredConstructor().newInstance();
-            } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | IllegalArgumentException
-                    | InvocationTargetException | NoSuchMethodException | SecurityException e) {
+            } catch (final ClassNotFoundException | InstantiationException | IllegalAccessException
+                    | IllegalArgumentException | InvocationTargetException | NoSuchMethodException
+                    | SecurityException e) {
                 throw new DecoratorInstantiationException(DefaultDecoratorFactory.class, decoratorName, e);
             }
         }
@@ -160,8 +167,9 @@ public class DefaultDecoratorFactory implements DecoratorFactory {
         if (decorator == null) {
             try {
                 decorator = ReflectHelper.classForName(decoratorName).getDeclaredConstructor().newInstance();
-            } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | IllegalArgumentException
-                    | InvocationTargetException | NoSuchMethodException | SecurityException e) {
+            } catch (final ClassNotFoundException | InstantiationException | IllegalAccessException
+                    | IllegalArgumentException | InvocationTargetException | NoSuchMethodException
+                    | SecurityException e) {
                 throw new DecoratorInstantiationException(DefaultDecoratorFactory.class, decoratorName, e);
             }
         }

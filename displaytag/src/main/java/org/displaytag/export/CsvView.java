@@ -24,6 +24,12 @@ public class CsvView extends BaseExportView {
     private static final String UTF8_BOM = "\uFEFF";
 
     /**
+     * Instantiates a new csv view.
+     */
+    public CsvView() {
+    }
+
+    /**
      * Do export.
      *
      * @param out

@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class FooterTagTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new footer tag test.
+     */
+    FooterTagTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

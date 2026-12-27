@@ -22,6 +22,12 @@ public class EscapeXmlColumnDecorator implements DisplaytagColumnDecorator {
     public static final DisplaytagColumnDecorator INSTANCE = new EscapeXmlColumnDecorator();
 
     /**
+     * Instantiates a new escape xml column decorator.
+     */
+    public EscapeXmlColumnDecorator() {
+    }
+
+    /**
      * Decorate.
      *
      * @param columnValue

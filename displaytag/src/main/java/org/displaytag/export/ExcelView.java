@@ -15,6 +15,12 @@ import org.apache.commons.lang3.Strings;
 public class ExcelView extends BaseExportView {
 
     /**
+     * Instantiates a new excel view.
+     */
+    public ExcelView() {
+    }
+
+    /**
      * Gets the mime type.
      *
      * @return "application/vnd.ms-excel"

@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class ExportUTF8FilterTest extends ExportUTF8Test {
 
     /**
+     * Instantiates a new export utf8 filter test.
+     */
+    ExportUTF8FilterTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

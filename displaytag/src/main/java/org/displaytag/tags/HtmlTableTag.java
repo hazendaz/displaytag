@@ -26,6 +26,12 @@ public abstract class HtmlTableTag extends TemplateTag {
     private final HtmlAttributeMap attributeMap = new HtmlAttributeMap();
 
     /**
+     * Instantiates a new html table tag.
+     */
+    public HtmlTableTag() {
+    }
+
+    /**
      * setter for the "cellspacing" html attribute.
      *
      * @param value

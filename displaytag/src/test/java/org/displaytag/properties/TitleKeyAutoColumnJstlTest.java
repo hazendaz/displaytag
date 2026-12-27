@@ -16,6 +16,12 @@ import org.displaytag.localization.LocaleResolver;
 public class TitleKeyAutoColumnJstlTest extends AbstractTitleKeyAutoColumnTest {
 
     /**
+     * Instantiates a new title key auto column jstl test.
+     */
+    public TitleKeyAutoColumnJstlTest() {
+    }
+
+    /**
      * Gets the expected suffix.
      *
      * @return the expected suffix

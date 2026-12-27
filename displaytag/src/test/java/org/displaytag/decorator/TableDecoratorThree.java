@@ -12,6 +12,12 @@ package org.displaytag.decorator;
 public class TableDecoratorThree extends TableDecorator {
 
     /**
+     * Instantiates a new table decorator three.
+     */
+    public TableDecoratorThree() {
+    }
+
+    /**
      * Setter for <code>simple</code>.
      *
      * @param simple

@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class OptimizedIterationTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new optimized iteration test.
+     */
+    OptimizedIterationTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

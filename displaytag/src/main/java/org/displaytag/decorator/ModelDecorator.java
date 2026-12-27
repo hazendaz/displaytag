@@ -15,6 +15,12 @@ public class ModelDecorator extends TableDecorator {
     public static final String DECORATED_VALUE = "decoratedValue";
 
     /**
+     * Instantiates a new model decorator.
+     */
+    public ModelDecorator() {
+    }
+
+    /**
      * Gets the decorated value.
      *
      * @return the decorated value

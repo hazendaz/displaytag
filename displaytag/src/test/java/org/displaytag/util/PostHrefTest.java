@@ -18,6 +18,12 @@ import org.junit.jupiter.api.Test;
 class PostHrefTest {
 
     /**
+     * Instantiates a new post href test.
+     */
+    PostHrefTest() {
+    }
+
+    /**
      * Test for URLs containing parameters.
      */
     @Test
@@ -40,6 +46,9 @@ class PostHrefTest {
                 newUrl);
     }
 
+    /**
+     * Test delegating methods and clone.
+     */
     @Test
     void testDelegatingMethodsAndClone() {
         final DefaultHref parent = new DefaultHref("http://www.displaytag.org/displaytag/index.jsp?x=1#a");
@@ -63,6 +72,9 @@ class PostHrefTest {
         Assertions.assertNotEquals(href.toString(), cloned.toString());
     }
 
+    /**
+     * Test array and quote escaping in javascript output.
+     */
     @Test
     void testArrayAndQuoteEscapingInJavascriptOutput() {
         final DefaultHref parent = new DefaultHref("http://www.displaytag.org/displaytag/index.jsp");

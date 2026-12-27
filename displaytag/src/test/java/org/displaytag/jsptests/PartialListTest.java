@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class PartialListTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new partial list test.
+     */
+    PartialListTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

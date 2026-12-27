@@ -9,6 +9,7 @@ package org.displaytag.util;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
 
 /**
@@ -37,6 +38,12 @@ public class HtmlAttributeMap extends HashMap<String, Object> {
     private static final char SPACE = ' ';
 
     /**
+     * Instantiates a new html attribute map.
+     */
+    public HtmlAttributeMap() {
+    }
+
+    /**
      * toString method: returns attributes in the format: attributename="attributevalue" attr2="attrValue2" ...
      *
      * @return String representation of the HtmlAttributeMap
@@ -52,9 +59,9 @@ public class HtmlAttributeMap extends HashMap<String, Object> {
         final StringBuilder buffer = new StringBuilder(this.size() * 30);
 
         // get the entrySet
-        final Set<java.util.Map.Entry<String, Object>> entrySet = this.entrySet();
+        final Set<Entry<String, Object>> entrySet = this.entrySet();
 
-        final Iterator<java.util.Map.Entry<String, Object>> iterator = entrySet.iterator();
+        final Iterator<Entry<String, Object>> iterator = entrySet.iterator();
 
         // iterates on attributes
         while (iterator.hasNext()) {

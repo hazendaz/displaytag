@@ -25,6 +25,12 @@ import org.junit.jupiter.api.Test;
 class MediaSupportXmlTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new media support xml test.
+     */
+    MediaSupportXmlTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

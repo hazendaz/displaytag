@@ -18,6 +18,12 @@ import java.util.List;
 public class CaptionTagBeanInfo extends SimpleBeanInfo {
 
     /**
+     * Instantiates a new caption tag bean info.
+     */
+    public CaptionTagBeanInfo() {
+    }
+
+    /**
      * Gets the property descriptors.
      *
      * @return the property descriptors

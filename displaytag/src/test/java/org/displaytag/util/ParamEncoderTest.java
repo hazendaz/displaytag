@@ -15,6 +15,12 @@ import org.junit.jupiter.api.Test;
 class ParamEncoderTest {
 
     /**
+     * Instantiates a new param encoder test.
+     */
+    ParamEncoderTest() {
+    }
+
+    /**
      * Test for reported DISPL-12.
      */
     @Test

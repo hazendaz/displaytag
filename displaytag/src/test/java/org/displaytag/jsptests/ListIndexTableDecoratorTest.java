@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class ListIndexTableDecoratorTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new list index table decorator test.
+     */
+    ListIndexTableDecoratorTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

@@ -69,6 +69,12 @@ public class PdfView implements BinaryExportView {
     private Font smallFont;
 
     /**
+     * Instantiates a new pdf view.
+     */
+    public PdfView() {
+    }
+
+    /**
      * Sets the parameters.
      *
      * @param tableModel

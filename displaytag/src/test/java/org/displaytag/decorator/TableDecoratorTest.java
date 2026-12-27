@@ -31,6 +31,12 @@ class TableDecoratorTest {
     private TableDecorator three;
 
     /**
+     * Instantiates a new table decorator test.
+     */
+    TableDecoratorTest() {
+    }
+
+    /**
      * Sets the up.
      *
      * @throws Exception

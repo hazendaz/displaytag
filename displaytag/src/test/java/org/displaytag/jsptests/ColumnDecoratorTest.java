@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class ColumnDecoratorTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new column decorator test.
+     */
+    ColumnDecoratorTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

@@ -20,6 +20,12 @@ import org.junit.jupiter.api.Test;
 class PartialListSortFullTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new partial list sort full test.
+     */
+    PartialListSortFullTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

@@ -18,6 +18,12 @@ import java.util.List;
 public class ColumnTagBeanInfo extends SimpleBeanInfo {
 
     /**
+     * Instantiates a new column tag bean info.
+     */
+    public ColumnTagBeanInfo() {
+    }
+
+    /**
      * Gets the property descriptors.
      *
      * @return the property descriptors

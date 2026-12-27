@@ -16,6 +16,12 @@ import java.util.List;
 public class KnownNumberedList {
 
     /**
+     * Instantiates a new known numbered list.
+     */
+    public KnownNumberedList() {
+    }
+
+    /**
      * Returns an iterator on a list made of 5 NumberedItems objects.
      *
      * @return iterator on a list made of 5 NumberedItems objects

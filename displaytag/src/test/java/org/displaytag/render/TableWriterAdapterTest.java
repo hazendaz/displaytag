@@ -14,6 +14,15 @@ import org.junit.jupiter.api.Test;
  */
 class TableWriterAdapterTest {
 
+    /**
+     * Instantiates a new table writer adapter test.
+     */
+    TableWriterAdapterTest() {
+    }
+
+    /**
+     * Test all adapter methods are safe no ops.
+     */
     @Test
     void testAllAdapterMethodsAreSafeNoOps() {
         final ExposedTableWriterAdapter writer = new ExposedTableWriterAdapter();
@@ -25,6 +34,18 @@ class TableWriterAdapterTest {
      * Exposes protected methods for direct testing.
      */
     private static class ExposedTableWriterAdapter extends TableWriterAdapter {
+        /**
+         * Instantiates a new exposed table writer adapter.
+         */
+        private ExposedTableWriterAdapter() {
+        }
+
+        /**
+         * Invoke all.
+         *
+         * @throws Exception
+         *             the exception
+         */
         void invokeAll() throws Exception {
             this.writeEmptyListMessage(null);
             this.writeTopBanner(null);

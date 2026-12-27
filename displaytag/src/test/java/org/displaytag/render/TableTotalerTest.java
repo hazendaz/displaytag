@@ -28,6 +28,12 @@ import org.xmlunit.assertj3.XmlAssert;
 public class TableTotalerTest {
 
     /**
+     * Instantiates a new table totaler test.
+     */
+    public TableTotalerTest() {
+    }
+
+    /**
      * Gets the model.
      *
      * @return the model

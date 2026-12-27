@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 class Displ298CsvTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ298 csv test.
+     */
+    Displ298CsvTest() {
+    }
+
+    /**
      * Gets the mime type.
      *
      * @return the mime type

@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class CaptionTagTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new caption tag test.
+     */
+    CaptionTagTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

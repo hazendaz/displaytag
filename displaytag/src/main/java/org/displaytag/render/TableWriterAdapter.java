@@ -19,6 +19,12 @@ import org.displaytag.model.TableModel;
 public abstract class TableWriterAdapter extends TableWriterTemplate {
 
     /**
+     * Instantiates a new table writer adapter.
+     */
+    public TableWriterAdapter() {
+    }
+
+    /**
      * Write empty list message.
      *
      * @param emptyListMessage

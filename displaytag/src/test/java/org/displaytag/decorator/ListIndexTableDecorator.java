@@ -11,5 +11,11 @@ package org.displaytag.decorator;
  * TableDecorator class
  */
 public class ListIndexTableDecorator extends TableDecorator {
+
+    /**
+     * Instantiates a new list index table decorator.
+     */
+    public ListIndexTableDecorator() {
+    }
     // just subclass TableDecorator
 }

@@ -30,6 +30,12 @@ class I18nPropertiesTest extends DisplaytagCase {
     private static final String MSG_IT = "Non ci sono risultati.";
 
     /**
+     * Instantiates a new i18n properties test.
+     */
+    I18nPropertiesTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

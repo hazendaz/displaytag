@@ -67,6 +67,12 @@ public class DisplayTagSpringInterceptor implements HandlerInterceptor {
     private boolean buffer = true;
 
     /**
+     * Instantiates a new display tag spring interceptor.
+     */
+    public DisplayTagSpringInterceptor() {
+    }
+
+    /**
      * Sets the buffer state.
      *
      * @param bufferingEnabled

@@ -12,6 +12,12 @@ package org.displaytag.jsptests;
 class Displ298HtmlMediaDecoratorTest extends Displ298HtmlTest {
 
     /**
+     * Instantiates a new displ298 html media decorator test.
+     */
+    Displ298HtmlMediaDecoratorTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

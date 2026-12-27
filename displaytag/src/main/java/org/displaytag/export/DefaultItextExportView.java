@@ -32,6 +32,12 @@ public abstract class DefaultItextExportView implements BinaryExportView {
     private TableModel model;
 
     /**
+     * Instantiates a new default itext export view.
+     */
+    public DefaultItextExportView() {
+    }
+
+    /**
      * Sets the parameters.
      *
      * @param tableModel

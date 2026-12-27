@@ -28,6 +28,12 @@ import org.xml.sax.SAXException;
 class Displ629Test extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ629 test.
+     */
+    Displ629Test() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

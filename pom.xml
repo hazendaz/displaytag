@@ -28,13 +28,8 @@
     patterns which will work in an MVC model. The library provides a significant amount of functionality while still
     being easy to use.</description>
 
-    <url>http://displaytag.sourceforge.net</url>
+    <url>https://github.com/hazendaz/displaytag/</url>
     <inceptionYear>2002</inceptionYear>
-
-    <organization>
-        <name>the Displaytag team</name>
-        <url>http://sourceforge.net/projects/displaytag</url>
-    </organization>
 
     <licenses>
         <license>
@@ -44,109 +39,6 @@
             <comments>See SPDX: https://spdx.org/licenses/MIT.html</comments>
         </license>
     </licenses>
-
-    <developers>
-        <developer>
-            <id>fgiust</id>
-            <name>Fabrizio Giustina</name>
-            <email>fgiust(at)users.sourceforge.net</email>
-            <organization>Openmind</organization>
-            <organizationUrl>http://www.openmindonline.it</organizationUrl>
-            <roles>
-                <role>Project admin and main developer</role>
-            </roles>
-            <timezone>+1</timezone>
-        </developer>
-        <developer>
-            <id>matt</id>
-            <name>Matt Raible</name>
-            <email>mraible(at)users.sourceforge.net</email>
-            <organization>Raible Designs</organization>
-            <roles>
-                <role>Project admin</role>
-            </roles>
-            <timezone>-7</timezone>
-        </developer>
-        <developer>
-            <id>rapruitt</id>
-            <name>Andy Pruitt</name>
-            <email>rapruitt(at)users.sourceforge.net</email>
-            <roles>
-                <role>Developer</role>
-            </roles>
-            <timezone>-6</timezone>
-        </developer>
-        <developer>
-            <id>jluix</id>
-            <name>Jorge Barroso</name>
-            <email>jluix(at)users.sourceforge.net</email>
-            <roles>
-                <role>Developer</role>
-            </roles>
-            <timezone>-6</timezone>
-        </developer>
-        <developer>
-            <id>javabencom</id>
-            <name>Benjamin Simpson</name>
-            <email>javabencom(at)users.sourceforge.net</email>
-            <roles>
-                <role>Documentation editor</role>
-            </roles>
-            <timezone>0</timezone>
-        </developer>
-        <developer>
-            <id>pathoss</id>
-            <name>Mathias Bogaert</name>
-            <email>pathoss(at)users.sourceforge.net</email>
-            <roles>
-                <role>Developer</role>
-            </roles>
-            <timezone>0</timezone>
-        </developer>
-    </developers>
-    <contributors>
-        <contributor>
-            <name>Ed Hill</name>
-            <email>ed-hill(at)users.sourceforge.net</email>
-            <roles>
-                <role>Initial developer of the tag library</role>
-            </roles>
-            <timezone>0</timezone>
-        </contributor>
-        <contributor>
-            <name>Eric Dalquist</name>
-            <roles>
-                <role>JSR-168 support</role>
-            </roles>
-        </contributor>
-        <contributor>
-            <name>Jorge Barroso</name>
-        </contributor>
-    </contributors>
-
-    <mailingLists>
-        <mailingList>
-            <name>Display tag library User Mailing list</name>
-            <subscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-user</subscribe>
-            <unsubscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-user</unsubscribe>
-            <post />
-            <archive>http://sourceforge.net/mailarchive/forum.php?forum=displaytag-user</archive>
-        </mailingList>
-        <mailingList>
-            <name>Display tag library Developer Mailing list</name>
-            <subscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-devel</subscribe>
-            <unsubscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-devel</unsubscribe>
-            <post />
-            <archive>http://sourceforge.net/mailarchive/forum.php?forum=displaytag-devel</archive>
-        </mailingList>
-        <mailingList>
-            <name>Display tag library Cvs Mailing list</name>
-            <subscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-cvs</subscribe>
-            <unsubscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-cvs</unsubscribe>
-            <post />
-            <archive>http://sourceforge.net/mailarchive/forum.php?forum=displaytag-cvs</archive>
-        </mailingList>
-    </mailingLists>
 
     <modules>
         <module>displaytag</module>
@@ -232,6 +124,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <redirectTestOutputToFile>true</redirectTestOutputToFile>
                     <systemPropertyVariables>
                         <property>
                             <name>java.awt.headless</name>

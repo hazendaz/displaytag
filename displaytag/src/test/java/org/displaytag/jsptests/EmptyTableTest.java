@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class EmptyTableTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new empty table test.
+     */
+    EmptyTableTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

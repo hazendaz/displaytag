@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class DataSourceMapTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new data source map test.
+     */
+    DataSourceMapTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

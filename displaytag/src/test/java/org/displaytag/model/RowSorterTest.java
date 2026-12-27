@@ -17,14 +17,27 @@ import org.junit.jupiter.api.Test;
  */
 class RowSorterTest {
 
+    /** The object comparator. */
     private static final Comparator<Object> OBJECT_COMPARATOR = (left, right) -> ((Comparable<Object>) left)
             .compareTo(right);
 
+    /**
+     * Instantiates a new row sorter test.
+     */
+    RowSorterTest() {
+    }
+
+    /**
+     * Test constructor requires comparator.
+     */
     @Test
     void testConstructorRequiresComparator() {
         Assertions.assertThrows(IllegalArgumentException.class, () -> new RowSorter(0, "name", null, true, null));
     }
 
+    /**
+     * Test compare static cells ascending and descending.
+     */
     @Test
     void testCompareStaticCellsAscendingAndDescending() {
         final Row left = new Row("left", 0);
@@ -39,6 +52,9 @@ class RowSorterTest {
         Assertions.assertTrue(desc.compare(left, right) > 0);
     }
 
+    /**
+     * Test compare by bean property and null handling.
+     */
     @Test
     void testCompareByBeanPropertyAndNullHandling() {
         final Row left = new Row(new Bean("alice"), 0);
@@ -53,6 +69,9 @@ class RowSorterTest {
         Assertions.assertEquals(0, sorter.compare(nullValue, new Row(new Bean(null), 3)));
     }
 
+    /**
+     * Test compare invalid property throws runtime lookup exception.
+     */
     @Test
     void testCompareInvalidPropertyThrowsRuntimeLookupException() {
         final Row left = new Row(new Bean("alice"), 0);
@@ -62,6 +81,9 @@ class RowSorterTest {
         Assertions.assertThrows(RuntimeLookupException.class, () -> sorter.compare(left, right));
     }
 
+    /**
+     * Test equals and hash code.
+     */
     @Test
     void testEqualsAndHashCode() {
         final RowSorter sorter1 = new RowSorter(1, "name", null, true, OBJECT_COMPARATOR);
@@ -74,13 +96,28 @@ class RowSorterTest {
         Assertions.assertNotEquals(sorter1, "x");
     }
 
+    /**
+     * The Class Bean.
+     */
     public static class Bean {
+        /** The name. */
         private final String name;
 
+        /**
+         * Instantiates a new bean.
+         *
+         * @param name
+         *            the name
+         */
         Bean(final String name) {
             this.name = name;
         }
 
+        /**
+         * Gets the name.
+         *
+         * @return the name
+         */
         public String getName() {
             return this.name;
         }

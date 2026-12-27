@@ -54,6 +54,12 @@ abstract class Decorator {
     protected TableModel tableModel;
 
     /**
+     * Instantiates a new decorator.
+     */
+    Decorator() {
+    }
+
+    /**
      * Initialize the TableTecorator instance.
      *
      * @param pageContext
@@ -179,7 +185,7 @@ abstract class Decorator {
                     result = pd.getReadMethod() != null;
                 }
             }
-        } catch (IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
+        } catch (final IllegalAccessException | InvocationTargetException | NoSuchMethodException e) {
             // ignore
         }
 

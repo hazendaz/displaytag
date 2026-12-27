@@ -12,6 +12,12 @@ package org.displaytag.decorator;
 public class TableDecoratorCssRow extends TableDecorator {
 
     /**
+     * Instantiates a new table decorator css row.
+     */
+    public TableDecoratorCssRow() {
+    }
+
+    /**
      * Adds the row id.
      *
      * @return the string

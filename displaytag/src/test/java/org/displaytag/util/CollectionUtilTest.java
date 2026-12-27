@@ -17,6 +17,15 @@ import org.junit.jupiter.api.Test;
  */
 class CollectionUtilTest {
 
+    /**
+     * Instantiates a new collection util test.
+     */
+    CollectionUtilTest() {
+    }
+
+    /**
+     * Test get list from list input with explicit size.
+     */
     @Test
     void testGetListFromListInputWithExplicitSize() {
         final List<Row> rows = List.of(new Row("r0", 0), new Row("r1", 1), new Row("r2", 2), new Row("r3", 3));
@@ -28,6 +37,9 @@ class CollectionUtilTest {
         Assertions.assertSame(rows.get(2), cropped.get(1));
     }
 
+    /**
+     * Test get list from list input with zero limit returns remaining items.
+     */
     @Test
     void testGetListFromListInputWithZeroLimitReturnsRemainingItems() {
         final List<Row> rows = List.of(new Row("r0", 0), new Row("r1", 1), new Row("r2", 2), new Row("r3", 3));
@@ -39,6 +51,9 @@ class CollectionUtilTest {
         Assertions.assertSame(rows.get(3), cropped.get(1));
     }
 
+    /**
+     * Test get list from list input with start beyond size returns empty.
+     */
     @Test
     void testGetListFromListInputWithStartBeyondSizeReturnsEmpty() {
         final List<Row> rows = List.of(new Row("r0", 0), new Row("r1", 1));
@@ -48,6 +63,9 @@ class CollectionUtilTest {
         Assertions.assertTrue(cropped.isEmpty());
     }
 
+    /**
+     * Test get list from array input uses iterator path.
+     */
     @Test
     void testGetListFromArrayInputUsesIteratorPath() {
         final Row[] rows = new Row[] { new Row("r0", 0), new Row("r1", 1), new Row("r2", 2), new Row("r3", 3) };

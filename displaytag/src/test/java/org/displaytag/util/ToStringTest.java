@@ -29,6 +29,12 @@ import org.junit.jupiter.api.Test;
 class ToStringTest {
 
     /**
+     * Instantiates a new to string test.
+     */
+    ToStringTest() {
+    }
+
+    /**
      * ToString methods should be costructed using toStringBuilder and the <code>ShortToStringStyle.SHORT_STYLE</code>
      * style.
      *

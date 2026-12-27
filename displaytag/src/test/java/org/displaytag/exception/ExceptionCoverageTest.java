@@ -17,6 +17,15 @@ import org.junit.jupiter.api.Test;
  */
 class ExceptionCoverageTest {
 
+    /**
+     * Instantiates a new exception coverage test.
+     */
+    ExceptionCoverageTest() {
+    }
+
+    /**
+     * Test base nestable runtime exception severity branches and cause.
+     */
     @Test
     void testBaseNestableRuntimeExceptionSeverityBranchesAndCause() {
         final RuntimeException cause = new RuntimeException("cause");
@@ -38,6 +47,9 @@ class ExceptionCoverageTest {
         Assertions.assertTrue(error.toString().contains("cause"));
     }
 
+    /**
+     * Test jsp and runtime concrete exceptions.
+     */
     @Test
     void testJspAndRuntimeConcreteExceptions() {
         final Throwable cause = new IllegalArgumentException("boom");
@@ -73,15 +85,42 @@ class ExceptionCoverageTest {
         Assertions.assertEquals("debug", SeverityEnum.DEBUG.getSeverity());
     }
 
+    /**
+     * The Class TestRuntimeException.
+     */
     private static final class TestRuntimeException extends BaseNestableRuntimeException {
+        /** The serial version uid. */
         private static final long serialVersionUID = 1L;
+        /** The severity. */
         private final SeverityEnum severity;
 
+        /**
+         * Instantiates a new test runtime exception.
+         *
+         * @param source
+         *            the source
+         * @param message
+         *            the message
+         * @param severity
+         *            the severity
+         */
         private TestRuntimeException(final Class<?> source, final String message, final SeverityEnum severity) {
             super(source, message);
             this.severity = severity;
         }
 
+        /**
+         * Instantiates a new test runtime exception.
+         *
+         * @param source
+         *            the source
+         * @param message
+         *            the message
+         * @param cause
+         *            the cause
+         * @param severity
+         *            the severity
+         */
         private TestRuntimeException(final Class<?> source, final String message, final Throwable cause,
                 final SeverityEnum severity) {
             super(source, message, cause);

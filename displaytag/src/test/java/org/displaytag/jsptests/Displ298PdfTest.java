@@ -27,6 +27,12 @@ import org.junit.jupiter.api.Test;
 class Displ298PdfTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ298 pdf test.
+     */
+    Displ298PdfTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

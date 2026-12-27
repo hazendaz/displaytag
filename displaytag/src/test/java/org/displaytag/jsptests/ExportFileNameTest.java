@@ -23,6 +23,12 @@ import org.junit.jupiter.api.Test;
 class ExportFileNameTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new export file name test.
+     */
+    ExportFileNameTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

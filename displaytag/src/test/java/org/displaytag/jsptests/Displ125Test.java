@@ -27,6 +27,12 @@ import org.xml.sax.SAXException;
 class Displ125Test extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ125 test.
+     */
+    Displ125Test() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

@@ -24,6 +24,12 @@ import org.junit.jupiter.api.Test;
 public abstract class AbstractTitleKeyAutoColumnTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new abstract title key auto column test.
+     */
+    public AbstractTitleKeyAutoColumnTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

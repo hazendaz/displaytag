@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class AutocolumnStringTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new autocolumn string test.
+     */
+    AutocolumnStringTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

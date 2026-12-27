@@ -11,8 +11,23 @@ import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
+/**
+ * The Class DisplayTagSpringInterceptorTest.
+ */
 class DisplayTagSpringInterceptorTest {
 
+    /**
+     * Instantiates a new display tag spring interceptor test.
+     */
+    DisplayTagSpringInterceptorTest() {
+    }
+
+    /**
+     * Test no export parameter passes through and lifecycle methods are no ops.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testNoExportParameterPassesThroughAndLifecycleMethodsAreNoOps() throws Exception {
         final DisplayTagSpringInterceptor interceptor = new DisplayTagSpringInterceptor();

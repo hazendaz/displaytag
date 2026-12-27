@@ -21,6 +21,12 @@ import org.junit.jupiter.api.Test;
 class OneRowOnlyTest extends DisplaytagCase {
 
     /**
+     * Instantiates a new one row only test.
+     */
+    OneRowOnlyTest() {
+    }
+
+    /**
      * Gets the jsp name.
      *
      * @return the jsp name

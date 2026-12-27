@@ -87,6 +87,12 @@ public class FopExportView implements BinaryExportView {
     protected TableModel model;
 
     /**
+     * Instantiates a new fop export view.
+     */
+    public FopExportView() {
+    }
+
+    /**
      * Sets the parameters.
      *
      * @param tableModel

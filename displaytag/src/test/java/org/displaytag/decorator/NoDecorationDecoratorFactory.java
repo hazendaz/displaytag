@@ -17,6 +17,12 @@ import org.displaytag.render.TableTotaler;
 public class NoDecorationDecoratorFactory implements DecoratorFactory {
 
     /**
+     * Instantiates a new no decoration decorator factory.
+     */
+    public NoDecorationDecoratorFactory() {
+    }
+
+    /**
      * Load column decorator.
      *
      * @param pageContext

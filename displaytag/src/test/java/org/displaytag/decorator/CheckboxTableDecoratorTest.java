@@ -16,8 +16,23 @@ import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockPageContext;
 import org.springframework.mock.web.MockServletContext;
 
+/**
+ * The Class CheckboxTableDecoratorTest.
+ */
 class CheckboxTableDecoratorTest {
 
+    /**
+     * Instantiates a new checkbox table decorator test.
+     */
+    CheckboxTableDecoratorTest() {
+    }
+
+    /**
+     * Test checkbox checked and finish writes hidden inputs.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testCheckboxCheckedAndFinishWritesHiddenInputs() throws Exception {
         final MockHttpServletRequest request = new MockHttpServletRequest();
@@ -44,6 +59,12 @@ class CheckboxTableDecoratorTest {
         Assertions.assertTrue(pageContext.getContentAsString().contains("name=\"selected\" value=\"3\""));
     }
 
+    /**
+     * Test finish with no checked values.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void testFinishWithNoCheckedValues() throws Exception {
         final MockHttpServletRequest request = new MockHttpServletRequest();
@@ -59,13 +80,28 @@ class CheckboxTableDecoratorTest {
         Assertions.assertEquals("", pageContext.getContentAsString());
     }
 
+    /**
+     * The Class RowBean.
+     */
     public static class RowBean {
+        /** The id. */
         private final String id;
 
+        /**
+         * Instantiates a new row bean.
+         *
+         * @param id
+         *            the id
+         */
         RowBean(final String id) {
             this.id = id;
         }
 
+        /**
+         * Gets the id.
+         *
+         * @return the id
+         */
         public String getId() {
             return this.id;
         }

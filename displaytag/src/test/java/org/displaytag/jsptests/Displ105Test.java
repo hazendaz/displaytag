@@ -22,6 +22,12 @@ import org.junit.jupiter.api.Test;
 class Displ105Test extends DisplaytagCase {
 
     /**
+     * Instantiates a new displ105 test.
+     */
+    Displ105Test() {
+    }
+
+    /**
      * Generated link should be https.
      *
      * @throws Exception

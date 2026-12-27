@@ -36,6 +36,12 @@ public class AutolinkColumnDecorator implements DisplaytagColumnDecorator {
             { "http", "https", "ftp" }; //$NON-NLS-1$
 
     /**
+     * Instantiates a new autolink column decorator.
+     */
+    public AutolinkColumnDecorator() {
+    }
+
+    /**
      * Decorate.
      *
      * @param columnValue

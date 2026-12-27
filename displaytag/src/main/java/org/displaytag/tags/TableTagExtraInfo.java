@@ -87,6 +87,12 @@ public class TableTagExtraInfo extends TagExtraInfo {
             "while" }; //$NON-NLS-1$
 
     /**
+     * Instantiates a new table tag extra info.
+     */
+    public TableTagExtraInfo() {
+    }
+
+    /**
      * Variables TableTag makes available in the pageContext.
      *
      * @param data

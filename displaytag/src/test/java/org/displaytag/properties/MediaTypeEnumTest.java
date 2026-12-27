@@ -15,6 +15,12 @@ import org.junit.jupiter.api.Test;
 class MediaTypeEnumTest {
 
     /**
+     * Instantiates a new media type enum test.
+     */
+    MediaTypeEnumTest() {
+    }
+
+    /**
      * Test for the "fixed" enum instances.
      */
     @Test

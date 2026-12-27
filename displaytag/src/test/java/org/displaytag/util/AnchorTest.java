@@ -14,6 +14,15 @@ import org.junit.jupiter.api.Test;
  */
 class AnchorTest {
 
+    /**
+     * Instantiates a new anchor test.
+     */
+    AnchorTest() {
+    }
+
+    /**
+     * Test open tag without href or attributes.
+     */
     @Test
     void testOpenTagWithoutHrefOrAttributes() {
         final Anchor anchor = new Anchor(null, "text");
@@ -22,6 +31,9 @@ class AnchorTest {
         Assertions.assertEquals("</a>", anchor.getCloseTag());
     }
 
+    /**
+     * Test open tag with href and attributes.
+     */
     @Test
     void testOpenTagWithHrefAndAttributes() {
         final Anchor anchor = new Anchor(new DefaultHref("http://www.displaytag.org/displaytag"), "link");
@@ -38,6 +50,9 @@ class AnchorTest {
         Assertions.assertTrue(openTag.endsWith(">"));
     }
 
+    /**
+     * Test to string reflects updated text and href.
+     */
     @Test
     void testToStringReflectsUpdatedTextAndHref() {
         final Anchor anchor = new Anchor(null, "initial");

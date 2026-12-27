@@ -109,6 +109,12 @@ public class MultilevelTotalTableDecorator extends TableDecorator {
     private final List<String> headerRows = new ArrayList<>(5);
 
     /**
+     * Instantiates a new multilevel total table decorator.
+     */
+    public MultilevelTotalTableDecorator() {
+    }
+
+    /**
      * Inits the.
      *
      * @param context
@@ -464,7 +470,7 @@ public class MultilevelTotalTableDecorator extends TableDecorator {
                 try {
                     column.initialize();
                     return column.getChoppedAndLinkedValue();
-                } catch (ObjectLookupException | DecoratorException e) {
+                } catch (final ObjectLookupException | DecoratorException e) {
                     this.logger.error("Error: {}", e.getMessage(), e);
                     throw new RuntimeException("Error: " + e.getMessage(), e);
                 }
@@ -497,7 +503,7 @@ public class MultilevelTotalTableDecorator extends TableDecorator {
                     Object value = null;
                     try {
                         value = column.getValue(false);
-                    } catch (ObjectLookupException | DecoratorException e) {
+                    } catch (final ObjectLookupException | DecoratorException e) {
                         this.logger.error("", e);
                     }
                     if (value != null && !TagConstants.EMPTY_STRING.equals(value)) {
@@ -531,10 +537,9 @@ public class MultilevelTotalTableDecorator extends TableDecorator {
                 oldTotal = (Number) total;
             }
             return Double.valueOf(oldTotal.doubleValue() + ((Number) value).doubleValue());
-        } else {
-            throw new UnsupportedOperationException(
-                    "Cannot add a value of " + value + " in column " + column.getHeaderCell().getTitle());
         }
+        throw new UnsupportedOperationException(
+                "Cannot add a value of " + value + " in column " + column.getHeaderCell().getTitle());
     }
 
     /**
