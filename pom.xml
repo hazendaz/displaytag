@@ -40,31 +40,6 @@
         </license>
     </licenses>
 
-
-    <mailingLists>
-        <mailingList>
-            <name>Display tag library User Mailing list</name>
-            <subscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-user</subscribe>
-            <unsubscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-user</unsubscribe>
-            <post />
-            <archive>http://sourceforge.net/mailarchive/forum.php?forum=displaytag-user</archive>
-        </mailingList>
-        <mailingList>
-            <name>Display tag library Developer Mailing list</name>
-            <subscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-devel</subscribe>
-            <unsubscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-devel</unsubscribe>
-            <post />
-            <archive>http://sourceforge.net/mailarchive/forum.php?forum=displaytag-devel</archive>
-        </mailingList>
-        <mailingList>
-            <name>Display tag library Cvs Mailing list</name>
-            <subscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-cvs</subscribe>
-            <unsubscribe>http://lists.sourceforge.net/lists/listinfo/displaytag-cvs</unsubscribe>
-            <post />
-            <archive>http://sourceforge.net/mailarchive/forum.php?forum=displaytag-cvs</archive>
-        </mailingList>
-    </mailingLists>
-
     <modules>
         <module>displaytag</module>
         <module>displaytag-examples</module>
