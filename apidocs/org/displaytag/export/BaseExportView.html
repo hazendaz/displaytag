@@ -55,8 +55,18 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#log" tabindex="0">log</a></li>
+<li><a href="#model" tabindex="0">model</a></li>
+<li><a href="#exportFull" tabindex="0">exportFull</a></li>
+<li><a href="#header" tabindex="0">header</a></li>
+<li><a href="#decorated" tabindex="0">decorated</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E()" tabindex="0">BaseExportView()</a></li>
@@ -76,6 +86,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#escapeColumnValue(java.lang.Object)" tabindex="0">escapeColumnValue(Object)</a></li>
 <li><a href="#doHeaders()" tabindex="0">doHeaders()</a></li>
 <li><a href="#doExport(java.io.Writer,java.lang.String)" tabindex="0">doExport(Writer, String)</a></li>
+<li><a href="#write(java.io.Writer,java.lang.String)" tabindex="0">write(Writer, String)</a></li>
 <li><a href="#outputPage()" tabindex="0">outputPage()</a></li>
 </ol>
 </li>
@@ -110,6 +121,43 @@ A class that extends BaseExportView simply need to provide delimiters for rows a
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#decorated" class="member-name-link">decorated</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">decorate export?.</div>
+</div>
+<div class="col-first odd-row-color"><code>private boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#exportFull" class="member-name-link">exportFull</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">export full list?.</div>
+</div>
+<div class="col-first even-row-color"><code>private boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#header" class="member-name-link">header</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">include header in export?.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">logger.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
+<div class="col-second even-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">TableModel to render.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -119,7 +167,9 @@ A class that extends BaseExportView simply need to provide delimiters for rows a
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">BaseExportView</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new base export view.</div>
+</div>
 </div>
 </section>
 </li>
@@ -203,6 +253,12 @@ A class that extends BaseExportView simply need to provide delimiters for rows a
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the parameters.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(java.io.Writer,java.lang.String)" class="member-name-link">write</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/io/Writer.html" title="class or interface in java.io" class="external-link">Writer</a>&nbsp;out,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;string)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Write a String, checking for nulls value.</div>
+</div>
 </div>
 </div>
 </div>
@@ -218,6 +274,59 @@ A class that extends BaseExportView simply need to provide delimiters for rows a
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">logger.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="model">
+<h3>model</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></span>&nbsp;<span class="element-name">model</span></div>
+<div class="block">TableModel to render.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="exportFull">
+<h3>exportFull</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">exportFull</span></div>
+<div class="block">export full list?.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="header">
+<h3>header</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">header</span></div>
+<div class="block">include header in export?.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="decorated">
+<h3>decorated</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">decorated</span></div>
+<div class="block">decorate export?.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -228,6 +337,7 @@ A class that extends BaseExportView simply need to provide delimiters for rows a
 <h3>BaseExportView</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BaseExportView</span>()</div>
+<div class="block">Instantiates a new base export view.</div>
 </div>
 </section>
 </li>
@@ -427,6 +537,24 @@ jakarta.servlet.jsp.JspException</span></div>
 </section>
 </li>
 <li>
+<section class="detail" id="write(java.io.Writer,java.lang.String)">
+<h3>write</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">write</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/io/Writer.html" title="class or interface in java.io" class="external-link">Writer</a>&nbsp;out,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;string)</span>
+            throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Write a String, checking for nulls value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>out</code> - output writer</dd>
+<dd><code>string</code> - String to be written</dd>
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code> - thrown by out.write</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="outputPage()">
 <h3>outputPage</h3>
 <div class="horizontal-scroll">
@@ -455,7 +583,7 @@ jakarta.servlet.jsp.JspException</span></div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

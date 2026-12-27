@@ -133,8 +133,8 @@
 <a class="jxr_linenumber" name="L125" href="#L125">125</a> <em class="jxr_javadoccomment">     * @see java.lang.Comparable#compareTo(Object)</em>
 <a class="jxr_linenumber" name="L126" href="#L126">126</a> <em class="jxr_javadoccomment">     */</em>
 <a class="jxr_linenumber" name="L127" href="#L127">127</a>     @Override
-<a class="jxr_linenumber" name="L128" href="#L128">128</a>     <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">int</strong> compareTo(Object object) {
-<a class="jxr_linenumber" name="L129" href="#L129">129</a>         <a name="ReportableListObject" href="../../../org/displaytag/sample/ReportableListObject.html#ReportableListObject">ReportableListObject</a> myClass = (<a name="ReportableListObject" href="../../../org/displaytag/sample/ReportableListObject.html#ReportableListObject">ReportableListObject</a>) object;
+<a class="jxr_linenumber" name="L128" href="#L128">128</a>     <strong class="jxr_keyword">public</strong> <strong class="jxr_keyword">int</strong> compareTo(<strong class="jxr_keyword">final</strong> Object object) {
+<a class="jxr_linenumber" name="L129" href="#L129">129</a>         <strong class="jxr_keyword">final</strong> <a name="ReportableListObject" href="../../../org/displaytag/sample/ReportableListObject.html#ReportableListObject">ReportableListObject</a> myClass = (<a name="ReportableListObject" href="../../../org/displaytag/sample/ReportableListObject.html#ReportableListObject">ReportableListObject</a>) object;
 <a class="jxr_linenumber" name="L130" href="#L130">130</a>         <strong class="jxr_keyword">return</strong> <strong class="jxr_keyword">new</strong> CompareToBuilder().append(<strong class="jxr_keyword">this</strong>.project, myClass.project).append(<strong class="jxr_keyword">this</strong>.amount, myClass.amount)
 <a class="jxr_linenumber" name="L131" href="#L131">131</a>                 .append(<strong class="jxr_keyword">this</strong>.city, myClass.city).append(<strong class="jxr_keyword">this</strong>.task, myClass.task).toComparison();
 <a class="jxr_linenumber" name="L132" href="#L132">132</a>     }
@@ -155,6 +155,6 @@
 <a class="jxr_linenumber" name="L147" href="#L147">147</a> }
 </pre>
 <hr/>
-<div id="footer">© 2002–2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a></div>
+<div id="footer">© 2002–2026 <a href="https://github.com/hazendaz/">hazendaz</a></div>
 </body>
 </html>

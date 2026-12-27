@@ -59,6 +59,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#dateFormatter" tabindex="0">dateFormatter</a></li>
+<li><a href="#moneyFormat" tabindex="0">moneyFormat</a></li>
 <li><a href="#tableModel" tabindex="0">tableModel</a></li>
 </ol>
 </li>
@@ -114,6 +116,16 @@ formatting data, creating dynamic links, and exercising some aspects of the disp
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html" title="class or interface in java.time.format" class="external-link">DateTimeFormatter</a></code></div>
+<div class="col-second even-row-color"><code><a href="#dateFormatter" class="member-name-link">dateFormatter</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">FastDateFormat used to format dates in getDate().</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/DecimalFormat.html" title="class or interface in java.text" class="external-link">DecimalFormat</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#moneyFormat" class="member-name-link">moneyFormat</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">DecimalFormat used to format money in getMoney().</div>
+</div>
 <div class="col-first even-row-color"><code>protected org.displaytag.model.TableModel</code></div>
 <div class="col-second even-row-color"><code><a href="#tableModel" class="member-name-link">tableModel</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
@@ -215,6 +227,24 @@ id.</div>
 <section class="field-details" id="field-detail">
 <h2>Field Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="dateFormatter">
+<h3>dateFormatter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html" title="class or interface in java.time.format" class="external-link">DateTimeFormatter</a></span>&nbsp;<span class="element-name">dateFormatter</span></div>
+<div class="block">FastDateFormat used to format dates in getDate().</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="moneyFormat">
+<h3>moneyFormat</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/text/DecimalFormat.html" title="class or interface in java.text" class="external-link">DecimalFormat</a></span>&nbsp;<span class="element-name">moneyFormat</span></div>
+<div class="block">DecimalFormat used to format money in getMoney().</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="tableModel">
 <h3>tableModel</h3>
@@ -375,7 +405,7 @@ id.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

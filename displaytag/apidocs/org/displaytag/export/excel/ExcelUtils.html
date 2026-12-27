@@ -66,12 +66,15 @@ loadScripts(document, 'script');</script>
 <li><a href="#EXCEL_FORMAT_DATE" tabindex="0">EXCEL_FORMAT_DATE</a></li>
 <li><a href="#EXCEL_FORMAT_NUMBER" tabindex="0">EXCEL_FORMAT_NUMBER</a></li>
 <li><a href="#EXCEL_WRAPAT" tabindex="0">EXCEL_WRAPAT</a></li>
+<li><a href="#cellStyles" tabindex="0">cellStyles</a></li>
+<li><a href="#wrapAt" tabindex="0">wrapAt</a></li>
 <li><a href="#STYLE_INTEGER" tabindex="0">STYLE_INTEGER</a></li>
 <li><a href="#STYLE_NUMBER" tabindex="0">STYLE_NUMBER</a></li>
 <li><a href="#STYLE_DATE" tabindex="0">STYLE_DATE</a></li>
 <li><a href="#STYLE_STRING" tabindex="0">STYLE_STRING</a></li>
 <li><a href="#STYLE_LONGSTRING" tabindex="0">STYLE_LONGSTRING</a></li>
 <li><a href="#STYLE_PCT" tabindex="0">STYLE_PCT</a></li>
+<li><a href="#wb" tabindex="0">wb</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -125,6 +128,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">The Enum CellFormatTypes.</div>
 </div>
+<div class="col-first odd-row-color"><code>(package private) static class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="ExcelUtils.ExcelGenerationException.html" class="type-name-link" title="class in org.displaytag.export.excel">ExcelUtils.ExcelGenerationException</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Wraps IText-generated exceptions.</div>
+</div>
 </div>
 </section>
 </li>
@@ -137,60 +145,75 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#EXCEL_FORMAT_DATE" class="member-name-link">EXCEL_FORMAT_DATE</a></code></div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, org.apache.poi.hssf.usermodel.HSSFCellStyle&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#cellStyles" class="member-name-link">cellStyles</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The cell styles.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#EXCEL_FORMAT_DATE" class="member-name-link">EXCEL_FORMAT_DATE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The Constant EXCEL_FORMAT_DATE.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#EXCEL_FORMAT_INTEGER" class="member-name-link">EXCEL_FORMAT_INTEGER</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#EXCEL_FORMAT_INTEGER" class="member-name-link">EXCEL_FORMAT_INTEGER</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The Constant EXCEL_FORMAT_INTEGER.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#EXCEL_FORMAT_NUMBER" class="member-name-link">EXCEL_FORMAT_NUMBER</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#EXCEL_FORMAT_NUMBER" class="member-name-link">EXCEL_FORMAT_NUMBER</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The Constant EXCEL_FORMAT_NUMBER.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#EXCEL_SHEET_NAME" class="member-name-link">EXCEL_SHEET_NAME</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#EXCEL_SHEET_NAME" class="member-name-link">EXCEL_SHEET_NAME</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The Constant EXCEL_SHEET_NAME.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#EXCEL_WRAPAT" class="member-name-link">EXCEL_WRAPAT</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#EXCEL_WRAPAT" class="member-name-link">EXCEL_WRAPAT</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The Constant EXCEL_WRAPAT.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#STYLE_DATE" class="member-name-link">STYLE_DATE</a></code></div>
-<div class="col-last odd-row-color">
-<div class="block">Style constant for looking up cell styles.</div>
-</div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#STYLE_INTEGER" class="member-name-link">STYLE_INTEGER</a></code></div>
+<div class="col-second even-row-color"><code><a href="#STYLE_DATE" class="member-name-link">STYLE_DATE</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Style constant for looking up cell styles.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#STYLE_LONGSTRING" class="member-name-link">STYLE_LONGSTRING</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#STYLE_INTEGER" class="member-name-link">STYLE_INTEGER</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">Style constant for looking up cell styles.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#STYLE_NUMBER" class="member-name-link">STYLE_NUMBER</a></code></div>
+<div class="col-second even-row-color"><code><a href="#STYLE_LONGSTRING" class="member-name-link">STYLE_LONGSTRING</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Style constant for looking up cell styles.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#STYLE_PCT" class="member-name-link">STYLE_PCT</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#STYLE_NUMBER" class="member-name-link">STYLE_NUMBER</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">Style constant for looking up cell styles.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#STYLE_STRING" class="member-name-link">STYLE_STRING</a></code></div>
+<div class="col-second even-row-color"><code><a href="#STYLE_PCT" class="member-name-link">STYLE_PCT</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Style constant for looking up cell styles.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#STYLE_STRING" class="member-name-link">STYLE_STRING</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Style constant for looking up cell styles.</div>
+</div>
+<div class="col-first even-row-color"><code>private org.apache.poi.hssf.usermodel.HSSFWorkbook</code></div>
+<div class="col-second even-row-color"><code><a href="#wb" class="member-name-link">wb</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Workbook.</div>
+</div>
+<div class="col-first odd-row-color"><code>private int</code></div>
+<div class="col-second odd-row-color"><code><a href="#wrapAt" class="member-name-link">wrapAt</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Max line length for wrapping.</div>
 </div>
 </div>
 </section>
@@ -365,6 +388,24 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="cellStyles">
+<h3>cellStyles</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, org.apache.poi.hssf.usermodel.HSSFCellStyle&gt;</span>&nbsp;<span class="element-name">cellStyles</span></div>
+<div class="block">The cell styles.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="wrapAt">
+<h3>wrapAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">wrapAt</span></div>
+<div class="block">Max line length for wrapping.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="STYLE_INTEGER">
 <h3>STYLE_INTEGER</h3>
 <div class="horizontal-scroll">
@@ -463,6 +504,15 @@ loadScripts(document, 'script');</script>
 </ul>
 </dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="wb">
+<h3>wb</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.hssf.usermodel.HSSFWorkbook</span>&nbsp;<span class="element-name">wb</span></div>
+<div class="block">Workbook.</div>
 </div>
 </section>
 </li>
@@ -613,7 +663,7 @@ loadScripts(document, 'script');</script>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

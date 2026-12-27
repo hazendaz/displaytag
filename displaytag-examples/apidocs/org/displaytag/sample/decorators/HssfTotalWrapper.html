@@ -59,6 +59,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#sheet" tabindex="0">sheet</a></li>
+<li><a href="#currentCell" tabindex="0">currentCell</a></li>
+<li><a href="#currentRow" tabindex="0">currentRow</a></li>
+<li><a href="#colNum" tabindex="0">colNum</a></li>
 <li><a href="#tableModel" tabindex="0">tableModel</a></li>
 </ol>
 </li>
@@ -70,8 +74,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#writeCityTotal(java.lang.String,double)" tabindex="0">writeCityTotal(String, double)</a></li>
+<li><a href="#writeTotal(java.lang.String,double)" tabindex="0">writeTotal(String, double)</a></li>
+<li><a href="#prepareCell()" tabindex="0">prepareCell()</a></li>
 <li><a href="#writeGrandTotal(double)" tabindex="0">writeGrandTotal(double)</a></li>
 <li><a href="#setSheet(org.apache.poi.hssf.usermodel.HSSFSheet)" tabindex="0">setSheet(HSSFSheet)</a></li>
+<li><a href="#assertRequiredState()" tabindex="0">assertRequiredState()</a></li>
 <li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" tabindex="0">init(PageContext, Object)</a></li>
 <li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)" tabindex="0">init(PageContext, Object, TableModel)</a></li>
 <li><a href="#getPageContext()" tabindex="0">getPageContext()</a></li>
@@ -126,6 +133,26 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private int</code></div>
+<div class="col-second even-row-color"><code><a href="#colNum" class="member-name-link">colNum</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The col num.</div>
+</div>
+<div class="col-first odd-row-color"><code>private org.apache.poi.hssf.usermodel.HSSFCell</code></div>
+<div class="col-second odd-row-color"><code><a href="#currentCell" class="member-name-link">currentCell</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The current cell.</div>
+</div>
+<div class="col-first even-row-color"><code>private org.apache.poi.hssf.usermodel.HSSFRow</code></div>
+<div class="col-second even-row-color"><code><a href="#currentRow" class="member-name-link">currentRow</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The current row.</div>
+</div>
+<div class="col-first odd-row-color"><code>private org.apache.poi.hssf.usermodel.HSSFSheet</code></div>
+<div class="col-second odd-row-color"><code><a href="#sheet" class="member-name-link">sheet</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The sheet.</div>
+</div>
 <div class="col-first even-row-color"><code>protected org.displaytag.model.TableModel</code></div>
 <div class="col-second even-row-color"><code><a href="#tableModel" class="member-name-link">tableModel</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
@@ -141,7 +168,9 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">HssfTotalWrapper</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new hssf total wrapper.</div>
+</div>
 </div>
 </section>
 </li>
@@ -156,26 +185,36 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDecoratedObject()" class="member-name-link">getDecoratedObject</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>jakarta.servlet.jsp.PageContext</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPageContext()" class="member-name-link">getPageContext</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#assertRequiredState()" class="member-name-link">assertRequiredState</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Asserts that the sheet property needed have been set by the client.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDecoratedObject()" class="member-name-link">getDecoratedObject</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasGetterFor(java.lang.String)" class="member-name-link">hasGetterFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;arg0)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>jakarta.servlet.jsp.PageContext</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPageContext()" class="member-name-link">getPageContext</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;arg0,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasGetterFor(java.lang.String)" class="member-name-link">hasGetterFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;arg0)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;arg0,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;arg1)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
 <div class="block"><span class="deprecated-label">Deprecated.</span></div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;arg0,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;arg0,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;arg1,
  org.displaytag.model.TableModel&nbsp;arg2)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareCell()" class="member-name-link">prepareCell</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Prepare cell.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#searchGetterFor(java.lang.String)" class="member-name-link">searchGetterFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;arg0)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -192,6 +231,12 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeGrandTotal(double)" class="member-name-link">writeGrandTotal</a><wbr>(double&nbsp;total)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Render the grand total in the appropriate format.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTotal(java.lang.String,double)" class="member-name-link">writeTotal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ double&nbsp;total)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Write total.</div>
 </div>
 </div>
 </div>
@@ -217,6 +262,42 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="sheet">
+<h3>sheet</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.hssf.usermodel.HSSFSheet</span>&nbsp;<span class="element-name">sheet</span></div>
+<div class="block">The sheet.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="currentCell">
+<h3>currentCell</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.hssf.usermodel.HSSFCell</span>&nbsp;<span class="element-name">currentCell</span></div>
+<div class="block">The current cell.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="currentRow">
+<h3>currentRow</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.hssf.usermodel.HSSFRow</span>&nbsp;<span class="element-name">currentRow</span></div>
+<div class="block">The current row.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="colNum">
+<h3>colNum</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">colNum</span></div>
+<div class="block">The col num.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="tableModel">
 <h3>tableModel</h3>
 <div class="horizontal-scroll">
@@ -237,6 +318,7 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <h3>HssfTotalWrapper</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">HssfTotalWrapper</span>()</div>
+<div class="block">Instantiates a new hssf total wrapper.</div>
 </div>
 </section>
 </li>
@@ -267,6 +349,30 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 </section>
 </li>
 <li>
+<section class="detail" id="writeTotal(java.lang.String,double)">
+<h3>writeTotal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeTotal</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ double&nbsp;total)</span></div>
+<div class="block">Write total.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the value</dd>
+<dd><code>total</code> - the total</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="prepareCell()">
+<h3>prepareCell</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">prepareCell</span>()</div>
+<div class="block">Prepare cell.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="writeGrandTotal(double)">
 <h3>writeGrandTotal</h3>
 <div class="horizontal-scroll">
@@ -290,6 +396,19 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code>setSheet</code>&nbsp;in interface&nbsp;<code>org.displaytag.decorator.hssf.DecoratesHssf</code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="assertRequiredState()">
+<h3>assertRequiredState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">assertRequiredState</span>()</div>
+<div class="block">Asserts that the sheet property needed have been set by the client.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if the required properties are not null; false otherwise.</dd>
 </dl>
 </div>
 </section>
@@ -355,7 +474,7 @@ implements org.displaytag.decorator.hssf.DecoratesHssf</span></div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

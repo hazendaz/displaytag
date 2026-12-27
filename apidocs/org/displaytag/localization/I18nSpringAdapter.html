@@ -61,6 +61,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#UNDEFINED_KEY" tabindex="0">UNDEFINED_KEY</a></li>
+<li><a href="#log" tabindex="0">log</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -109,9 +110,14 @@ the Spring one, it simply forward <code>resolveLocale</code> calls to the Spring
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#UNDEFINED_KEY" class="member-name-link">UNDEFINED_KEY</a></code></div>
+<div class="col-first even-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second even-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">logger.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#UNDEFINED_KEY" class="member-name-link">UNDEFINED_KEY</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">prefix/suffix for missing entries.</div>
 </div>
 </div>
@@ -126,7 +132,9 @@ the Spring one, it simply forward <code>resolveLocale</code> calls to the Spring
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">I18nSpringAdapter</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new i18n spring adapter.</div>
+</div>
 </div>
 </section>
 </li>
@@ -188,6 +196,15 @@ the Spring one, it simply forward <code>resolveLocale</code> calls to the Spring
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">logger.</div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -201,6 +218,7 @@ the Spring one, it simply forward <code>resolveLocale</code> calls to the Spring
 <h3>I18nSpringAdapter</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">I18nSpringAdapter</span>()</div>
+<div class="block">Instantiates a new i18n spring adapter.</div>
 </div>
 </section>
 </li>
@@ -272,7 +290,7 @@ the Spring one, it simply forward <code>resolveLocale</code> calls to the Spring
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

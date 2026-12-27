@@ -55,17 +55,27 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#containsTotaledColumns" tabindex="0">containsTotaledColumns</a></li>
+<li><a href="#NO_RESET_GROUP" tabindex="0">NO_RESET_GROUP</a></li>
+<li><a href="#groupNumberToGroupTotal" tabindex="0">groupNumberToGroupTotal</a></li>
+<li><a href="#deepestResetGroup" tabindex="0">deepestResetGroup</a></li>
 <li><a href="#innermostGroup" tabindex="0">innermostGroup</a></li>
+<li><a href="#logger" tabindex="0">logger</a></li>
 <li><a href="#grandTotalSum" tabindex="0">grandTotalSum</a></li>
 <li><a href="#grandTotalNoSum" tabindex="0">grandTotalNoSum</a></li>
 <li><a href="#grandTotalLabel" tabindex="0">grandTotalLabel</a></li>
 <li><a href="#grandTotalDescription" tabindex="0">grandTotalDescription</a></li>
-<li><a href="#tableModel" tabindex="0">tableModel</a></li>
+<li><a href="#subtotalHeaderClass" tabindex="0">subtotalHeaderClass</a></li>
+<li><a href="#subtotalLabelClass" tabindex="0">subtotalLabelClass</a></li>
+<li><a href="#subtotalDesc" tabindex="0">subtotalDesc</a></li>
+<li><a href="#subtotalValueClass" tabindex="0">subtotalValueClass</a></li>
+<li><a href="#headerRows" tabindex="0">headerRows</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -105,11 +115,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#getTotalsRowOpen()" tabindex="0">getTotalsRowOpen()</a></li>
 <li><a href="#getTotalRowLabel(java.lang.String)" tabindex="0">getTotalRowLabel(String)</a></li>
 <li><a href="#formatTotal(org.displaytag.model.HeaderCell,java.lang.Object)" tabindex="0">formatTotal(HeaderCell, Object)</a></li>
-<li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" tabindex="0">init(PageContext, Object)</a></li>
-<li><a href="#getPageContext()" tabindex="0">getPageContext()</a></li>
-<li><a href="#getDecoratedObject()" tabindex="0">getDecoratedObject()</a></li>
-<li><a href="#hasGetterFor(java.lang.String)" tabindex="0">hasGetterFor(String)</a></li>
-<li><a href="#searchGetterFor(java.lang.String)" tabindex="0">searchGetterFor(String)</a></li>
 </ol>
 </li>
 </ol>
@@ -120,8 +125,10 @@ loadScripts(document, 'script');</script>
 <h1 title="Class MultilevelTotalTableDecorator" class="title">Class MultilevelTotalTableDecorator</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="Decorator.html" title="class in org.displaytag.decorator">org.displaytag.decorator.Decorator</a>
 <div class="inheritance"><a href="TableDecorator.html" title="class in org.displaytag.decorator">org.displaytag.decorator.TableDecorator</a>
 <div class="inheritance">org.displaytag.decorator.MultilevelTotalTableDecorator</div>
+</div>
 </div>
 </div>
 <section class="class-description" id="class-description">
@@ -135,6 +142,23 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>(package private) class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="MultilevelTotalTableDecorator.GroupTotals.html" class="type-name-link" title="class in org.displaytag.decorator">MultilevelTotalTableDecorator.GroupTotals</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The Class GroupTotals.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
@@ -144,6 +168,16 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private final boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#containsTotaledColumns" class="member-name-link">containsTotaledColumns</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">If there are no columns that are totaled, we should not issue a totals row.</div>
+</div>
+<div class="col-first odd-row-color"><code>private int</code></div>
+<div class="col-second odd-row-color"><code><a href="#deepestResetGroup" class="member-name-link">deepestResetGroup</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The deepest reset group.</div>
+</div>
 <div class="col-first even-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#grandTotalDescription" class="member-name-link">grandTotalDescription</a></code></div>
 <div class="col-last even-row-color">
@@ -164,17 +198,55 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <div class="col-last odd-row-color">
 <div class="block">CSS class applied to grand total totals.</div>
 </div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, <a href="MultilevelTotalTableDecorator.GroupTotals.html" title="class in org.displaytag.decorator">MultilevelTotalTableDecorator.GroupTotals</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#groupNumberToGroupTotal" class="member-name-link">groupNumberToGroupTotal</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Maps the groups to their current totals.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#headerRows" class="member-name-link">headerRows</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Holds the header rows and their content for a particular group.</div>
+</div>
 <div class="col-first even-row-color"><code>protected int</code></div>
 <div class="col-second even-row-color"><code><a href="#innermostGroup" class="member-name-link">innermostGroup</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">Controls when the subgroup is ended.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#tableModel" class="member-name-link">tableModel</a></code></div>
+<div class="col-first odd-row-color"><code>private final org.slf4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#logger" class="member-name-link">logger</a></code></div>
 <div class="col-last odd-row-color">
-<div class="block">The table model.</div>
+<div class="block">Logger.</div>
+</div>
+<div class="col-first even-row-color"><code>private static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#NO_RESET_GROUP" class="member-name-link">NO_RESET_GROUP</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">No current reset group.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/MessageFormat.html" title="class or interface in java.text" class="external-link">MessageFormat</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#subtotalDesc" class="member-name-link">subtotalDesc</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Message format for subtotal descriptions.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#subtotalHeaderClass" class="member-name-link">subtotalHeaderClass</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">CSS class appplied to subtotal headers.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#subtotalLabelClass" class="member-name-link">subtotalLabelClass</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">CSS class applied to subtotal labels.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#subtotalValueClass" class="member-name-link">subtotalValueClass</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">CSS class applied to subtotal totals.</div>
 </div>
 </div>
+<div class="inherited-list">
+<h3 id="fields-inherited-from-class-org.displaytag.decorator.Decorator">Fields inherited from class&nbsp;<a href="Decorator.html#field-summary" title="class in org.displaytag.decorator">Decorator</a></h3>
+<code><a href="Decorator.html#tableModel">tableModel</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -186,7 +258,9 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">MultilevelTotalTableDecorator</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new multilevel total table decorator.</div>
+</div>
 </div>
 </section>
 </li>
@@ -195,7 +269,7 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button><button id="method-summary-table-tab6" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab6', 3)" class="table-tab">Deprecated Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -244,35 +318,25 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the cell value.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDecoratedObject()" class="member-name-link">getDecoratedObject</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalDescription()" class="member-name-link">getGrandTotalDescription</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">returns the decorated object.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalDescription()" class="member-name-link">getGrandTotalDescription</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the grand total description.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalLabel()" class="member-name-link">getGrandTotalLabel</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalLabel()" class="member-name-link">getGrandTotalLabel</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the grand total label.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalNoSum()" class="member-name-link">getGrandTotalNoSum</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalNoSum()" class="member-name-link">getGrandTotalNoSum</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the grand total no sum.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalSum()" class="member-name-link">getGrandTotalSum</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Gets the grand total sum.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>jakarta.servlet.jsp.PageContext</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPageContext()" class="member-name-link">getPageContext</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getGrandTotalSum()" class="member-name-link">getGrandTotalSum</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">returns the page context.</div>
+<div class="block">Gets the grand total sum.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSubtotalHeaderClass()" class="member-name-link">getSubtotalHeaderClass</a>()</code></div>
@@ -312,19 +376,6 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the totals td open.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasGetterFor(java.lang.String)" class="member-name-link">hasGetterFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Check if a getter exists for a given property.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;pageContext,
- <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;decorated)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
-<div class="block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">use #init(PageContext, Object, TableModel)</div>
-</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;context,
  <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;decorated,
@@ -332,66 +383,61 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Inits the.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#searchGetterFor(java.lang.String)" class="member-name-link">searchGetterFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalDescription(java.lang.String)" class="member-name-link">setGrandTotalDescription</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalDescription)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Looks for a getter for the given property using introspection.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalDescription(java.lang.String)" class="member-name-link">setGrandTotalDescription</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalDescription)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the grand total description.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalLabel(java.lang.String)" class="member-name-link">setGrandTotalLabel</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalLabel)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalLabel(java.lang.String)" class="member-name-link">setGrandTotalLabel</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalLabel)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the grand total label.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalNoSum(java.lang.String)" class="member-name-link">setGrandTotalNoSum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalNoSum)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalNoSum(java.lang.String)" class="member-name-link">setGrandTotalNoSum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalNoSum)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the grand total no sum.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalSum(java.lang.String)" class="member-name-link">setGrandTotalSum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalSum)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGrandTotalSum(java.lang.String)" class="member-name-link">setGrandTotalSum</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;grandTotalSum)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the grand total sum.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalHeaderClass(java.lang.String)" class="member-name-link">setSubtotalHeaderClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subtotalHeaderClass)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalHeaderClass(java.lang.String)" class="member-name-link">setSubtotalHeaderClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subtotalHeaderClass)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the subtotal header class.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalLabel(java.lang.String,java.util.Locale)" class="member-name-link">setSubtotalLabel</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalLabel(java.lang.String,java.util.Locale)" class="member-name-link">setSubtotalLabel</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern,
  <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The pattern to use to generate the subtotal labels.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalLabelClass(java.lang.String)" class="member-name-link">setSubtotalLabelClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subtotalLabelClass)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalLabelClass(java.lang.String)" class="member-name-link">setSubtotalLabelClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subtotalLabelClass)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the subtotal label class.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalValueClass(java.lang.String)" class="member-name-link">setSubtotalValueClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subtotalValueClass)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSubtotalValueClass(java.lang.String)" class="member-name-link">setSubtotalValueClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;subtotalValueClass)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the subtotal value class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startOfGroup(java.lang.String,int)" class="member-name-link">startOfGroup</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startOfGroup(java.lang.String,int)" class="member-name-link">startOfGroup</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
  int&nbsp;group)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Start of group.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startRow()" class="member-name-link">startRow</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#startRow()" class="member-name-link">startRow</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Start row.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#totalAllRows()" class="member-name-link">totalAllRows</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#totalAllRows()" class="member-name-link">totalAllRows</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Issue a grand total row at the bottom.</div>
 </div>
 </div>
@@ -400,6 +446,9 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.displaytag.decorator.TableDecorator">Methods inherited from class&nbsp;<a href="TableDecorator.html#method-summary" title="class in org.displaytag.decorator">TableDecorator</a></h3>
 <code><a href="TableDecorator.html#addRowClass()" title="addRowClass()">addRowClass</a>, <a href="TableDecorator.html#addRowId()" title="addRowId()">addRowId</a>, <a href="TableDecorator.html#evaluate(java.lang.String)" title="evaluate(String)">evaluate</a>, <a href="TableDecorator.html#finish()" title="finish()">finish</a>, <a href="TableDecorator.html#getCurrentRowObject()" title="getCurrentRowObject()">getCurrentRowObject</a>, <a href="TableDecorator.html#getListIndex()" title="getListIndex()">getListIndex</a>, <a href="TableDecorator.html#getViewIndex()" title="getViewIndex()">getViewIndex</a>, <a href="TableDecorator.html#initRow(java.lang.Object,int,int)" title="initRow(Object, int, int)">initRow</a>, <a href="TableDecorator.html#isLastRow()" title="isLastRow()">isLastRow</a></code></div>
+<div class="inherited-list">
+<h3 id="methods-inherited-from-class-org.displaytag.decorator.Decorator">Methods inherited from class&nbsp;<a href="Decorator.html#method-summary" title="class in org.displaytag.decorator">Decorator</a></h3>
+<code><a href="Decorator.html#getDecoratedObject()" title="getDecoratedObject()">getDecoratedObject</a>, <a href="Decorator.html#getPageContext()" title="getPageContext()">getPageContext</a>, <a href="Decorator.html#hasGetterFor(java.lang.String)" title="hasGetterFor(String)">hasGetterFor</a>, <a href="Decorator.html#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" title="init(PageContext, Object)">init</a>, <a href="Decorator.html#searchGetterFor(java.lang.String)" title="searchGetterFor(String)">searchGetterFor</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -415,11 +464,72 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="containsTotaledColumns">
+<h3>containsTotaledColumns</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">containsTotaledColumns</span></div>
+<div class="block">If there are no columns that are totaled, we should not issue a totals row.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#org.displaytag.decorator.MultilevelTotalTableDecorator.containsTotaledColumns">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="NO_RESET_GROUP">
+<h3>NO_RESET_GROUP</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">NO_RESET_GROUP</span></div>
+<div class="block">No current reset group.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#org.displaytag.decorator.MultilevelTotalTableDecorator.NO_RESET_GROUP">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="groupNumberToGroupTotal">
+<h3>groupNumberToGroupTotal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, <a href="MultilevelTotalTableDecorator.GroupTotals.html" title="class in org.displaytag.decorator">MultilevelTotalTableDecorator.GroupTotals</a>&gt;</span>&nbsp;<span class="element-name">groupNumberToGroupTotal</span></div>
+<div class="block">Maps the groups to their current totals.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="deepestResetGroup">
+<h3>deepestResetGroup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">deepestResetGroup</span></div>
+<div class="block">The deepest reset group. Resets on an outer group will force any deeper groups to reset as well.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="innermostGroup">
 <h3>innermostGroup</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">innermostGroup</span></div>
 <div class="block">Controls when the subgroup is ended.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="logger">
+<h3>logger</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">logger</span></div>
+<div class="block">Logger.</div>
 </div>
 </section>
 </li>
@@ -460,15 +570,47 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 </section>
 </li>
 <li>
-<section class="detail" id="tableModel">
-<h3>tableModel</h3>
+<section class="detail" id="subtotalHeaderClass">
+<h3>subtotalHeaderClass</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></span>&nbsp;<span class="element-name">tableModel</span></div>
-<div class="block">The table model.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>1.1</dd>
-</dl>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">subtotalHeaderClass</span></div>
+<div class="block">CSS class appplied to subtotal headers.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="subtotalLabelClass">
+<h3>subtotalLabelClass</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">subtotalLabelClass</span></div>
+<div class="block">CSS class applied to subtotal labels.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="subtotalDesc">
+<h3>subtotalDesc</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/MessageFormat.html" title="class or interface in java.text" class="external-link">MessageFormat</a></span>&nbsp;<span class="element-name">subtotalDesc</span></div>
+<div class="block">Message format for subtotal descriptions.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="subtotalValueClass">
+<h3>subtotalValueClass</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">subtotalValueClass</span></div>
+<div class="block">CSS class applied to subtotal totals.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="headerRows">
+<h3>headerRows</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">headerRows</span></div>
+<div class="block">Holds the header rows and their content for a particular group.</div>
 </div>
 </section>
 </li>
@@ -485,6 +627,7 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
 <h3>MultilevelTotalTableDecorator</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MultilevelTotalTableDecorator</span>()</div>
+<div class="block">Instantiates a new multilevel total table decorator.</div>
 </div>
 </section>
 </li>
@@ -505,6 +648,8 @@ String groupings. Use it directly, subclass it, or use it as an example to bette
  <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span></div>
 <div class="block">Inits the.</div>
 <dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="Decorator.html#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)">init</a></code>&nbsp;in class&nbsp;<code><a href="Decorator.html" title="class in org.displaytag.decorator">Decorator</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>context</code> - the context</dd>
 <dd><code>decorated</code> - the decorated</dd>
@@ -941,89 +1086,6 @@ default value is "{0} Total".</div>
 </div>
 </section>
 </li>
-<li>
-<section class="detail" id="init(jakarta.servlet.jsp.PageContext,java.lang.Object)">
-<h3>init</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">init</span><wbr><span class="parameters">(jakarta.servlet.jsp.PageContext&nbsp;pageContext,
- <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;decorated)</span></div>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">use #init(PageContext, Object, TableModel)</div>
-</div>
-<div class="block">Initialize the TableTecorator instance.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>pageContext</code> - PageContext</dd>
-<dd><code>decorated</code> - decorated object (usually a list)</dd>
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list-long">
-<li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)"><code>init(PageContext, Object, TableModel)</code></a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getPageContext()">
-<h3>getPageContext</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.jsp.PageContext</span>&nbsp;<span class="element-name">getPageContext</span>()</div>
-<div class="block">returns the page context.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>PageContext</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getDecoratedObject()">
-<h3>getDecoratedObject</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">getDecoratedObject</span>()</div>
-<div class="block">returns the decorated object.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>Object</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="hasGetterFor(java.lang.String)">
-<h3>hasGetterFor</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasGetterFor</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</span></div>
-<div class="block">Check if a getter exists for a given property. Uses cached info if property has already been requested. This
-method only check for a simple property, if pPropertyName contains multiple tokens only the first part is
-evaluated</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>propertyName</code> - name of the property to check</dd>
-<dt>Returns:</dt>
-<dd>boolean true if the decorator has a getter for the given property</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="searchGetterFor(java.lang.String)">
-<h3>searchGetterFor</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">searchGetterFor</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</span></div>
-<div class="block">Looks for a getter for the given property using introspection.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>propertyName</code> - name of the property to check</dd>
-<dt>Returns:</dt>
-<dd>boolean true if the decorator has a getter for the given property</dd>
-</dl>
-</div>
-</section>
-</li>
 </ul>
 </section>
 </li>
@@ -1032,7 +1094,7 @@ evaluated</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

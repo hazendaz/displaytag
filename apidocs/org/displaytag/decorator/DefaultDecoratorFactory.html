@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#loadTableDecorator(jakarta.servlet.jsp.PageContext,java.lang.String)" tabindex="0">loadTableDecorator(PageContext, String)</a></li>
+<li><a href="#lookup(jakarta.servlet.jsp.PageContext,java.lang.String)" tabindex="0">lookup(PageContext, String)</a></li>
 <li><a href="#loadTableTotaler(jakarta.servlet.jsp.PageContext,java.lang.String)" tabindex="0">loadTableTotaler(PageContext, String)</a></li>
 <li><a href="#loadColumnDecorator(jakarta.servlet.jsp.PageContext,java.lang.String)" tabindex="0">loadColumnDecorator(PageContext, String)</a></li>
 </ol>
@@ -103,7 +104,9 @@ implements <a href="DecoratorFactory.html" title="interface in org.displaytag.de
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">DefaultDecoratorFactory</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new default decorator factory.</div>
+</div>
 </div>
 </section>
 </li>
@@ -141,6 +144,12 @@ make sure it is a subclass of the TableDecorator object).</div>
 <div class="block">
 If the user has specified a table totaler, then this method takes care of creating the totaler.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lookup(jakarta.servlet.jsp.PageContext,java.lang.String)" class="member-name-link">lookup</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;pageContext,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;decoratorName)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Lookup.</div>
+</div>
 </div>
 </div>
 </div>
@@ -163,6 +172,7 @@ If the user has specified a table totaler, then this method takes care of creati
 <h3>DefaultDecoratorFactory</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">DefaultDecoratorFactory</span>()</div>
+<div class="block">Instantiates a new default decorator factory.</div>
 </div>
 </section>
 </li>
@@ -205,6 +215,26 @@ reflection</li>
 <dd>instance of TableDecorator</dd>
 <dt>Throws:</dt>
 <dd><code><a href="../exception/DecoratorInstantiationException.html" title="class in org.displaytag.exception">DecoratorInstantiationException</a></code> - if unable to load specified TableDecorator</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="lookup(jakarta.servlet.jsp.PageContext,java.lang.String)">
+<h3>lookup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">lookup</span><wbr><span class="parameters">(jakarta.servlet.jsp.PageContext&nbsp;pageContext,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;decoratorName)</span>
+               throws <span class="exceptions"><a href="../exception/DecoratorInstantiationException.html" title="class in org.displaytag.exception">DecoratorInstantiationException</a></span></div>
+<div class="block">Lookup.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>pageContext</code> - the page context</dd>
+<dd><code>decoratorName</code> - the decorator name</dd>
+<dt>Returns:</dt>
+<dd>the object</dd>
+<dt>Throws:</dt>
+<dd><code><a href="../exception/DecoratorInstantiationException.html" title="class in org.displaytag.exception">DecoratorInstantiationException</a></code> - the decorator instantiation exception</dd>
 </dl>
 </div>
 </section>
@@ -287,7 +317,7 @@ reflection</li>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

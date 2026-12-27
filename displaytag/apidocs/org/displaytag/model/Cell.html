@@ -61,10 +61,13 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#EMPTY_CELL" tabindex="0">EMPTY_CELL</a></li>
+<li><a href="#staticValue" tabindex="0">staticValue</a></li>
+<li><a href="#attributes" tabindex="0">attributes</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
+<li><a href="#%3Cinit%3E()" tabindex="0">Cell()</a></li>
 <li><a href="#%3Cinit%3E(java.lang.Object)" tabindex="0">Cell(Object)</a></li>
 </ol>
 </li>
@@ -115,10 +118,20 @@ iteration.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="Cell.html" title="class in org.displaytag.model">Cell</a></code></div>
-<div class="col-second even-row-color"><code><a href="#EMPTY_CELL" class="member-name-link">EMPTY_CELL</a></code></div>
+<div class="col-first even-row-color"><code>private <a href="../util/HtmlAttributeMap.html" title="class in org.displaytag.util">HtmlAttributeMap</a></code></div>
+<div class="col-second even-row-color"><code><a href="#attributes" class="member-name-link">attributes</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Per row html attributes (style, class).</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="Cell.html" title="class in org.displaytag.model">Cell</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#EMPTY_CELL" class="member-name-link">EMPTY_CELL</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">empty cell object.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color"><code><a href="#staticValue" class="member-name-link">staticValue</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">content of the cell.</div>
 </div>
 </div>
 </section>
@@ -128,11 +141,18 @@ iteration.</div>
 <section class="constructor-summary" id="constructor-summary">
 <h2>Constructor Summary</h2>
 <div class="caption"><span>Constructors</span></div>
-<div class="summary-table two-column-summary">
-<div class="table-header col-first">Constructor</div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.Object)" class="member-name-link">Cell</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-first even-row-color"><code>private </code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">Cell</a>()</code></div>
 <div class="col-last even-row-color">
+<div class="block">Creates a new empty cell.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.Object)" class="member-name-link">Cell</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates a cell with a static value.</div>
 </div>
 </div>
@@ -206,6 +226,24 @@ iteration.</div>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="staticValue">
+<h3>staticValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">staticValue</span></div>
+<div class="block">content of the cell.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="attributes">
+<h3>attributes</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../util/HtmlAttributeMap.html" title="class in org.displaytag.util">HtmlAttributeMap</a></span>&nbsp;<span class="element-name">attributes</span></div>
+<div class="block">Per row html attributes (style, class).</div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -214,6 +252,15 @@ iteration.</div>
 <section class="constructor-details" id="constructor-detail">
 <h2>Constructor Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="&lt;init&gt;()">
+<h3>Cell</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name">Cell</span>()</div>
+<div class="block">Creates a new empty cell. This should never be done, use EMPTY_CELL instead.</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="&lt;init&gt;(java.lang.Object)">
 <h3>Cell</h3>
@@ -343,7 +390,7 @@ iteration.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

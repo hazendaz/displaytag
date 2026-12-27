@@ -66,6 +66,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#howManyGroups" tabindex="0">howManyGroups</a></li>
 <li><a href="#currentRowNumber" tabindex="0">currentRowNumber</a></li>
 <li><a href="#tableModel" tabindex="0">tableModel</a></li>
+<li><a href="#openedColumns" tabindex="0">openedColumns</a></li>
+<li><a href="#groupingValuesByColumn" tabindex="0">groupingValuesByColumn</a></li>
+<li><a href="#closedColumns" tabindex="0">closedColumns</a></li>
 <li><a href="#WHOLE_TABLE" tabindex="0">WHOLE_TABLE</a></li>
 </ol>
 </li>
@@ -122,15 +125,25 @@ or of the decorator to actually output the results.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
-<div class="col-second even-row-color"><code><a href="#currentRowNumber" class="member-name-link">currentRowNumber</a></code></div>
+<div class="col-first even-row-color"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#closedColumns" class="member-name-link">closedColumns</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The closed columns.</div>
+</div>
+<div class="col-first odd-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#currentRowNumber" class="member-name-link">currentRowNumber</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The current row number.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second odd-row-color"><code><a href="#firstRowForEachGroup" class="member-name-link">firstRowForEachGroup</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#firstRowForEachGroup" class="member-name-link">firstRowForEachGroup</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The first row for each group.</div>
+</div>
+<div class="col-first odd-row-color"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link">TreeMap</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#groupingValuesByColumn" class="member-name-link">groupingValuesByColumn</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The grouping values by column.</div>
 </div>
 <div class="col-first even-row-color"><code>protected int</code></div>
 <div class="col-second even-row-color"><code><a href="#howManyGroups" class="member-name-link">howManyGroups</a></code></div>
@@ -147,14 +160,19 @@ or of the decorator to actually output the results.</div>
 <div class="col-last even-row-color">
 <div class="block">The Constant NULL.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#tableModel" class="member-name-link">tableModel</a></code></div>
+<div class="col-first odd-row-color"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#openedColumns" class="member-name-link">openedColumns</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">The opened columns.</div>
+</div>
+<div class="col-first even-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
+<div class="col-second even-row-color"><code><a href="#tableModel" class="member-name-link">tableModel</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The table model.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
-<div class="col-second even-row-color"><code><a href="#WHOLE_TABLE" class="member-name-link">WHOLE_TABLE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#WHOLE_TABLE" class="member-name-link">WHOLE_TABLE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Magic constant to indicate that we want the whole list, not just a subgroup.</div>
 </div>
 </div>
@@ -169,7 +187,9 @@ or of the decorator to actually output the results.</div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">TableTotaler</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new table totaler.</div>
+</div>
 </div>
 </section>
 </li>
@@ -334,6 +354,33 @@ or of the decorator to actually output the results.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="openedColumns">
+<h3>openedColumns</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">openedColumns</span></div>
+<div class="block">The opened columns.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="groupingValuesByColumn">
+<h3>groupingValuesByColumn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/TreeMap.html" title="class or interface in java.util" class="external-link">TreeMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">groupingValuesByColumn</span></div>
+<div class="block">The grouping values by column.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="closedColumns">
+<h3>closedColumns</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</span>&nbsp;<span class="element-name">closedColumns</span></div>
+<div class="block">The closed columns.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="WHOLE_TABLE">
 <h3>WHOLE_TABLE</h3>
 <div class="horizontal-scroll">
@@ -355,6 +402,7 @@ or of the decorator to actually output the results.</div>
 <h3>TableTotaler</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">TableTotaler</span>()</div>
+<div class="block">Instantiates a new table totaler.</div>
 </div>
 </section>
 </li>
@@ -582,7 +630,7 @@ or of the decorator to actually output the results.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

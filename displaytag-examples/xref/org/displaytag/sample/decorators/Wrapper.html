@@ -81,8 +81,8 @@
 <a class="jxr_linenumber" name="L73" href="#L73">73</a>  <em class="jxr_javadoccomment">     * @return the link 1</em>
 <a class="jxr_linenumber" name="L74" href="#L74">74</a>  <em class="jxr_javadoccomment">     */</em>
 <a class="jxr_linenumber" name="L75" href="#L75">75</a>      <strong class="jxr_keyword">public</strong> String getLink1() {
-<a class="jxr_linenumber" name="L76" href="#L76">76</a>          <a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a> object = (<a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a>) getCurrentRowObject();
-<a class="jxr_linenumber" name="L77" href="#L77">77</a>          <strong class="jxr_keyword">int</strong> index = getListIndex();
+<a class="jxr_linenumber" name="L76" href="#L76">76</a>          <strong class="jxr_keyword">final</strong> <a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a> object = (<a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a>) getCurrentRowObject();
+<a class="jxr_linenumber" name="L77" href="#L77">77</a>          <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> index = getListIndex();
 <a class="jxr_linenumber" name="L78" href="#L78">78</a>  
 <a class="jxr_linenumber" name="L79" href="#L79">79</a>          <strong class="jxr_keyword">return</strong> <span class="jxr_string">"&lt;a href=\&quot;details.jsp?index="</span> + index + <span class="jxr_string">"\&quot;&gt;"</span> + object.getId() + <span class="jxr_string">"&lt;/a&gt;"</span>;
 <a class="jxr_linenumber" name="L80" href="#L80">80</a>      }
@@ -94,8 +94,8 @@
 <a class="jxr_linenumber" name="L86" href="#L86">86</a>  <em class="jxr_javadoccomment">     * @return the link 2</em>
 <a class="jxr_linenumber" name="L87" href="#L87">87</a>  <em class="jxr_javadoccomment">     */</em>
 <a class="jxr_linenumber" name="L88" href="#L88">88</a>      <strong class="jxr_keyword">public</strong> String getLink2() {
-<a class="jxr_linenumber" name="L89" href="#L89">89</a>          <a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a> object = (<a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a>) getCurrentRowObject();
-<a class="jxr_linenumber" name="L90" href="#L90">90</a>          <strong class="jxr_keyword">int</strong> id = object.getId();
+<a class="jxr_linenumber" name="L89" href="#L89">89</a>          <strong class="jxr_keyword">final</strong> <a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a> object = (<a name="ListObject" href="../../../../org/displaytag/sample/ListObject.html#ListObject">ListObject</a>) getCurrentRowObject();
+<a class="jxr_linenumber" name="L90" href="#L90">90</a>          <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> id = object.getId();
 <a class="jxr_linenumber" name="L91" href="#L91">91</a>  
 <a class="jxr_linenumber" name="L92" href="#L92">92</a>          <strong class="jxr_keyword">return</strong> <span class="jxr_string">"&lt;a href=\&quot;details.jsp?id="</span> + id + <span class="jxr_string">"&amp;amp;action=view\&quot;&gt;View&lt;/a&gt; | "</span> + <span class="jxr_string">"&lt;a href=\&quot;details.jsp?id="</span> + id
 <a class="jxr_linenumber" name="L93" href="#L93">93</a>                  + <span class="jxr_string">"&amp;amp;action=edit\&quot;&gt;Edit&lt;/a&gt; | "</span> + <span class="jxr_string">"&lt;a href=\&quot;details.jsp?id="</span> + id
@@ -104,6 +104,6 @@
 <a class="jxr_linenumber" name="L96" href="#L96">96</a>  }
 </pre>
 <hr/>
-<div id="footer">© 2002–2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a></div>
+<div id="footer">© 2002–2026 <a href="https://github.com/hazendaz/">hazendaz</a></div>
 </body>
 </html>

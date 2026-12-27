@@ -55,8 +55,16 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#serialVersionUID" tabindex="0">serialVersionUID</a></li>
+<li><a href="#sourceClass" tabindex="0">sourceClass</a></li>
+<li><a href="#nestedException" tabindex="0">nestedException</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(java.lang.Class,java.lang.String)" tabindex="0">BaseNestableJspTagException(Class, String)</a></li>
@@ -95,7 +103,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="DecoratorException.html" title="class in org.displaytag.exception">DecoratorException</a>, <a href="DecoratorInstantiationException.html" title="class in org.displaytag.exception">DecoratorInstantiationException</a>, <a href="ExportException.html" title="class in org.displaytag.exception">ExportException</a>, <a href="InvalidTagAttributeValueException.html" title="class in org.displaytag.exception">InvalidTagAttributeValueException</a>, <a href="MissingAttributeException.html" title="class in org.displaytag.exception">MissingAttributeException</a>, <a href="ObjectLookupException.html" title="class in org.displaytag.exception">ObjectLookupException</a>, <a href="TagStructureException.html" title="class in org.displaytag.exception">TagStructureException</a></code></dd>
+<dd><code><a href="DecoratorException.html" title="class in org.displaytag.exception">DecoratorException</a>, <a href="DecoratorInstantiationException.html" title="class in org.displaytag.exception">DecoratorInstantiationException</a>, <a href="../export/excel/DefaultHssfExportView.HssfGenerationException.html" title="class in org.displaytag.export.excel">DefaultHssfExportView.HssfGenerationException</a>, <a href="../export/DefaultItextExportView.ItextGenerationException.html" title="class in org.displaytag.export">DefaultItextExportView.ItextGenerationException</a>, <a href="../export/excel/ExcelUtils.ExcelGenerationException.html" title="class in org.displaytag.export.excel">ExcelUtils.ExcelGenerationException</a>, <a href="ExportException.html" title="class in org.displaytag.exception">ExportException</a>, <a href="InvalidTagAttributeValueException.html" title="class in org.displaytag.exception">InvalidTagAttributeValueException</a>, <a href="MissingAttributeException.html" title="class in org.displaytag.exception">MissingAttributeException</a>, <a href="ObjectLookupException.html" title="class in org.displaytag.exception">ObjectLookupException</a>, <a href="../export/PdfView.PdfGenerationException.html" title="class in org.displaytag.export">PdfView.PdfGenerationException</a>, <a href="TagStructureException.html" title="class in org.displaytag.exception">TagStructureException</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -114,6 +122,33 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a></code></div>
+<div class="col-second even-row-color"><code><a href="#nestedException" class="member-name-link">nestedException</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">previous exception.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final long</code></div>
+<div class="col-second odd-row-color"><code><a href="#serialVersionUID" class="member-name-link">serialVersionUID</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Stable serialVersionUID.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a><wbr>&lt;?&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#sourceClass" class="member-name-link">sourceClass</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Class where the exception has been generated.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -177,6 +212,49 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="serialVersionUID">
+<h3>serialVersionUID</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">serialVersionUID</span></div>
+<div class="block">Stable serialVersionUID.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#org.displaytag.exception.BaseNestableJspTagException.serialVersionUID">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sourceClass">
+<h3>sourceClass</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Class.html" title="class or interface in java.lang" class="external-link">Class</a>&lt;?&gt;</span>&nbsp;<span class="element-name">sourceClass</span></div>
+<div class="block">Class where the exception has been generated.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nestedException">
+<h3>nestedException</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a></span>&nbsp;<span class="element-name">nestedException</span></div>
+<div class="block">previous exception.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -279,7 +357,7 @@ loadScripts(document, 'script');</script>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

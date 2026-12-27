@@ -59,6 +59,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#table" tabindex="0">table</a></li>
+<li><a href="#font" tabindex="0">font</a></li>
 <li><a href="#tableModel" tabindex="0">tableModel</a></li>
 </ol>
 </li>
@@ -74,6 +76,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#startRow()" tabindex="0">startRow()</a></li>
 <li><a href="#writeCityTotal(java.lang.String,double)" tabindex="0">writeCityTotal(String, double)</a></li>
 <li><a href="#writeGrandTotal(double)" tabindex="0">writeGrandTotal(double)</a></li>
+<li><a href="#writeTotal(java.lang.String,double)" tabindex="0">writeTotal(String, double)</a></li>
+<li><a href="#getCell(java.lang.String)" tabindex="0">getCell(String)</a></li>
+<li><a href="#assertRequiredState()" tabindex="0">assertRequiredState()</a></li>
 <li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" tabindex="0">init(PageContext, Object)</a></li>
 <li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)" tabindex="0">init(PageContext, Object, TableModel)</a></li>
 <li><a href="#getPageContext()" tabindex="0">getPageContext()</a></li>
@@ -128,6 +133,16 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private com.lowagie.text.Font</code></div>
+<div class="col-second even-row-color"><code><a href="#font" class="member-name-link">font</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The iText font used to render the totals.</div>
+</div>
+<div class="col-first odd-row-color"><code>private com.lowagie.text.pdf.PdfPTable</code></div>
+<div class="col-second odd-row-color"><code><a href="#table" class="member-name-link">table</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The iText table in which the totals are rendered.</div>
+</div>
 <div class="col-first even-row-color"><code>protected org.displaytag.model.TableModel</code></div>
 <div class="col-second even-row-color"><code><a href="#tableModel" class="member-name-link">tableModel</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
@@ -143,7 +158,9 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">ItextTotalWrapper</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new itext total wrapper.</div>
+</div>
 </div>
 </section>
 </li>
@@ -158,6 +175,16 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#assertRequiredState()" class="member-name-link">assertRequiredState</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Asserts that the table and font properties needed have been set by the client.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private com.lowagie.text.pdf.PdfPCell</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCell(java.lang.String)" class="member-name-link">getCell</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Obtain a cell with the given value.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDecoratedObject()" class="member-name-link">getDecoratedObject</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -207,6 +234,12 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes the table grand total</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTotal(java.lang.String,double)" class="member-name-link">writeTotal</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ double&nbsp;total)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Writes a total line.</div>
+</div>
 </div>
 </div>
 </div>
@@ -231,6 +264,24 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="table">
+<h3>table</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">com.lowagie.text.pdf.PdfPTable</span>&nbsp;<span class="element-name">table</span></div>
+<div class="block">The iText table in which the totals are rendered.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="font">
+<h3>font</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">com.lowagie.text.Font</span>&nbsp;<span class="element-name">font</span></div>
+<div class="block">The iText font used to render the totals.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="tableModel">
 <h3>tableModel</h3>
 <div class="horizontal-scroll">
@@ -251,6 +302,7 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 <h3>ItextTotalWrapper</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ItextTotalWrapper</span>()</div>
+<div class="block">Instantiates a new itext total wrapper.</div>
 </div>
 </section>
 </li>
@@ -350,6 +402,49 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 </section>
 </li>
 <li>
+<section class="detail" id="writeTotal(java.lang.String,double)">
+<h3>writeTotal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeTotal</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ double&nbsp;total)</span></div>
+<div class="block">Writes a total line.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Total message.</dd>
+<dd><code>total</code> - Total number.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCell(java.lang.String)">
+<h3>getCell</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">com.lowagie.text.pdf.PdfPCell</span>&nbsp;<span class="element-name">getCell</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Obtain a cell with the given value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Value to display in the cell.</dd>
+<dt>Returns:</dt>
+<dd>A cell with the given value.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="assertRequiredState()">
+<h3>assertRequiredState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">assertRequiredState</span>()</div>
+<div class="block">Asserts that the table and font properties needed have been set by the client.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if the required properties are not null; false otherwise.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="init(jakarta.servlet.jsp.PageContext,java.lang.Object)">
 <h3>init</h3>
 <div class="horizontal-scroll">
@@ -410,7 +505,7 @@ implements org.displaytag.render.ItextTableWriter.ItextDecorator</span></div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

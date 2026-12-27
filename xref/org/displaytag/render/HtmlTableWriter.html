@@ -615,7 +615,7 @@
 <a class="jxr_linenumber" name="L607" href="#L607">607</a>                 <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">boolean</strong> sortAscending = SortOrderEnum.ASCENDING.equals(headerCell.getDefaultSortOrder());
 <a class="jxr_linenumber" name="L608" href="#L608">608</a>                 nowOrderAscending = headerCell.isAlreadySorted() ? !model.isSortOrderAscending() : sortAscending;
 <a class="jxr_linenumber" name="L609" href="#L609">609</a>             } <strong class="jxr_keyword">else</strong> {
-<a class="jxr_linenumber" name="L610" href="#L610">610</a>                 nowOrderAscending = (!headerCell.isAlreadySorted() || !model.isSortOrderAscending());
+<a class="jxr_linenumber" name="L610" href="#L610">610</a>                 nowOrderAscending = !headerCell.isAlreadySorted() || !model.isSortOrderAscending();
 <a class="jxr_linenumber" name="L611" href="#L611">611</a>             }
 <a class="jxr_linenumber" name="L612" href="#L612">612</a> 
 <a class="jxr_linenumber" name="L613" href="#L613">613</a>             <strong class="jxr_keyword">final</strong> <strong class="jxr_keyword">int</strong> sortOrderParam = nowOrderAscending ? SortOrderEnum.ASCENDING.getCode()
@@ -833,6 +833,6 @@
 <a class="jxr_linenumber" name="L825" href="#L825">825</a> }
 </pre>
 <hr/>
-<div id="footer">© 2002–2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a></div>
+<div id="footer">© 2002–2026 <a href="https://github.com/hazendaz/">hazendaz</a></div>
 </body>
 </html>

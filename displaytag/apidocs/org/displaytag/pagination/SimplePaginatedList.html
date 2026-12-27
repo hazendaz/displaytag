@@ -55,8 +55,16 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#fullList" tabindex="0">fullList</a></li>
+<li><a href="#objectsPerPage" tabindex="0">objectsPerPage</a></li>
+<li><a href="#currentPage" tabindex="0">currentPage</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(int,int)" tabindex="0">SimplePaginatedList(int, int)</a></li>
@@ -98,6 +106,33 @@ implements <a href="PaginatedList.html" title="interface in org.displaytag.pagin
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private final int</code></div>
+<div class="col-second even-row-color"><code><a href="#currentPage" class="member-name-link">currentPage</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Current page (starting from 1).</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#fullList" class="member-name-link">fullList</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">wrapped list.</div>
+</div>
+<div class="col-first even-row-color"><code>private final int</code></div>
+<div class="col-second even-row-color"><code><a href="#objectsPerPage" class="member-name-link">objectsPerPage</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Number of objects per page.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -172,6 +207,41 @@ implements <a href="PaginatedList.html" title="interface in org.displaytag.pagin
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="fullList">
+<h3>fullList</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&gt;</span>&nbsp;<span class="element-name">fullList</span></div>
+<div class="block">wrapped list.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="objectsPerPage">
+<h3>objectsPerPage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">objectsPerPage</span></div>
+<div class="block">Number of objects per page.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="currentPage">
+<h3>currentPage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">currentPage</span></div>
+<div class="block">Current page (starting from 1).</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -355,7 +425,7 @@ implements <a href="PaginatedList.html" title="interface in org.displaytag.pagin
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

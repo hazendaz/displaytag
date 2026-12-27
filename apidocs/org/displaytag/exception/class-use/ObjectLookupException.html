@@ -83,14 +83,19 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">Calculates the cell content, cropping or linking the value as needed.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../../model/Column.html#getValue(boolean)" class="member-name-link">getValue</a><wbr>(boolean&nbsp;decorated)</code></div>
+<div class="col-first odd-row-color"><code>private <a href="../../util/Href.html" title="interface in org.displaytag.util">Href</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../../model/Column.html#getColumnHref(java.lang.String)" class="member-name-link">getColumnHref</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;columnContent)</code></div>
 <div class="col-last odd-row-color">
+<div class="block">Generates the href for the column using paramName/property/scope.</div>
+</div>
+<div class="col-first even-row-color"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../../model/Column.html#getValue(boolean)" class="member-name-link">getValue</a><wbr>(boolean&nbsp;decorated)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Gets the value, after calling the table / column decorator is requested.</div>
 </div>
-<div class="col-first even-row-color"><code>void</code></div>
-<div class="col-second even-row-color"><span class="type-name-label">Column.</span><code><a href="../../model/Column.html#initialize()" class="member-name-link">initialize</a>()</code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>void</code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">Column.</span><code><a href="../../model/Column.html#initialize()" class="member-name-link">initialize</a>()</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Initialize the cell value.</div>
 </div>
 </div>
@@ -125,9 +130,14 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second even-row-color"><span class="type-name-label">TemplateTag.</span><code><a href="../../tags/TemplateTag.html#evaluateExpression(java.lang.String)" class="member-name-link">evaluateExpression</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expression)</code></div>
+<div class="col-first even-row-color"><code>private void</code></div>
+<div class="col-second even-row-color"><span class="type-name-label">ColumnTag.</span><code><a href="../../tags/ColumnTag.html#addHeaderToTable(org.displaytag.tags.TableTag)" class="member-name-link">addHeaderToTable</a><wbr>(<a href="../../tags/TableTag.html" title="class in org.displaytag.tags">TableTag</a>&nbsp;tableTag)</code></div>
 <div class="col-last even-row-color">
+<div class="block">Adds the current header to the table model calling addColumn in the parent table tag.</div>
+</div>
+<div class="col-first odd-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color"><span class="type-name-label">TemplateTag.</span><code><a href="../../tags/TemplateTag.html#evaluateExpression(java.lang.String)" class="member-name-link">evaluateExpression</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expression)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">
 evaluate an expression in a way similar to LE in jstl.</div>
 </div>
@@ -163,7 +173,7 @@ Returns the value of a property in the given bean.</div>
 </section>
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

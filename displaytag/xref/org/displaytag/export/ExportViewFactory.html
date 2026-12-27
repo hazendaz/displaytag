@@ -150,8 +150,8 @@
 <a class="jxr_linenumber" name="L142" href="#L142">142</a> 
 <a class="jxr_linenumber" name="L143" href="#L143">143</a>         <strong class="jxr_keyword">try</strong> {
 <a class="jxr_linenumber" name="L144" href="#L144">144</a>             view = viewClass.getDeclaredConstructor().newInstance();
-<a class="jxr_linenumber" name="L145" href="#L145">145</a>         } <strong class="jxr_keyword">catch</strong> (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
-<a class="jxr_linenumber" name="L146" href="#L146">146</a>                 | NoSuchMethodException | SecurityException e) {
+<a class="jxr_linenumber" name="L145" href="#L145">145</a>         } <strong class="jxr_keyword">catch</strong> (<strong class="jxr_keyword">final</strong> InstantiationException | IllegalAccessException | IllegalArgumentException
+<a class="jxr_linenumber" name="L146" href="#L146">146</a>                 | InvocationTargetException | NoSuchMethodException | SecurityException e) {
 <a class="jxr_linenumber" name="L147" href="#L147">147</a>             <em class="jxr_comment">// should not happen (class has already been instantiated before)</em>
 <a class="jxr_linenumber" name="L148" href="#L148">148</a>             <strong class="jxr_keyword">throw</strong> <strong class="jxr_keyword">new</strong> <a name="WrappedRuntimeException" href="../../../org/displaytag/exception/WrappedRuntimeException.html#WrappedRuntimeException">WrappedRuntimeException</a>(<strong class="jxr_keyword">this</strong>.getClass(), e);
 <a class="jxr_linenumber" name="L149" href="#L149">149</a>         }
@@ -163,6 +163,6 @@
 <a class="jxr_linenumber" name="L155" href="#L155">155</a> }
 </pre>
 <hr/>
-<div id="footer">© 2002–2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a></div>
+<div id="footer">© 2002–2026 <a href="https://github.com/hazendaz/">hazendaz</a></div>
 </body>
 </html>

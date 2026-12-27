@@ -55,9 +55,26 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#logger" tabindex="0">logger</a></li>
+<li><a href="#properties" tabindex="0">properties</a></li>
+<li><a href="#out" tabindex="0">out</a></li>
+<li><a href="#paramEncoder" tabindex="0">paramEncoder</a></li>
+<li><a href="#baseHref" tabindex="0">baseHref</a></li>
+<li><a href="#export" tabindex="0">export</a></li>
+<li><a href="#captionTag" tabindex="0">captionTag</a></li>
+<li><a href="#paginatedList" tabindex="0">paginatedList</a></li>
+<li><a href="#listHelper" tabindex="0">listHelper</a></li>
+<li><a href="#pagesize" tabindex="0">pagesize</a></li>
+<li><a href="#attributeMap" tabindex="0">attributeMap</a></li>
+<li><a href="#uid" tabindex="0">uid</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(org.displaytag.properties.TableProperties,org.displaytag.util.Href,boolean,jakarta.servlet.jsp.JspWriter,org.displaytag.tags.CaptionTag,org.displaytag.pagination.PaginatedList,org.displaytag.pagination.SmartListHelper,int,org.displaytag.util.HtmlAttributeMap,java.lang.String)" tabindex="0">HtmlTableWriter(TableProperties, Href, boolean, JspWriter, CaptionTag, PaginatedList, SmartListHelper, int, HtmlAttributeMap, String)</a></li>
@@ -67,6 +84,10 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#writeTopBanner(org.displaytag.model.TableModel)" tabindex="0">writeTopBanner(TableModel)</a></li>
 <li><a href="#writeTableOpener(org.displaytag.model.TableModel)" tabindex="0">writeTableOpener(TableModel)</a></li>
+<li><a href="#writeFormFields(org.displaytag.model.TableModel)" tabindex="0">writeFormFields(TableModel)</a></li>
+<li><a href="#writeField(java.lang.String,java.lang.Object)" tabindex="0">writeField(String, Object)</a></li>
+<li><a href="#esc(java.lang.Object)" tabindex="0">esc(Object)</a></li>
+<li><a href="#addIfMissing(java.util.Map,java.lang.String)" tabindex="0">addIfMissing(Map, String)</a></li>
 <li><a href="#writeCaption(org.displaytag.model.TableModel)" tabindex="0">writeCaption(TableModel)</a></li>
 <li><a href="#writePreBodyFooter(org.displaytag.model.TableModel)" tabindex="0">writePreBodyFooter(TableModel)</a></li>
 <li><a href="#writeTableBodyOpener(org.displaytag.model.TableModel)" tabindex="0">writeTableBodyOpener(TableModel)</a></li>
@@ -85,8 +106,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#writeColumnValue(java.lang.Object,org.displaytag.model.Column)" tabindex="0">writeColumnValue(Object, Column)</a></li>
 <li><a href="#writeEmptyListRowMessage(java.lang.String)" tabindex="0">writeEmptyListRowMessage(String)</a></li>
 <li><a href="#writeTableHeader(org.displaytag.model.TableModel)" tabindex="0">writeTableHeader(TableModel)</a></li>
+<li><a href="#getSortingHref(org.displaytag.model.HeaderCell,org.displaytag.model.TableModel)" tabindex="0">getSortingHref(HeaderCell, TableModel)</a></li>
+<li><a href="#encodeParameter(java.lang.String,org.displaytag.model.TableModel)" tabindex="0">encodeParameter(String, TableModel)</a></li>
 <li><a href="#writeNavigationAndExportLinks(org.displaytag.model.TableModel)" tabindex="0">writeNavigationAndExportLinks(TableModel)</a></li>
 <li><a href="#writeSearchResultAndNavigation(org.displaytag.model.TableModel)" tabindex="0">writeSearchResultAndNavigation(TableModel)</a></li>
+<li><a href="#writeExportLinks(org.displaytag.model.TableModel)" tabindex="0">writeExportLinks(TableModel)</a></li>
 <li><a href="#getOpenTag()" tabindex="0">getOpenTag()</a></li>
 <li><a href="#write(java.lang.String)" tabindex="0">write(String)</a></li>
 <li><a href="#write(java.lang.Object)" tabindex="0">write(Object)</a></li>
@@ -126,13 +150,89 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="inherited-list">
+<h3 id="nested-classes-inherited-from-class-org.displaytag.render.TableWriterTemplate">Nested classes/interfaces inherited from class&nbsp;<a href="TableWriterTemplate.html#nested-class-summary" title="class in org.displaytag.render">TableWriterTemplate</a></h3>
+<code><a href="TableWriterTemplate.CellStruct.html" title="class in org.displaytag.render">TableWriterTemplate.CellStruct</a></code></div>
+</section>
+</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private final <a href="../util/HtmlAttributeMap.html" title="class in org.displaytag.util">HtmlAttributeMap</a></code></div>
+<div class="col-second even-row-color"><code><a href="#attributeMap" class="member-name-link">attributeMap</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The attribute map.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="../util/Href.html" title="interface in org.displaytag.util">Href</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#baseHref" class="member-name-link">baseHref</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">base href used for links.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="../tags/CaptionTag.html" title="class in org.displaytag.tags">CaptionTag</a></code></div>
+<div class="col-second even-row-color"><code><a href="#captionTag" class="member-name-link">captionTag</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The caption tag.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#export" class="member-name-link">export</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">add export links.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="../pagination/SmartListHelper.html" title="class in org.displaytag.pagination">SmartListHelper</a></code></div>
+<div class="col-second even-row-color"><code><a href="#listHelper" class="member-name-link">listHelper</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Used by various functions when the person wants to do paging.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#logger" class="member-name-link">logger</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Logger.</div>
+</div>
+<div class="col-first even-row-color"><code>private final jakarta.servlet.jsp.JspWriter</code></div>
+<div class="col-second even-row-color"><code><a href="#out" class="member-name-link">out</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Output destination.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#pagesize" class="member-name-link">pagesize</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">page size.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="../pagination/PaginatedList.html" title="interface in org.displaytag.pagination">PaginatedList</a><wbr>&lt;<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#paginatedList" class="member-name-link">paginatedList</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The paginated list containing the external pagination and sort parameters The presence of this paginated list is
+what determines if external pagination and sorting is used or not.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="../util/ParamEncoder.html" title="class in org.displaytag.util">ParamEncoder</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#paramEncoder" class="member-name-link">paramEncoder</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The param encoder used to generate unique parameter names.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="../properties/TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></code></div>
+<div class="col-second even-row-color"><code><a href="#properties" class="member-name-link">properties</a></code></div>
+<div class="col-last even-row-color">
+<div class="block"><code>TableProperties</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#uid" class="member-name-link">uid</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Unique table id.</div>
+</div>
+</div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.displaytag.render.TableWriterTemplate">Fields inherited from class&nbsp;<a href="TableWriterTemplate.html#field-summary" title="class in org.displaytag.render">TableWriterTemplate</a></h3>
-<code><a href="TableWriterTemplate.html#GROUP_END">GROUP_END</a>, <a href="TableWriterTemplate.html#GROUP_NO_CHANGE">GROUP_NO_CHANGE</a>, <a href="TableWriterTemplate.html#GROUP_START">GROUP_START</a>, <a href="TableWriterTemplate.html#GROUP_START_AND_END">GROUP_START_AND_END</a>, <a href="TableWriterTemplate.html#NO_RESET_GROUP">NO_RESET_GROUP</a></code></div>
+<code><a href="TableWriterTemplate.html#GROUP_END">GROUP_END</a>, <a href="TableWriterTemplate.html#GROUP_NO_CHANGE">GROUP_NO_CHANGE</a>, <a href="TableWriterTemplate.html#GROUP_START">GROUP_START</a>, <a href="TableWriterTemplate.html#GROUP_START_AND_END">GROUP_START_AND_END</a>, <a href="TableWriterTemplate.html#lowestEndedGroup">lowestEndedGroup</a>, <a href="TableWriterTemplate.html#lowestStartedGroup">lowestStartedGroup</a>, <a href="TableWriterTemplate.html#NO_RESET_GROUP">NO_RESET_GROUP</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -170,10 +270,33 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOpenTag()" class="member-name-link">getOpenTag</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addIfMissing(java.util.Map,java.lang.String)" class="member-name-link">addIfMissing</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&gt;&nbsp;parameters,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Adds an element to the given map if empty (use an empty string as value).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#encodeParameter(java.lang.String,org.displaytag.model.TableModel)" class="member-name-link">encodeParameter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parameterName,
+ <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">encode a parameter name to be unique in the page using ParamEncoder.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#esc(java.lang.Object)" class="member-name-link">esc</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Esc.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getOpenTag()" class="member-name-link">getOpenTag</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">create the open tag containing all the attributes.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="../util/Href.html" title="interface in org.displaytag.util">Href</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSortingHref(org.displaytag.model.HeaderCell,org.displaytag.model.TableModel)" class="member-name-link">getSortingHref</a><wbr>(<a href="../model/HeaderCell.html" title="class in org.displaytag.model">HeaderCell</a>&nbsp;headerCell,
+ <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Generates the link to be added to a column header for sorting.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(java.lang.Object)" class="member-name-link">write</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;string)</code></div>
@@ -236,64 +359,80 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes an HTML message to a JSP page explaining that the row contains no data.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeNavigationAndExportLinks(org.displaytag.model.TableModel)" class="member-name-link">writeNavigationAndExportLinks</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeExportLinks(org.displaytag.model.TableModel)" class="member-name-link">writeExportLinks</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Writes the formatted export links section.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeField(java.lang.String,java.lang.Object)" class="member-name-link">writeField</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Write field.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeFormFields(org.displaytag.model.TableModel)" class="member-name-link">writeFormFields</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Write form fields.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeNavigationAndExportLinks(org.displaytag.model.TableModel)" class="member-name-link">writeNavigationAndExportLinks</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Generates table footer with links for export commands.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePreBodyFooter(org.displaytag.model.TableModel)" class="member-name-link">writePreBodyFooter</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePreBodyFooter(org.displaytag.model.TableModel)" class="member-name-link">writePreBodyFooter</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes an HTML table's footer to a JSP page; HTML requires tfoot to appear before tbody.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeRowCloser(org.displaytag.model.Row)" class="member-name-link">writeRowCloser</a><wbr>(<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&nbsp;row)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeRowCloser(org.displaytag.model.Row)" class="member-name-link">writeRowCloser</a><wbr>(<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&nbsp;row)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes an HTML table's row-closing tag to a JSP page.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeRowOpener(org.displaytag.model.Row)" class="member-name-link">writeRowOpener</a><wbr>(<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&nbsp;row)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeRowOpener(org.displaytag.model.Row)" class="member-name-link">writeRowOpener</a><wbr>(<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&nbsp;row)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes an HTML table's row-opening tag to a JSP page.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeRowWithNoColumns(java.lang.String)" class="member-name-link">writeRowWithNoColumns</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rowValue)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeRowWithNoColumns(java.lang.String)" class="member-name-link">writeRowWithNoColumns</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;rowValue)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes to a JSP page an HTML table row that has no columns.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeSearchResultAndNavigation(org.displaytag.model.TableModel)" class="member-name-link">writeSearchResultAndNavigation</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeSearchResultAndNavigation(org.displaytag.model.TableModel)" class="member-name-link">writeSearchResultAndNavigation</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">generates the search result and navigation bar.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableBodyCloser(org.displaytag.model.TableModel)" class="member-name-link">writeTableBodyCloser</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableBodyCloser(org.displaytag.model.TableModel)" class="member-name-link">writeTableBodyCloser</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes the end of an HTML table's body to a JSP page.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableBodyOpener(org.displaytag.model.TableModel)" class="member-name-link">writeTableBodyOpener</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableBodyOpener(org.displaytag.model.TableModel)" class="member-name-link">writeTableBodyOpener</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes the start of an HTML table's body to a JSP page.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableCloser(org.displaytag.model.TableModel)" class="member-name-link">writeTableCloser</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableCloser(org.displaytag.model.TableModel)" class="member-name-link">writeTableCloser</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes the closing structure of an HTML table to a JSP page.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableHeader(org.displaytag.model.TableModel)" class="member-name-link">writeTableHeader</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableHeader(org.displaytag.model.TableModel)" class="member-name-link">writeTableHeader</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes an HTML table's column header to a JSP page.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableOpener(org.displaytag.model.TableModel)" class="member-name-link">writeTableOpener</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableOpener(org.displaytag.model.TableModel)" class="member-name-link">writeTableOpener</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes an HTML table's opening tags to a JSP page.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTopBanner(org.displaytag.model.TableModel)" class="member-name-link">writeTopBanner</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTopBanner(org.displaytag.model.TableModel)" class="member-name-link">writeTopBanner</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Writes a banner containing search result and paging navigation above an HTML table to a JSP page.</div>
 </div>
 </div>
@@ -314,6 +453,123 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="logger">
+<h3>logger</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">logger</span></div>
+<div class="block">Logger.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="properties">
+<h3>properties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../properties/TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></span>&nbsp;<span class="element-name">properties</span></div>
+<div class="block"><code>TableProperties</code>.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="out">
+<h3>out</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">jakarta.servlet.jsp.JspWriter</span>&nbsp;<span class="element-name">out</span></div>
+<div class="block">Output destination.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="paramEncoder">
+<h3>paramEncoder</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../util/ParamEncoder.html" title="class in org.displaytag.util">ParamEncoder</a></span>&nbsp;<span class="element-name">paramEncoder</span></div>
+<div class="block">The param encoder used to generate unique parameter names. Initialized at the first use of encodeParameter().</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="baseHref">
+<h3>baseHref</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../util/Href.html" title="interface in org.displaytag.util">Href</a></span>&nbsp;<span class="element-name">baseHref</span></div>
+<div class="block">base href used for links.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="export">
+<h3>export</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">export</span></div>
+<div class="block">add export links.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="captionTag">
+<h3>captionTag</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../tags/CaptionTag.html" title="class in org.displaytag.tags">CaptionTag</a></span>&nbsp;<span class="element-name">captionTag</span></div>
+<div class="block">The caption tag.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="paginatedList">
+<h3>paginatedList</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../pagination/PaginatedList.html" title="interface in org.displaytag.pagination">PaginatedList</a>&lt;<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&gt;</span>&nbsp;<span class="element-name">paginatedList</span></div>
+<div class="block">The paginated list containing the external pagination and sort parameters The presence of this paginated list is
+what determines if external pagination and sorting is used or not.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="listHelper">
+<h3>listHelper</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../pagination/SmartListHelper.html" title="class in org.displaytag.pagination">SmartListHelper</a></span>&nbsp;<span class="element-name">listHelper</span></div>
+<div class="block">Used by various functions when the person wants to do paging.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pagesize">
+<h3>pagesize</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">pagesize</span></div>
+<div class="block">page size.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="attributeMap">
+<h3>attributeMap</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../util/HtmlAttributeMap.html" title="class in org.displaytag.util">HtmlAttributeMap</a></span>&nbsp;<span class="element-name">attributeMap</span></div>
+<div class="block">The attribute map.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="uid">
+<h3>uid</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">uid</span></div>
+<div class="block">Unique table id.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -396,6 +652,64 @@ loadScripts(document, 'script');</script>
 <li><a href="TableWriterTemplate.html#writeTableOpener(org.displaytag.model.TableModel)"><code>TableWriterTemplate.writeTableOpener(org.displaytag.model.TableModel)</code></a></li>
 </ul>
 </dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="writeFormFields(org.displaytag.model.TableModel)">
+<h3>writeFormFields</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeFormFields</span><wbr><span class="parameters">(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span></div>
+<div class="block">Write form fields.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the model</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="writeField(java.lang.String,java.lang.Object)">
+<h3>writeField</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeField</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="block">Write field.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - the key</dd>
+<dd><code>value</code> - the value</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="esc(java.lang.Object)">
+<h3>esc</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">esc</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="block">Esc.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - the value</dd>
+<dt>Returns:</dt>
+<dd>the string</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addIfMissing(java.util.Map,java.lang.String)">
+<h3>addIfMissing</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addIfMissing</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&gt;&nbsp;parameters,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
+<div class="block">Adds an element to the given map if empty (use an empty string as value).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>parameters</code> - Map of parameters</dd>
+<dd><code>key</code> - param key</dd>
 </dl>
 </div>
 </section>
@@ -786,6 +1100,40 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="getSortingHref(org.displaytag.model.HeaderCell,org.displaytag.model.TableModel)">
+<h3>getSortingHref</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../util/Href.html" title="interface in org.displaytag.util">Href</a></span>&nbsp;<span class="element-name">getSortingHref</span><wbr><span class="parameters">(<a href="../model/HeaderCell.html" title="class in org.displaytag.model">HeaderCell</a>&nbsp;headerCell,
+ <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span></div>
+<div class="block">Generates the link to be added to a column header for sorting.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headerCell</code> - header cell the link should be added to</dd>
+<dd><code>model</code> - the model</dd>
+<dt>Returns:</dt>
+<dd>Href for sorting</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="encodeParameter(java.lang.String,org.displaytag.model.TableModel)">
+<h3>encodeParameter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">encodeParameter</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;parameterName,
+ <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span></div>
+<div class="block">encode a parameter name to be unique in the page using ParamEncoder.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>parameterName</code> - parameter name to encode</dd>
+<dd><code>model</code> - the model</dd>
+<dt>Returns:</dt>
+<dd>String encoded parameter name</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="writeNavigationAndExportLinks(org.displaytag.model.TableModel)">
 <h3>writeNavigationAndExportLinks</h3>
 <div class="horizontal-scroll">
@@ -804,6 +1152,19 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeSearchResultAndNavigation</span><wbr><span class="parameters">(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span></div>
 <div class="block">generates the search result and navigation bar.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - the model</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="writeExportLinks(org.displaytag.model.TableModel)">
+<h3>writeExportLinks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeExportLinks</span><wbr><span class="parameters">(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span></div>
+<div class="block">Writes the formatted export links section.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>model</code> - the model</dd>
@@ -858,7 +1219,7 @@ loadScripts(document, 'script');</script>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

@@ -58,6 +58,18 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#log" tabindex="0">log</a></li>
+<li><a href="#outputWriter" tabindex="0">outputWriter</a></li>
+<li><a href="#servletOutputStream" tabindex="0">servletOutputStream</a></li>
+<li><a href="#contentType" tabindex="0">contentType</a></li>
+<li><a href="#characterEncoding" tabindex="0">characterEncoding</a></li>
+<li><a href="#charEncSet" tabindex="0">charEncSet</a></li>
+<li><a href="#state" tabindex="0">state</a></li>
+<li><a href="#outRequested" tabindex="0">outRequested</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(jakarta.servlet.http.HttpServletResponse)" tabindex="0">BufferedResponseWrapper13Impl(HttpServletResponse)</a></li>
@@ -116,6 +128,52 @@ compatibility.</div>
 <li>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#characterEncoding" class="member-name-link">characterEncoding</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The character encoding.</div>
+</div>
+<div class="col-first odd-row-color"><code>private boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#charEncSet" class="member-name-link">charEncSet</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The char enc set.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#contentType" class="member-name-link">contentType</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The contentType.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">logger.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/io/CharArrayWriter.html" title="class or interface in java.io" class="external-link">CharArrayWriter</a></code></div>
+<div class="col-second even-row-color"><code><a href="#outputWriter" class="member-name-link">outputWriter</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The buffered response.</div>
+</div>
+<div class="col-first odd-row-color"><code>private boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#outRequested" class="member-name-link">outRequested</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Writer has been requested.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="SimpleServletOutputStream.html" title="class in org.displaytag.filter">SimpleServletOutputStream</a></code></div>
+<div class="col-second even-row-color"><code><a href="#servletOutputStream" class="member-name-link">servletOutputStream</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The outputWriter stream.</div>
+</div>
+<div class="col-first odd-row-color"><code>private boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#state" class="member-name-link">state</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">If state is set, allow getOutputStream() to return the "real" output stream, elsewhere returns a internal buffer.</div>
+</div>
+</div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.displaytag.filter.BufferedResponseWrapper">Fields inherited from interface&nbsp;<a href="BufferedResponseWrapper.html#field-summary" title="interface in org.displaytag.filter">BufferedResponseWrapper</a></h3>
 <code><a href="BufferedResponseWrapper.html#FILTERED_HEADERS">FILTERED_HEADERS</a></code></div>
@@ -256,6 +314,86 @@ it.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">logger.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="outputWriter">
+<h3>outputWriter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/io/CharArrayWriter.html" title="class or interface in java.io" class="external-link">CharArrayWriter</a></span>&nbsp;<span class="element-name">outputWriter</span></div>
+<div class="block">The buffered response.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="servletOutputStream">
+<h3>servletOutputStream</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="SimpleServletOutputStream.html" title="class in org.displaytag.filter">SimpleServletOutputStream</a></span>&nbsp;<span class="element-name">servletOutputStream</span></div>
+<div class="block">The outputWriter stream.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="contentType">
+<h3>contentType</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">contentType</span></div>
+<div class="block">The contentType.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="characterEncoding">
+<h3>characterEncoding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">characterEncoding</span></div>
+<div class="block">The character encoding.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="charEncSet">
+<h3>charEncSet</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">charEncSet</span></div>
+<div class="block">The char enc set.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="state">
+<h3>state</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">state</span></div>
+<div class="block">If state is set, allow getOutputStream() to return the "real" output stream, elsewhere returns a internal buffer.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="outRequested">
+<h3>outRequested</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">outRequested</span></div>
+<div class="block">Writer has been requested.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -630,7 +768,7 @@ it. Therefore it is intercepted here.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

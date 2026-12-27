@@ -56,6 +56,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
+<li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
@@ -118,13 +119,30 @@ loadScripts(document, 'script');</script>
 <li><a href="#PROPERTY_DEFAULT_COMPARATOR" tabindex="0">PROPERTY_DEFAULT_COMPARATOR</a></li>
 <li><a href="#PROPERTY_BOOLEAN_ESCAPEXML_DEFAULT" tabindex="0">PROPERTY_BOOLEAN_ESCAPEXML_DEFAULT</a></li>
 <li><a href="#PROPERTY_BOOLEAN_LEGACY_FORM_SUBMIT" tabindex="0">PROPERTY_BOOLEAN_LEGACY_FORM_SUBMIT</a></li>
+<li><a href="#SEP" tabindex="0">SEP</a></li>
+<li><a href="#log" tabindex="0">log</a></li>
+<li><a href="#userProperties" tabindex="0">userProperties</a></li>
+<li><a href="#resourceProvider" tabindex="0">resourceProvider</a></li>
+<li><a href="#localeResolver" tabindex="0">localeResolver</a></li>
+<li><a href="#prototypes" tabindex="0">prototypes</a></li>
+<li><a href="#properties" tabindex="0">properties</a></li>
+<li><a href="#locale" tabindex="0">locale</a></li>
+<li><a href="#objectCache" tabindex="0">objectCache</a></li>
+</ol>
+</li>
+<li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
+<ol class="toc-list">
+<li><a href="#%3Cinit%3E(java.util.Locale)" tabindex="0">TableProperties(Locale)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#setResourceProvider(org.displaytag.localization.I18nResourceProvider)" tabindex="0">setResourceProvider(I18nResourceProvider)</a></li>
 <li><a href="#setLocaleResolver(org.displaytag.localization.LocaleResolver)" tabindex="0">setLocaleResolver(LocaleResolver)</a></li>
+<li><a href="#loadBuiltInProperties()" tabindex="0">loadBuiltInProperties()</a></li>
+<li><a href="#loadUserProperties(java.util.Locale)" tabindex="0">loadUserProperties(Locale)</a></li>
 <li><a href="#getLocaleResolverInstance()" tabindex="0">getLocaleResolverInstance()</a></li>
+<li><a href="#addProperties(java.util.Locale)" tabindex="0">addProperties(Locale)</a></li>
 <li><a href="#clone()" tabindex="0">clone()</a></li>
 <li><a href="#getInstance(jakarta.servlet.jsp.PageContext)" tabindex="0">getInstance(PageContext)</a></li>
 <li><a href="#clearProperties()" tabindex="0">clearProperties()</a></li>
@@ -182,6 +200,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#geResourceProvider()" tabindex="0">geResourceProvider()</a></li>
 <li><a href="#getProperty(java.lang.String)" tabindex="0">getProperty(String)</a></li>
 <li><a href="#setProperty(java.lang.String,java.lang.String)" tabindex="0">setProperty(String, String)</a></li>
+<li><a href="#getBooleanProperty(java.lang.String)" tabindex="0">getBooleanProperty(String)</a></li>
+<li><a href="#getClassPropertyInstance(java.lang.String)" tabindex="0">getClassPropertyInstance(String)</a></li>
+<li><a href="#getIntProperty(java.lang.String,int)" tabindex="0">getIntProperty(String, int)</a></li>
 <li><a href="#getMediaTypeDecoratorName(org.displaytag.properties.MediaTypeEnum)" tabindex="0">getMediaTypeDecoratorName(MediaTypeEnum)</a></li>
 <li><a href="#getTotalerName()" tabindex="0">getTotalerName()</a></li>
 <li><a href="#getDefaultComparator()" tabindex="0">getDefaultComparator()</a></li>
@@ -262,273 +283,336 @@ in as well.</li>
 <div class="col-last odd-row-color">
 <div class="block">The name of the local properties file that is searched for on the classpath.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_BOOLEAN_EMPTYLIST_SHOWTABLE" class="member-name-link">PROPERTY_BOOLEAN_EMPTYLIST_SHOWTABLE</a></code></div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a></code></div>
+<div class="col-second even-row-color"><code><a href="#locale" class="member-name-link">locale</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The locale for these properties.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static <a href="../localization/LocaleResolver.html" title="interface in org.displaytag.localization">LocaleResolver</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#localeResolver" class="member-name-link">localeResolver</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Configured locale resolver.</div>
+</div>
+<div class="col-first even-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second even-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">logger.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#objectCache" class="member-name-link">objectCache</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Cache for dynamically instantiated object (request factory, decorator factory).</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html" title="class or interface in java.util" class="external-link">Properties</a></code></div>
+<div class="col-second even-row-color"><code><a href="#properties" class="member-name-link">properties</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Loaded properties (defaults from defaultProperties + custom from bundle).</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_BOOLEAN_EMPTYLIST_SHOWTABLE" class="member-name-link">PROPERTY_BOOLEAN_EMPTYLIST_SHOWTABLE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>basic.empty.showtable</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_BOOLEAN_ESCAPEXML_DEFAULT" class="member-name-link">PROPERTY_BOOLEAN_ESCAPEXML_DEFAULT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_BOOLEAN_ESCAPEXML_DEFAULT" class="member-name-link">PROPERTY_BOOLEAN_ESCAPEXML_DEFAULT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Property <code>escapeXml.default</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_BOOLEAN_EXPORTDECORATED" class="member-name-link">PROPERTY_BOOLEAN_EXPORTDECORATED</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_BOOLEAN_EXPORTDECORATED" class="member-name-link">PROPERTY_BOOLEAN_EXPORTDECORATED</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>export.decorated</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_BOOLEAN_LEGACY_FORM_SUBMIT" class="member-name-link">PROPERTY_BOOLEAN_LEGACY_FORM_SUBMIT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_BOOLEAN_LEGACY_FORM_SUBMIT" class="member-name-link">PROPERTY_BOOLEAN_LEGACY_FORM_SUBMIT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Property <code>legacy.form.submit</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_BOOLEAN_PAGINATION_SKIP_PAGE_NUMBER_IN_SORT" class="member-name-link">PROPERTY_BOOLEAN_PAGINATION_SKIP_PAGE_NUMBER_IN_SORT</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_BOOLEAN_PAGINATION_SKIP_PAGE_NUMBER_IN_SORT" class="member-name-link">PROPERTY_BOOLEAN_PAGINATION_SKIP_PAGE_NUMBER_IN_SORT</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Property <code>pagination.sort.skippagenumber</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_BOOLEAN_SHOWHEADER" class="member-name-link">PROPERTY_BOOLEAN_SHOWHEADER</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_BOOLEAN_SHOWHEADER" class="member-name-link">PROPERTY_BOOLEAN_SHOWHEADER</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>basic.show.header</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_CLASS_DECORATORFACTORY" class="member-name-link">PROPERTY_CLASS_DECORATORFACTORY</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_CLASS_DECORATORFACTORY" class="member-name-link">PROPERTY_CLASS_DECORATORFACTORY</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>factory.decorators</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_CLASS_LOCALEPROVIDER" class="member-name-link">PROPERTY_CLASS_LOCALEPROVIDER</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_CLASS_LOCALEPROVIDER" class="member-name-link">PROPERTY_CLASS_LOCALEPROVIDER</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>locale.provider</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_CLASS_LOCALERESOLVER" class="member-name-link">PROPERTY_CLASS_LOCALERESOLVER</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_CLASS_LOCALERESOLVER" class="member-name-link">PROPERTY_CLASS_LOCALERESOLVER</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>locale.resolver</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_CLASS_REQUESTHELPERFACTORY" class="member-name-link">PROPERTY_CLASS_REQUESTHELPERFACTORY</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_CLASS_REQUESTHELPERFACTORY" class="member-name-link">PROPERTY_CLASS_REQUESTHELPERFACTORY</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>factory.requestHelper</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_CSS_TABLE" class="member-name-link">PROPERTY_CSS_TABLE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_CSS_TABLE" class="member-name-link">PROPERTY_CSS_TABLE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>css.table</code>: holds the name of the css class added to the main table tag.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_CSS_TH_SORTABLE" class="member-name-link">PROPERTY_CSS_TH_SORTABLE</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_CSS_TH_SORTABLE" class="member-name-link">PROPERTY_CSS_TH_SORTABLE</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>css.th.sortable</code>: holds the name of the css class added to the the header of a sortable
 column.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_CSS_TH_SORTED" class="member-name-link">PROPERTY_CSS_TH_SORTED</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_CSS_TH_SORTED" class="member-name-link">PROPERTY_CSS_TH_SORTED</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>css.th.sorted</code>: holds the name of the css class added to the the header of a sorted column.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_CSS_TH_SORTED_ASCENDING" class="member-name-link">PROPERTY_CSS_TH_SORTED_ASCENDING</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_CSS_TH_SORTED_ASCENDING" class="member-name-link">PROPERTY_CSS_TH_SORTED_ASCENDING</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>css.th.ascending</code>: holds the name of the css class added to the the header of a column
 sorted in ascending order.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_CSS_TH_SORTED_DESCENDING" class="member-name-link">PROPERTY_CSS_TH_SORTED_DESCENDING</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_CSS_TH_SORTED_DESCENDING" class="member-name-link">PROPERTY_CSS_TH_SORTED_DESCENDING</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>css.th.descending</code>: holds the name of the css class added to the the header of a column
 sorted in descending order.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_CSS_TR_EVEN" class="member-name-link">PROPERTY_CSS_TR_EVEN</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_CSS_TR_EVEN" class="member-name-link">PROPERTY_CSS_TR_EVEN</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>css.tr.even</code>: holds the name of the css class for even rows.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_CSS_TR_ODD" class="member-name-link">PROPERTY_CSS_TR_ODD</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_CSS_TR_ODD" class="member-name-link">PROPERTY_CSS_TR_ODD</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>css.tr.odd</code>: holds the name of the css class for odd rows.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_DECORATOR_MEDIA" class="member-name-link">PROPERTY_DECORATOR_MEDIA</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_DECORATOR_MEDIA" class="member-name-link">PROPERTY_DECORATOR_MEDIA</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">used to set the media decorator property name.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_DECORATOR_SUFFIX" class="member-name-link">PROPERTY_DECORATOR_SUFFIX</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_DECORATOR_SUFFIX" class="member-name-link">PROPERTY_DECORATOR_SUFFIX</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">prefix used to set the media decorator property name.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_DEFAULT_COMPARATOR" class="member-name-link">PROPERTY_DEFAULT_COMPARATOR</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_DEFAULT_COMPARATOR" class="member-name-link">PROPERTY_DEFAULT_COMPARATOR</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Property <code>comparator.default</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_EXPORT_PREFIX" class="member-name-link">PROPERTY_EXPORT_PREFIX</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_EXPORT_PREFIX" class="member-name-link">PROPERTY_EXPORT_PREFIX</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">prefix used for all the properties related to export ("export").</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_EXPORTTYPES" class="member-name-link">PROPERTY_EXPORTTYPES</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_EXPORTTYPES" class="member-name-link">PROPERTY_EXPORTTYPES</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>export.types</code>: holds the list of export available export types.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_INT_PAGING_GROUPSIZE" class="member-name-link">PROPERTY_INT_PAGING_GROUPSIZE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_INT_PAGING_GROUPSIZE" class="member-name-link">PROPERTY_INT_PAGING_GROUPSIZE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>paging.banner.group_size</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_BANNER_PLACEMENT" class="member-name-link">PROPERTY_STRING_BANNER_PLACEMENT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_BANNER_PLACEMENT" class="member-name-link">PROPERTY_STRING_BANNER_PLACEMENT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.placement</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_EMPTYLIST_MESSAGE" class="member-name-link">PROPERTY_STRING_EMPTYLIST_MESSAGE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_EMPTYLIST_MESSAGE" class="member-name-link">PROPERTY_STRING_EMPTYLIST_MESSAGE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>basic.msg.empty_list</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_EMPTYLISTROW_MESSAGE" class="member-name-link">PROPERTY_STRING_EMPTYLISTROW_MESSAGE</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_EMPTYLISTROW_MESSAGE" class="member-name-link">PROPERTY_STRING_EMPTYLISTROW_MESSAGE</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>basic.msg.empty_list_row</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_EXPORTAMOUNT" class="member-name-link">PROPERTY_STRING_EXPORTAMOUNT</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_EXPORTAMOUNT" class="member-name-link">PROPERTY_STRING_EXPORTAMOUNT</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>export.amount</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER" class="member-name-link">PROPERTY_STRING_EXPORTBANNER</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER" class="member-name-link">PROPERTY_STRING_EXPORTBANNER</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>export.banner</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER_ITEM" class="member-name-link">PROPERTY_STRING_EXPORTBANNER_ITEM</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER_ITEM" class="member-name-link">PROPERTY_STRING_EXPORTBANNER_ITEM</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>export.banner.item</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER_PLACEMENT" class="member-name-link">PROPERTY_STRING_EXPORTBANNER_PLACEMENT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER_PLACEMENT" class="member-name-link">PROPERTY_STRING_EXPORTBANNER_PLACEMENT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>export.banner</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER_SEPARATOR" class="member-name-link">PROPERTY_STRING_EXPORTBANNER_SEPARATOR</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_EXPORTBANNER_SEPARATOR" class="member-name-link">PROPERTY_STRING_EXPORTBANNER_SEPARATOR</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>export.banner.sepchar</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_ASC_VALUE" class="member-name-link">PROPERTY_STRING_PAGINATION_ASC_VALUE</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_ASC_VALUE" class="member-name-link">PROPERTY_STRING_PAGINATION_ASC_VALUE</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Property <code>pagination.sort.asc.value</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_DESC_VALUE" class="member-name-link">PROPERTY_STRING_PAGINATION_DESC_VALUE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_DESC_VALUE" class="member-name-link">PROPERTY_STRING_PAGINATION_DESC_VALUE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Property <code>pagination.sort.desc.value</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_PAGE_NUMBER_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_PAGE_NUMBER_PARAM</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_PAGE_NUMBER_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_PAGE_NUMBER_PARAM</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Property <code>pagination.pagenumber.param</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_SEARCH_ID_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_SEARCH_ID_PARAM</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_SEARCH_ID_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_SEARCH_ID_PARAM</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Property <code>pagination.searchid.param</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_SORT_DIRECTION_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_SORT_DIRECTION_PARAM</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_SORT_DIRECTION_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_SORT_DIRECTION_PARAM</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Property <code>pagination.sortdirection.param</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_SORT_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_SORT_PARAM</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGINATION_SORT_PARAM" class="member-name-link">PROPERTY_STRING_PAGINATION_SORT_PARAM</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Property <code>pagination.sort.param</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_FIRST" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_FIRST</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_FIRST" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_FIRST</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.first</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_FULL" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_FULL</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_FULL" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_FULL</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>paging.banner.full</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_LAST" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_LAST</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_LAST" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_LAST</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.last</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_ONEPAGE" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_ONEPAGE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_BANNER_ONEPAGE" class="member-name-link">PROPERTY_STRING_PAGING_BANNER_ONEPAGE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>paging.banner.onepage</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_FOUND_ALLITEMS" class="member-name-link">PROPERTY_STRING_PAGING_FOUND_ALLITEMS</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_FOUND_ALLITEMS" class="member-name-link">PROPERTY_STRING_PAGING_FOUND_ALLITEMS</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.all_items_found</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_FOUND_ONEITEM" class="member-name-link">PROPERTY_STRING_PAGING_FOUND_ONEITEM</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_FOUND_ONEITEM" class="member-name-link">PROPERTY_STRING_PAGING_FOUND_ONEITEM</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>paging.banner.one_item_found</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_FOUND_SOMEITEMS" class="member-name-link">PROPERTY_STRING_PAGING_FOUND_SOMEITEMS</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_FOUND_SOMEITEMS" class="member-name-link">PROPERTY_STRING_PAGING_FOUND_SOMEITEMS</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.some_items_found</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_INVALIDPAGE" class="member-name-link">PROPERTY_STRING_PAGING_INVALIDPAGE</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_INVALIDPAGE" class="member-name-link">PROPERTY_STRING_PAGING_INVALIDPAGE</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>error.msg.invalid_page</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_ITEM_NAME" class="member-name-link">PROPERTY_STRING_PAGING_ITEM_NAME</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_ITEM_NAME" class="member-name-link">PROPERTY_STRING_PAGING_ITEM_NAME</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.item_name</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_ITEMS_NAME" class="member-name-link">PROPERTY_STRING_PAGING_ITEMS_NAME</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_ITEMS_NAME" class="member-name-link">PROPERTY_STRING_PAGING_ITEMS_NAME</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>paging.banner.items_name</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_NOITEMS" class="member-name-link">PROPERTY_STRING_PAGING_NOITEMS</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_NOITEMS" class="member-name-link">PROPERTY_STRING_PAGING_NOITEMS</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.no_items_found</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_PAGE_LINK" class="member-name-link">PROPERTY_STRING_PAGING_PAGE_LINK</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_PAGE_LINK" class="member-name-link">PROPERTY_STRING_PAGING_PAGE_LINK</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>paging.banner.page.link</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_PAGE_SELECTED" class="member-name-link">PROPERTY_STRING_PAGING_PAGE_SELECTED</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_PAGE_SELECTED" class="member-name-link">PROPERTY_STRING_PAGING_PAGE_SELECTED</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>paging.banner.page.selected</code>.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_PAGING_PAGE_SPARATOR" class="member-name-link">PROPERTY_STRING_PAGING_PAGE_SPARATOR</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_PAGING_PAGE_SPARATOR" class="member-name-link">PROPERTY_STRING_PAGING_PAGE_SPARATOR</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">property <code>paging.banner.page.separator</code>.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PROPERTY_STRING_SORTAMOUNT" class="member-name-link">PROPERTY_STRING_SORTAMOUNT</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PROPERTY_STRING_SORTAMOUNT" class="member-name-link">PROPERTY_STRING_SORTAMOUNT</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">property <code>sort.amount</code>.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>, <a href="TableProperties.html" title="class in org.displaytag.properties">TableProperties</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#prototypes" class="member-name-link">prototypes</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">TableProperties for each locale are loaded as needed, and cloned for public usage.</div>
+</div>
+<div class="col-first even-row-color"><code>private static <a href="../localization/I18nResourceProvider.html" title="interface in org.displaytag.localization">I18nResourceProvider</a></code></div>
+<div class="col-second even-row-color"><code><a href="#resourceProvider" class="member-name-link">resourceProvider</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Configured resource provider.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static final char</code></div>
+<div class="col-second odd-row-color"><code><a href="#SEP" class="member-name-link">SEP</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Separator char used in property names.</div>
 </div>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#TOTALER_NAME" class="member-name-link">TOTALER_NAME</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">used to set the totaler property name.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html" title="class or interface in java.util" class="external-link">Properties</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#userProperties" class="member-name-link">userProperties</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The userProperties are local, non-default properties; these settings override the defaults from
+displaytag.properties and TableTag.properties.</div>
+</div>
+</div>
+</section>
+</li>
+<!-- ======== CONSTRUCTOR SUMMARY ======== -->
+<li>
+<section class="constructor-summary" id="constructor-summary">
+<h2>Constructor Summary</h2>
+<div class="caption"><span>Constructors</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private </code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.Locale)" class="member-name-link">TableProperties</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;myLocale)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Initialize a new TableProperties loading the default properties file and the user defined one.</div>
 </div>
 </div>
 </section>
@@ -544,155 +628,177 @@ sorted in descending order.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clearProperties()" class="member-name-link">clearProperties</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addProperties(java.util.Locale)" class="member-name-link">addProperties</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;userLocale)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Try to load the properties from the local properties file, displaytag.properties, and merge them into the
+existing properties.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clearProperties()" class="member-name-link">clearProperties</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Unload all cached properties.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clone()" class="member-name-link">clone</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clone()" class="member-name-link">clone</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Clones the properties as well.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../localization/I18nResourceProvider.html" title="interface in org.displaytag.localization">I18nResourceProvider</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#geResourceProvider()" class="member-name-link">geResourceProvider</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../localization/I18nResourceProvider.html" title="interface in org.displaytag.localization">I18nResourceProvider</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#geResourceProvider()" class="member-name-link">geResourceProvider</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the configured resource provider instance.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddExport(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getAddExport</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddExport(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getAddExport</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Is the given export option enabled?.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddExportBannerBottom()" class="member-name-link">getAddExportBannerBottom</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddExportBannerBottom()" class="member-name-link">getAddExportBannerBottom</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Should paging banner be added after the table?.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddExportBannerTop()" class="member-name-link">getAddExportBannerTop</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddExportBannerTop()" class="member-name-link">getAddExportBannerTop</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Should paging banner be added before the table?.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddPagingBannerBottom()" class="member-name-link">getAddPagingBannerBottom</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddPagingBannerBottom()" class="member-name-link">getAddPagingBannerBottom</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Should paging banner be added after the table?.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddPagingBannerTop()" class="member-name-link">getAddPagingBannerTop</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getAddPagingBannerTop()" class="member-name-link">getAddPagingBannerTop</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Should paging banner be added before the table?.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssOrder(boolean)" class="member-name-link">getCssOrder</a><wbr>(boolean&nbsp;ascending)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBooleanProperty(java.lang.String)" class="member-name-link">getBooleanProperty</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reads a boolean property.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getClassPropertyInstance(java.lang.String)" class="member-name-link">getClassPropertyInstance</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns an instance of a configured Class.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssOrder(boolean)" class="member-name-link">getCssOrder</a><wbr>(boolean&nbsp;ascending)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the appropriate css class for a sorted column header.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssRow(int)" class="member-name-link">getCssRow</a><wbr>(int&nbsp;rowNumber)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssRow(int)" class="member-name-link">getCssRow</a><wbr>(int&nbsp;rowNumber)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the appropriate css class for a table row.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssSortable()" class="member-name-link">getCssSortable</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssSortable()" class="member-name-link">getCssSortable</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the configured css class for a sortable column header.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssSorted()" class="member-name-link">getCssSorted</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssSorted()" class="member-name-link">getCssSorted</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the configured css class for a sorted column header.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssTable()" class="member-name-link">getCssTable</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCssTable()" class="member-name-link">getCssTable</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the configured css class for the main table tag.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../decorator/DecoratorFactory.html" title="interface in org.displaytag.decorator">DecoratorFactory</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDecoratorFactoryInstance()" class="member-name-link">getDecoratorFactoryInstance</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../decorator/DecoratorFactory.html" title="interface in org.displaytag.decorator">DecoratorFactory</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDecoratorFactoryInstance()" class="member-name-link">getDecoratorFactoryInstance</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns an instance of configured DecoratorFactory.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDefaultComparator()" class="member-name-link">getDefaultComparator</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Comparator.html" title="class or interface in java.util" class="external-link">Comparator</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDefaultComparator()" class="member-name-link">getDefaultComparator</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the default comparator.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEmptyListMessage()" class="member-name-link">getEmptyListMessage</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEmptyListMessage()" class="member-name-link">getEmptyListMessage</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_STRING_EMPTYLIST_MESSAGE</code> property.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEmptyListRowMessage()" class="member-name-link">getEmptyListRowMessage</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEmptyListRowMessage()" class="member-name-link">getEmptyListRowMessage</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_STRING_EMPTYLISTROW_MESSAGE</code> property.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEmptyListShowTable()" class="member-name-link">getEmptyListShowTable</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEmptyListShowTable()" class="member-name-link">getEmptyListShowTable</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_BOOLEAN_EMPTYLIST_SHOWTABLE</code> property.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEscapeXmlDefault()" class="member-name-link">getEscapeXmlDefault</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEscapeXmlDefault()" class="member-name-link">getEscapeXmlDefault</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the default value for column <code>escapeXml</code> attribute.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportBanner()" class="member-name-link">getExportBanner</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportBanner()" class="member-name-link">getExportBanner</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_STRING_EXPORTBANNER</code> property.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportBannerItem()" class="member-name-link">getExportBannerItem</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportBannerItem()" class="member-name-link">getExportBannerItem</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_STRING_EXPORTBANNER_ITEM</code> property.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportBannerSeparator()" class="member-name-link">getExportBannerSeparator</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportBannerSeparator()" class="member-name-link">getExportBannerSeparator</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_STRING_EXPORTBANNER_SEPARATOR</code> property.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportClass(java.lang.String)" class="member-name-link">getExportClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;exportName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportClass(java.lang.String)" class="member-name-link">getExportClass</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;exportName)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the class responsible for the given export.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportDecorated()" class="member-name-link">getExportDecorated</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportDecorated()" class="member-name-link">getExportDecorated</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_BOOLEAN_EXPORTDECORATED</code> property.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportFileName(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getExportFileName</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportFileName(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getExportFileName</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the file name for the given media.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportFullList()" class="member-name-link">getExportFullList</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportFullList()" class="member-name-link">getExportFullList</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Getter for the <code>PROPERTY_STRING_EXPORTAMOUNT</code> property.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportHeader(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getExportHeader</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportHeader(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getExportHeader</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Should headers be included in given export type?.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportLabel(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getExportLabel</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportLabel(org.displaytag.properties.MediaTypeEnum)" class="member-name-link">getExportLabel</a><wbr>(<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&nbsp;exportType)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the label for the given export option.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportTypes()" class="member-name-link">getExportTypes</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getExportTypes()" class="member-name-link">getExportTypes</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the configured list of media.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getInstance(jakarta.servlet.jsp.PageContext)" class="member-name-link">getInstance</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;pageContext)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getInstance(jakarta.servlet.jsp.PageContext)" class="member-name-link">getInstance</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;pageContext)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a new TableProperties instance for the given locale.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getIntProperty(java.lang.String,int)" class="member-name-link">getIntProperty</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ int&nbsp;defaultValue)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reads an int property.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLocale()" class="member-name-link">getLocale</a>()</code></div>
@@ -848,6 +954,16 @@ sorted in descending order.</div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUseLegacyFormSubmit()" class="member-name-link">getUseLegacyFormSubmit</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the default value for <code>legacy.form.submit</code> attribute.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html" title="class or interface in java.util" class="external-link">Properties</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadBuiltInProperties()" class="member-name-link">loadBuiltInProperties</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Loads default properties (TableTag.properties).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>private static <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ResourceBundle.html" title="class or interface in java.util" class="external-link">ResourceBundle</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadUserProperties(java.util.Locale)" class="member-name-link">loadUserProperties</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Loads user properties (displaytag.properties) according to the given locale.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setLocaleResolver(org.displaytag.localization.LocaleResolver)" class="member-name-link">setLocaleResolver</a><wbr>(<a href="../localization/LocaleResolver.html" title="interface in org.displaytag.localization">LocaleResolver</a>&nbsp;resolver)</code></div>
@@ -1911,6 +2027,119 @@ attribute.</div>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="SEP">
+<h3>SEP</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type">char</span>&nbsp;<span class="element-name">SEP</span></div>
+<div class="block">Separator char used in property names.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../constant-values.html#org.displaytag.properties.TableProperties.SEP">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">logger.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="userProperties">
+<h3>userProperties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html" title="class or interface in java.util" class="external-link">Properties</a></span>&nbsp;<span class="element-name">userProperties</span></div>
+<div class="block">The userProperties are local, non-default properties; these settings override the defaults from
+displaytag.properties and TableTag.properties.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="resourceProvider">
+<h3>resourceProvider</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="../localization/I18nResourceProvider.html" title="interface in org.displaytag.localization">I18nResourceProvider</a></span>&nbsp;<span class="element-name">resourceProvider</span></div>
+<div class="block">Configured resource provider. If no ResourceProvider is configured, an no-op one is used. This instance is
+initialized at first use and shared.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="localeResolver">
+<h3>localeResolver</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="../localization/LocaleResolver.html" title="interface in org.displaytag.localization">LocaleResolver</a></span>&nbsp;<span class="element-name">localeResolver</span></div>
+<div class="block">Configured locale resolver.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="prototypes">
+<h3>prototypes</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>, <a href="TableProperties.html" title="class in org.displaytag.properties">TableProperties</a>&gt;</span>&nbsp;<span class="element-name">prototypes</span></div>
+<div class="block">TableProperties for each locale are loaded as needed, and cloned for public usage.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="properties">
+<h3>properties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html" title="class or interface in java.util" class="external-link">Properties</a></span>&nbsp;<span class="element-name">properties</span></div>
+<div class="block">Loaded properties (defaults from defaultProperties + custom from bundle).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="locale">
+<h3>locale</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a></span>&nbsp;<span class="element-name">locale</span></div>
+<div class="block">The locale for these properties.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="objectCache">
+<h3>objectCache</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">objectCache</span></div>
+<div class="block">Cache for dynamically instantiated object (request factory, decorator factory).</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<section class="constructor-details" id="constructor-detail">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="&lt;init&gt;(java.util.Locale)">
+<h3>TableProperties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name">TableProperties</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;myLocale)</span></div>
+<div class="block">Initialize a new TableProperties loading the default properties file and the user defined one. There is no
+caching used here, caching is assumed to occur in the getInstance factory method.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>myLocale</code> - the locale we are in</dd>
+</dl>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -1948,6 +2177,35 @@ for tests.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="loadBuiltInProperties()">
+<h3>loadBuiltInProperties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Properties.html" title="class or interface in java.util" class="external-link">Properties</a></span>&nbsp;<span class="element-name">loadBuiltInProperties</span>()</div>
+<div class="block">Loads default properties (TableTag.properties).</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>loaded properties</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="loadUserProperties(java.util.Locale)">
+<h3>loadUserProperties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/ResourceBundle.html" title="class or interface in java.util" class="external-link">ResourceBundle</a></span>&nbsp;<span class="element-name">loadUserProperties</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;locale)</span></div>
+<div class="block">Loads user properties (displaytag.properties) according to the given locale. User properties are not guarantee to
+exist, so the method can return <code>null</code> (no exception will be thrown).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>locale</code> - requested Locale</dd>
+<dt>Returns:</dt>
+<dd>loaded properties</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getLocaleResolverInstance()">
 <h3>getLocaleResolverInstance</h3>
 <div class="horizontal-scroll">
@@ -1956,6 +2214,20 @@ for tests.</div>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>LocaleResolver instance.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="addProperties(java.util.Locale)">
+<h3>addProperties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addProperties</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Locale.html" title="class or interface in java.util" class="external-link">Locale</a>&nbsp;userLocale)</span></div>
+<div class="block">Try to load the properties from the local properties file, displaytag.properties, and merge them into the
+existing properties.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>userLocale</code> - the locale from which the properties are to be loaded</dd>
 </dl>
 </div>
 </section>
@@ -2733,6 +3005,54 @@ then keep a cached instance.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getBooleanProperty(java.lang.String)">
+<h3>getBooleanProperty</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">getBooleanProperty</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
+<div class="block">Reads a boolean property.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - property name</dd>
+<dt>Returns:</dt>
+<dd>boolean <code>true</code> if the property value is "true", <code>false</code> for any other value.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getClassPropertyInstance(java.lang.String)">
+<h3>getClassPropertyInstance</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">getClassPropertyInstance</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
+<div class="block">Returns an instance of a configured Class. Returns a configured Class instantiated
+callingClass.forName([configuration value]).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - configuration key</dd>
+<dt>Returns:</dt>
+<dd>instance of configured class</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getIntProperty(java.lang.String,int)">
+<h3>getIntProperty</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">getIntProperty</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ int&nbsp;defaultValue)</span></div>
+<div class="block">Reads an int property.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>key</code> - property name</dd>
+<dd><code>defaultValue</code> - default value returned if property is not found or not a valid int value</dd>
+<dt>Returns:</dt>
+<dd>property value</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getMediaTypeDecoratorName(org.displaytag.properties.MediaTypeEnum)">
 <h3>getMediaTypeDecoratorName</h3>
 <div class="horizontal-scroll">
@@ -2807,7 +3127,7 @@ then keep a cached instance.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

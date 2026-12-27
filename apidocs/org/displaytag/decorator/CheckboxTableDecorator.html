@@ -60,7 +60,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
-<li><a href="#tableModel" tabindex="0">tableModel</a></li>
+<li><a href="#id" tabindex="0">id</a></li>
+<li><a href="#checkedIds" tabindex="0">checkedIds</a></li>
+<li><a href="#fieldName" tabindex="0">fieldName</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -75,11 +77,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)" tabindex="0">init(PageContext, Object, TableModel)</a></li>
 <li><a href="#finish()" tabindex="0">finish()</a></li>
 <li><a href="#getCheckbox()" tabindex="0">getCheckbox()</a></li>
-<li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" tabindex="0">init(PageContext, Object)</a></li>
-<li><a href="#getPageContext()" tabindex="0">getPageContext()</a></li>
-<li><a href="#getDecoratedObject()" tabindex="0">getDecoratedObject()</a></li>
-<li><a href="#hasGetterFor(java.lang.String)" tabindex="0">hasGetterFor(String)</a></li>
-<li><a href="#searchGetterFor(java.lang.String)" tabindex="0">searchGetterFor(String)</a></li>
 </ol>
 </li>
 </ol>
@@ -90,8 +87,10 @@ loadScripts(document, 'script');</script>
 <h1 title="Class CheckboxTableDecorator" class="title">Class CheckboxTableDecorator</h1>
 </div>
 <div class="inheritance" title="Inheritance Tree"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">java.lang.Object</a>
+<div class="inheritance"><a href="Decorator.html" title="class in org.displaytag.decorator">org.displaytag.decorator.Decorator</a>
 <div class="inheritance"><a href="TableDecorator.html" title="class in org.displaytag.decorator">org.displaytag.decorator.TableDecorator</a>
 <div class="inheritance">org.displaytag.decorator.CheckboxTableDecorator</div>
+</div>
 </div>
 </div>
 <section class="class-description" id="class-description">
@@ -113,12 +112,25 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
-<div class="col-second even-row-color"><code><a href="#tableModel" class="member-name-link">tableModel</a></code></div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#checkedIds" class="member-name-link">checkedIds</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">The table model.</div>
+<div class="block">The checked ids.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#fieldName" class="member-name-link">fieldName</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The field name.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#id" class="member-name-link">id</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The id.</div>
 </div>
 </div>
+<div class="inherited-list">
+<h3 id="fields-inherited-from-class-org.displaytag.decorator.Decorator">Fields inherited from class&nbsp;<a href="Decorator.html#field-summary" title="class in org.displaytag.decorator">Decorator</a></h3>
+<code><a href="Decorator.html#tableModel">tableModel</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -130,7 +142,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">CheckboxTableDecorator</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new checkbox table decorator.</div>
+</div>
 </div>
 </section>
 </li>
@@ -139,7 +153,7 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button><button id="method-summary-table-tab6" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab6', 3)" class="table-tab">Deprecated Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -155,29 +169,6 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Gets the checkbox.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDecoratedObject()" class="member-name-link">getDecoratedObject</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">returns the decorated object.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>jakarta.servlet.jsp.PageContext</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPageContext()" class="member-name-link">getPageContext</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">returns the page context.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasGetterFor(java.lang.String)" class="member-name-link">hasGetterFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Check if a getter exists for a given property.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;pageContext,
- <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;decorated)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4 method-summary-table-tab6">
-<div class="block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">use #init(PageContext, Object, TableModel)</div>
-</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)" class="member-name-link">init</a><wbr>(jakarta.servlet.jsp.PageContext&nbsp;pageContext,
  <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;decorated,
@@ -185,19 +176,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Inits the.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#searchGetterFor(java.lang.String)" class="member-name-link">searchGetterFor</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFieldName(java.lang.String)" class="member-name-link">setFieldName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fieldName)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Looks for a getter for the given property using introspection.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFieldName(java.lang.String)" class="member-name-link">setFieldName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fieldName)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Setter for <code>fieldName</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setId(java.lang.String)" class="member-name-link">setId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setId(java.lang.String)" class="member-name-link">setId</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;id)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Setter for <code>id</code>.</div>
 </div>
 </div>
@@ -206,6 +192,9 @@ loadScripts(document, 'script');</script>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.displaytag.decorator.TableDecorator">Methods inherited from class&nbsp;<a href="TableDecorator.html#method-summary" title="class in org.displaytag.decorator">TableDecorator</a></h3>
 <code><a href="TableDecorator.html#addRowClass()" title="addRowClass()">addRowClass</a>, <a href="TableDecorator.html#addRowId()" title="addRowId()">addRowId</a>, <a href="TableDecorator.html#displayGroupedValue(java.lang.String,short,int)" title="displayGroupedValue(String, short, int)">displayGroupedValue</a>, <a href="TableDecorator.html#endOfGroup(java.lang.String,int)" title="endOfGroup(String, int)">endOfGroup</a>, <a href="TableDecorator.html#evaluate(java.lang.String)" title="evaluate(String)">evaluate</a>, <a href="TableDecorator.html#finishRow()" title="finishRow()">finishRow</a>, <a href="TableDecorator.html#getCurrentRowObject()" title="getCurrentRowObject()">getCurrentRowObject</a>, <a href="TableDecorator.html#getListIndex()" title="getListIndex()">getListIndex</a>, <a href="TableDecorator.html#getViewIndex()" title="getViewIndex()">getViewIndex</a>, <a href="TableDecorator.html#initRow(java.lang.Object,int,int)" title="initRow(Object, int, int)">initRow</a>, <a href="TableDecorator.html#isLastRow()" title="isLastRow()">isLastRow</a>, <a href="TableDecorator.html#startOfGroup(java.lang.String,int)" title="startOfGroup(String, int)">startOfGroup</a>, <a href="TableDecorator.html#startRow()" title="startRow()">startRow</a></code></div>
+<div class="inherited-list">
+<h3 id="methods-inherited-from-class-org.displaytag.decorator.Decorator">Methods inherited from class&nbsp;<a href="Decorator.html#method-summary" title="class in org.displaytag.decorator">Decorator</a></h3>
+<code><a href="Decorator.html#getDecoratedObject()" title="getDecoratedObject()">getDecoratedObject</a>, <a href="Decorator.html#getPageContext()" title="getPageContext()">getPageContext</a>, <a href="Decorator.html#hasGetterFor(java.lang.String)" title="hasGetterFor(String)">hasGetterFor</a>, <a href="Decorator.html#init(jakarta.servlet.jsp.PageContext,java.lang.Object)" title="init(PageContext, Object)">init</a>, <a href="Decorator.html#searchGetterFor(java.lang.String)" title="searchGetterFor(String)">searchGetterFor</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -221,15 +210,29 @@ loadScripts(document, 'script');</script>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="tableModel">
-<h3>tableModel</h3>
+<section class="detail" id="id">
+<h3>id</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></span>&nbsp;<span class="element-name">tableModel</span></div>
-<div class="block">The table model.</div>
-<dl class="notes">
-<dt>Since:</dt>
-<dd>1.1</dd>
-</dl>
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">id</span></div>
+<div class="block">The id.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="checkedIds">
+<h3>checkedIds</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">checkedIds</span></div>
+<div class="block">The checked ids.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fieldName">
+<h3>fieldName</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">fieldName</span></div>
+<div class="block">The field name.</div>
 </div>
 </section>
 </li>
@@ -246,6 +249,7 @@ loadScripts(document, 'script');</script>
 <h3>CheckboxTableDecorator</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CheckboxTableDecorator</span>()</div>
+<div class="block">Instantiates a new checkbox table decorator.</div>
 </div>
 </section>
 </li>
@@ -292,6 +296,8 @@ loadScripts(document, 'script');</script>
  <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;tableModel)</span></div>
 <div class="block">Inits the.</div>
 <dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="Decorator.html#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)">init</a></code>&nbsp;in class&nbsp;<code><a href="Decorator.html" title="class in org.displaytag.decorator">Decorator</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>pageContext</code> - the page context</dd>
 <dd><code>decorated</code> - the decorated</dd>
@@ -299,7 +305,7 @@ loadScripts(document, 'script');</script>
 <dt>See Also:</dt>
 <dd>
 <ul class="tag-list-long">
-<li><code>Decorator.init(jakarta.servlet.jsp.PageContext, java.lang.Object, org.displaytag.model.TableModel)</code></li>
+<li><a href="Decorator.html#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)"><code>Decorator.init(jakarta.servlet.jsp.PageContext, java.lang.Object, org.displaytag.model.TableModel)</code></a></li>
 </ul>
 </dd>
 </dl>
@@ -338,89 +344,6 @@ loadScripts(document, 'script');</script>
 </div>
 </section>
 </li>
-<li>
-<section class="detail" id="init(jakarta.servlet.jsp.PageContext,java.lang.Object)">
-<h3>init</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="annotations"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Deprecated.html" title="class or interface in java.lang" class="external-link">@Deprecated</a>
-</span><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">init</span><wbr><span class="parameters">(jakarta.servlet.jsp.PageContext&nbsp;pageContext,
- <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;decorated)</span></div>
-<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
-<div class="deprecation-comment">use #init(PageContext, Object, TableModel)</div>
-</div>
-<div class="block">Initialize the TableTecorator instance.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>pageContext</code> - PageContext</dd>
-<dd><code>decorated</code> - decorated object (usually a list)</dd>
-<dt>See Also:</dt>
-<dd>
-<ul class="tag-list-long">
-<li><a href="#init(jakarta.servlet.jsp.PageContext,java.lang.Object,org.displaytag.model.TableModel)"><code>init(PageContext, Object, TableModel)</code></a></li>
-</ul>
-</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getPageContext()">
-<h3>getPageContext</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">jakarta.servlet.jsp.PageContext</span>&nbsp;<span class="element-name">getPageContext</span>()</div>
-<div class="block">returns the page context.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>PageContext</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getDecoratedObject()">
-<h3>getDecoratedObject</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">getDecoratedObject</span>()</div>
-<div class="block">returns the decorated object.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>Object</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="hasGetterFor(java.lang.String)">
-<h3>hasGetterFor</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasGetterFor</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</span></div>
-<div class="block">Check if a getter exists for a given property. Uses cached info if property has already been requested. This
-method only check for a simple property, if pPropertyName contains multiple tokens only the first part is
-evaluated</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>propertyName</code> - name of the property to check</dd>
-<dt>Returns:</dt>
-<dd>boolean true if the decorator has a getter for the given property</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="searchGetterFor(java.lang.String)">
-<h3>searchGetterFor</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">searchGetterFor</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;propertyName)</span></div>
-<div class="block">Looks for a getter for the given property using introspection.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>propertyName</code> - name of the property to check</dd>
-<dt>Returns:</dt>
-<dd>boolean true if the decorator has a getter for the given property</dd>
-</dl>
-</div>
-</section>
-</li>
 </ul>
 </section>
 </li>
@@ -429,7 +352,7 @@ evaluated</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

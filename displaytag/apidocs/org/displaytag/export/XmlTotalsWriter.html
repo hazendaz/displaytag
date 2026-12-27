@@ -60,7 +60,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#stylePat" tabindex="0">stylePat</a></li>
 <li><a href="#xml" tabindex="0">xml</a></li>
+<li><a href="#currentGroupingValueByGroup" tabindex="0">currentGroupingValueByGroup</a></li>
+<li><a href="#groupId" tabindex="0">groupId</a></li>
+<li><a href="#currentGroupingLevel" tabindex="0">currentGroupingLevel</a></li>
+<li><a href="#maxWordLength" tabindex="0">maxWordLength</a></li>
 <li><a href="#NOOP" tabindex="0">NOOP</a></li>
 </ol>
 </li>
@@ -135,14 +140,39 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>(package private) int</code></div>
+<div class="col-second even-row-color"><code><a href="#currentGroupingLevel" class="member-name-link">currentGroupingLevel</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The current grouping level.</div>
+</div>
+<div class="col-first odd-row-color"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#currentGroupingValueByGroup" class="member-name-link">currentGroupingValueByGroup</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The current grouping value by group.</div>
+</div>
+<div class="col-first even-row-color"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second even-row-color"><code><a href="#groupId" class="member-name-link">groupId</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The group id.</div>
+</div>
+<div class="col-first odd-row-color"><code>(package private) int</code></div>
+<div class="col-second odd-row-color"><code><a href="#maxWordLength" class="member-name-link">maxWordLength</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The max word length.</div>
+</div>
 <div class="col-first even-row-color"><code>static final <a href="../decorator/TableDecorator.html" title="class in org.displaytag.decorator">TableDecorator</a></code></div>
 <div class="col-second even-row-color"><code><a href="#NOOP" class="member-name-link">NOOP</a></code></div>
 <div class="col-last even-row-color">
 <div class="block">The Constant NOOP.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#xml" class="member-name-link">xml</a></code></div>
+<div class="col-first odd-row-color"><code>(package private) <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#stylePat" class="member-name-link">stylePat</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">The style pat.</div>
+</div>
+<div class="col-first even-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a></code></div>
+<div class="col-second even-row-color"><code><a href="#xml" class="member-name-link">xml</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The xml.</div>
 </div>
 </div>
@@ -309,11 +339,56 @@ loadScripts(document, 'script');</script>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="stylePat">
+<h3>stylePat</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/regex/Pattern.html" title="class or interface in java.util.regex" class="external-link">Pattern</a></span>&nbsp;<span class="element-name">stylePat</span></div>
+<div class="block">The style pat.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="xml">
 <h3>xml</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/StringBuilder.html" title="class or interface in java.lang" class="external-link">StringBuilder</a></span>&nbsp;<span class="element-name">xml</span></div>
 <div class="block">The xml.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="currentGroupingValueByGroup">
+<h3>currentGroupingValueByGroup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">currentGroupingValueByGroup</span></div>
+<div class="block">The current grouping value by group.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="groupId">
+<h3>groupId</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name">groupId</span></div>
+<div class="block">The group id.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="currentGroupingLevel">
+<h3>currentGroupingLevel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">currentGroupingLevel</span></div>
+<div class="block">The current grouping level.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="maxWordLength">
+<h3>maxWordLength</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">maxWordLength</span></div>
+<div class="block">The max word length.</div>
 </div>
 </section>
 </li>
@@ -777,7 +852,7 @@ loadScripts(document, 'script');</script>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

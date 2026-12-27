@@ -56,14 +56,23 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
+<li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#ALL" tabindex="0">ALL</a></li>
 <li><a href="#HTML" tabindex="0">HTML</a></li>
 <li><a href="#CSV" tabindex="0">CSV</a></li>
 <li><a href="#EXCEL" tabindex="0">EXCEL</a></li>
 <li><a href="#XML" tabindex="0">XML</a></li>
 <li><a href="#PDF" tabindex="0">PDF</a></li>
+<li><a href="#enumCode" tabindex="0">enumCode</a></li>
+<li><a href="#enumName" tabindex="0">enumName</a></li>
+</ol>
+</li>
+<li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
+<ol class="toc-list">
+<li><a href="#%3Cinit%3E(int,java.lang.String)" tabindex="0">MediaTypeEnum(int, String)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -111,30 +120,63 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
-<div class="col-second even-row-color"><code><a href="#CSV" class="member-name-link">CSV</a></code></div>
+<div class="col-first even-row-color"><code>private static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#ALL" class="member-name-link">ALL</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Array containing all the export types.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#CSV" class="member-name-link">CSV</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Media type CSV = 1.</div>
 </div>
-<div class="col-first odd-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#EXCEL" class="member-name-link">EXCEL</a></code></div>
+<div class="col-first even-row-color"><code>private final int</code></div>
+<div class="col-second even-row-color"><code><a href="#enumCode" class="member-name-link">enumCode</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Code; this is the primary key for these objects.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#enumName" class="member-name-link">enumName</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">description.</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
+<div class="col-second even-row-color"><code><a href="#EXCEL" class="member-name-link">EXCEL</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">media type EXCEL = 2.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
-<div class="col-second even-row-color"><code><a href="#HTML" class="member-name-link">HTML</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#HTML" class="member-name-link">HTML</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">media type HTML = 0.</div>
 </div>
+<div class="col-first even-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
+<div class="col-second even-row-color"><code><a href="#PDF" class="member-name-link">PDF</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">media type XML = 3.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#PDF" class="member-name-link">PDF</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#XML" class="member-name-link">XML</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">media type XML = 3.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
-<div class="col-second even-row-color"><code><a href="#XML" class="member-name-link">XML</a></code></div>
+</div>
+</section>
+</li>
+<!-- ======== CONSTRUCTOR SUMMARY ======== -->
+<li>
+<section class="constructor-summary" id="constructor-summary">
+<h2>Constructor Summary</h2>
+<div class="caption"><span>Constructors</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier</div>
+<div class="table-header col-second">Constructor</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private </code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,java.lang.String)" class="member-name-link">MediaTypeEnum</a><wbr>(int&nbsp;code,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last even-row-color">
-<div class="block">media type XML = 3.</div>
+<div class="block">private constructor.</div>
 </div>
 </div>
 </section>
@@ -230,6 +272,15 @@ loadScripts(document, 'script');</script>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="ALL">
+<h3>ALL</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a>&gt;</span>&nbsp;<span class="element-name">ALL</span></div>
+<div class="block">Array containing all the export types.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="HTML">
 <h3>HTML</h3>
 <div class="horizontal-scroll">
@@ -271,6 +322,47 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></span>&nbsp;<span class="element-name">PDF</span></div>
 <div class="block">media type XML = 3.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="enumCode">
+<h3>enumCode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">enumCode</span></div>
+<div class="block">Code; this is the primary key for these objects.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="enumName">
+<h3>enumName</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">enumName</span></div>
+<div class="block">description.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ========= CONSTRUCTOR DETAIL ======== -->
+<li>
+<section class="constructor-details" id="constructor-detail">
+<h2>Constructor Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="&lt;init&gt;(int,java.lang.String)">
+<h3>MediaTypeEnum</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="element-name">MediaTypeEnum</span><wbr><span class="parameters">(int&nbsp;code,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</span></div>
+<div class="block">private constructor. Use only constants.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>code</code> - int code</dd>
+<dd><code>name</code> - description of media type</dd>
+</dl>
 </div>
 </section>
 </li>
@@ -481,7 +573,7 @@ new instance is created.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

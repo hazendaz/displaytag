@@ -55,8 +55,21 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#log" tabindex="0">log</a></li>
+<li><a href="#fullList" tabindex="0">fullList</a></li>
+<li><a href="#fullListSize" tabindex="0">fullListSize</a></li>
+<li><a href="#pageSize" tabindex="0">pageSize</a></li>
+<li><a href="#pageCount" tabindex="0">pageCount</a></li>
+<li><a href="#partialList" tabindex="0">partialList</a></li>
+<li><a href="#currentPage" tabindex="0">currentPage</a></li>
+<li><a href="#properties" tabindex="0">properties</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(java.util.List,int,int,org.displaytag.properties.TableProperties,boolean)" tabindex="0">SmartListHelper(List, int, int, TableProperties, boolean)</a></li>
@@ -104,6 +117,58 @@ This class is a stripped down version of the WebListHelper from Tim Dawson (tdaw
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private int</code></div>
+<div class="col-second even-row-color"><code><a href="#currentPage" class="member-name-link">currentPage</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">index of current page.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#fullList" class="member-name-link">fullList</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">full list.</div>
+</div>
+<div class="col-first even-row-color"><code>private int</code></div>
+<div class="col-second even-row-color"><code><a href="#fullListSize" class="member-name-link">fullListSize</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">sixe of the full list.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">logger.</div>
+</div>
+<div class="col-first even-row-color"><code>private int</code></div>
+<div class="col-second even-row-color"><code><a href="#pageCount" class="member-name-link">pageCount</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">number of pages.</div>
+</div>
+<div class="col-first odd-row-color"><code>private int</code></div>
+<div class="col-second odd-row-color"><code><a href="#pageSize" class="member-name-link">pageSize</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">number of items in a page.</div>
+</div>
+<div class="col-first even-row-color"><code>private boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#partialList" class="member-name-link">partialList</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">the list we hold is only part of the full dataset.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="../properties/TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#properties" class="member-name-link">properties</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">TableProperties.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -215,6 +280,86 @@ where in the list they are currently positioned.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">logger.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fullList">
+<h3>fullList</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../model/Row.html" title="class in org.displaytag.model">Row</a>&gt;</span>&nbsp;<span class="element-name">fullList</span></div>
+<div class="block">full list.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fullListSize">
+<h3>fullListSize</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">fullListSize</span></div>
+<div class="block">sixe of the full list.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pageSize">
+<h3>pageSize</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">pageSize</span></div>
+<div class="block">number of items in a page.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pageCount">
+<h3>pageCount</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">pageCount</span></div>
+<div class="block">number of pages.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="partialList">
+<h3>partialList</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">partialList</span></div>
+<div class="block">the list we hold is only part of the full dataset.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="currentPage">
+<h3>currentPage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">currentPage</span></div>
+<div class="block">index of current page.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="properties">
+<h3>properties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../properties/TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></span>&nbsp;<span class="element-name">properties</span></div>
+<div class="block">TableProperties.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -437,7 +582,7 @@ urlFormatString should be a URL that looks like the following: somepage.page?pag
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

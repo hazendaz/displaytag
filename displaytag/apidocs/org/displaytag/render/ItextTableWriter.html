@@ -59,6 +59,13 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#table" tabindex="0">table</a></li>
+<li><a href="#document" tabindex="0">document</a></li>
+<li><a href="#defaultFont" tabindex="0">defaultFont</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(com.lowagie.text.pdf.PdfPTable,com.lowagie.text.Document)" tabindex="0">ItextTableWriter(PdfPTable, Document)</a></li>
@@ -69,9 +76,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#writeTableOpener(org.displaytag.model.TableModel)" tabindex="0">writeTableOpener(TableModel)</a></li>
 <li><a href="#getTableFont()" tabindex="0">getTableFont()</a></li>
 <li><a href="#writeCaption(org.displaytag.model.TableModel)" tabindex="0">writeCaption(TableModel)</a></li>
+<li><a href="#decorateCaption(org.displaytag.model.TableModel)" tabindex="0">decorateCaption(TableModel)</a></li>
 <li><a href="#getCaptionFont()" tabindex="0">getCaptionFont()</a></li>
 <li><a href="#getCaptionHorizontalAlignment()" tabindex="0">getCaptionHorizontalAlignment()</a></li>
 <li><a href="#writeTableHeader(org.displaytag.model.TableModel)" tabindex="0">writeTableHeader(TableModel)</a></li>
+<li><a href="#getCellWidth(org.displaytag.model.HeaderCell)" tabindex="0">getCellWidth(HeaderCell)</a></li>
 <li><a href="#writePostBodyFooter(org.displaytag.model.TableModel)" tabindex="0">writePostBodyFooter(TableModel)</a></li>
 <li><a href="#getFooterBackgroundColor()" tabindex="0">getFooterBackgroundColor()</a></li>
 <li><a href="#getFooterHorizontalAlignment()" tabindex="0">getFooterHorizontalAlignment()</a></li>
@@ -83,11 +92,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#writeColumnOpener(org.displaytag.model.Column)" tabindex="0">writeColumnOpener(Column)</a></li>
 <li><a href="#writeColumnValue(java.lang.Object,org.displaytag.model.Column)" tabindex="0">writeColumnValue(Object, Column)</a></li>
 <li><a href="#writeDecoratedTableFinish(org.displaytag.model.TableModel)" tabindex="0">writeDecoratedTableFinish(TableModel)</a></li>
+<li><a href="#getCell(java.lang.Object)" tabindex="0">getCell(Object)</a></li>
+<li><a href="#getHeaderCell(java.lang.String)" tabindex="0">getHeaderCell(String)</a></li>
 <li><a href="#getHeaderFont()" tabindex="0">getHeaderFont()</a></li>
 <li><a href="#getHeaderBackgroundColor()" tabindex="0">getHeaderBackgroundColor()</a></li>
 <li><a href="#setHeaderFontStyle(com.lowagie.text.Chunk)" tabindex="0">setHeaderFontStyle(Chunk)</a></li>
 <li><a href="#getHeaderFontColor()" tabindex="0">getHeaderFontColor()</a></li>
 <li><a href="#getHeaderHorizontalAlignment()" tabindex="0">getHeaderHorizontalAlignment()</a></li>
+<li><a href="#setBoldStyle(com.lowagie.text.Chunk,java.awt.Color)" tabindex="0">setBoldStyle(Chunk, Color)</a></li>
 </ol>
 </li>
 </ol>
@@ -137,15 +149,39 @@ loadScripts(document, 'script');</script>
 <div class="block">An implementor of this interface decorates tables and columns appearing in iText documents.</div>
 </div>
 </div>
+<div class="inherited-list">
+<h3 id="nested-classes-inherited-from-class-org.displaytag.render.TableWriterTemplate">Nested classes/interfaces inherited from class&nbsp;<a href="TableWriterTemplate.html#nested-class-summary" title="class in org.displaytag.render">TableWriterTemplate</a></h3>
+<code><a href="TableWriterTemplate.CellStruct.html" title="class in org.displaytag.render">TableWriterTemplate.CellStruct</a></code></div>
 </section>
 </li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
 <h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private com.lowagie.text.Font</code></div>
+<div class="col-second even-row-color"><code><a href="#defaultFont" class="member-name-link">defaultFont</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The default font used in the document.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final com.lowagie.text.Document</code></div>
+<div class="col-second odd-row-color"><code><a href="#document" class="member-name-link">document</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">iText document to which the table is written.</div>
+</div>
+<div class="col-first even-row-color"><code>private final com.lowagie.text.pdf.PdfPTable</code></div>
+<div class="col-second even-row-color"><code><a href="#table" class="member-name-link">table</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">iText representation of the table.</div>
+</div>
+</div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.displaytag.render.TableWriterTemplate">Fields inherited from class&nbsp;<a href="TableWriterTemplate.html#field-summary" title="class in org.displaytag.render">TableWriterTemplate</a></h3>
-<code><a href="TableWriterTemplate.html#GROUP_END">GROUP_END</a>, <a href="TableWriterTemplate.html#GROUP_NO_CHANGE">GROUP_NO_CHANGE</a>, <a href="TableWriterTemplate.html#GROUP_START">GROUP_START</a>, <a href="TableWriterTemplate.html#GROUP_START_AND_END">GROUP_START_AND_END</a>, <a href="TableWriterTemplate.html#NO_RESET_GROUP">NO_RESET_GROUP</a></code></div>
+<code><a href="TableWriterTemplate.html#GROUP_END">GROUP_END</a>, <a href="TableWriterTemplate.html#GROUP_NO_CHANGE">GROUP_NO_CHANGE</a>, <a href="TableWriterTemplate.html#GROUP_START">GROUP_START</a>, <a href="TableWriterTemplate.html#GROUP_START_AND_END">GROUP_START_AND_END</a>, <a href="TableWriterTemplate.html#lowestEndedGroup">lowestEndedGroup</a>, <a href="TableWriterTemplate.html#lowestStartedGroup">lowestStartedGroup</a>, <a href="TableWriterTemplate.html#NO_RESET_GROUP">NO_RESET_GROUP</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -175,41 +211,61 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected com.lowagie.text.Font</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCaptionFont()" class="member-name-link">getCaptionFont</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#decorateCaption(org.displaytag.model.TableModel)" class="member-name-link">decorateCaption</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Obtain the caption font; Meant to be overriden if a different style is desired.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCaptionHorizontalAlignment()" class="member-name-link">getCaptionHorizontalAlignment</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Obtain the caption horizontal alignment; Meant to be overriden if a different style is desired.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterBackgroundColor()" class="member-name-link">getFooterBackgroundColor</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Obtain the footer background color; Meant to be overriden if a different style is desired.</div>
+<div class="block">Writes the table caption according to a set style.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected com.lowagie.text.Font</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterFont()" class="member-name-link">getFooterFont</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCaptionFont()" class="member-name-link">getCaptionFont</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Obtain the caption font; Meant to be overriden if a different style is desired.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCaptionHorizontalAlignment()" class="member-name-link">getCaptionHorizontalAlignment</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Obtain the caption horizontal alignment; Meant to be overriden if a different style is desired.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private com.lowagie.text.pdf.PdfPCell</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCell(java.lang.Object)" class="member-name-link">getCell</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a formatted cell for the given value.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCellWidth(org.displaytag.model.HeaderCell)" class="member-name-link">getCellWidth</a><wbr>(<a href="../model/HeaderCell.html" title="class in org.displaytag.model">HeaderCell</a>&nbsp;headerCell)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the maximum size of all values in this column.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterBackgroundColor()" class="member-name-link">getFooterBackgroundColor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Obtain the footer background color; Meant to be overriden if a different style is desired.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected com.lowagie.text.Font</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterFont()" class="member-name-link">getFooterFont</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Obtain the footer font; Meant to be overriden if a different style is desired.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterFontColor()" class="member-name-link">getFooterFontColor</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterFontColor()" class="member-name-link">getFooterFontColor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Obtain the footer font color; Meant to be overriden if a different style is desired.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterHorizontalAlignment()" class="member-name-link">getFooterHorizontalAlignment</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFooterHorizontalAlignment()" class="member-name-link">getFooterHorizontalAlignment</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Obtain the footer horizontal alignment; Meant to be overriden if a different style is desired.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHeaderBackgroundColor()" class="member-name-link">getHeaderBackgroundColor</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHeaderBackgroundColor()" class="member-name-link">getHeaderBackgroundColor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Obtain the background color used to render the header; Meant to be overridden if a different header background
 color is desired.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private com.lowagie.text.pdf.PdfPCell</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHeaderCell(java.lang.String)" class="member-name-link">getHeaderCell</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Obtain a header cell.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected com.lowagie.text.Font</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHeaderFont()" class="member-name-link">getHeaderFont</a>()</code></div>
@@ -232,60 +288,66 @@ desired.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Obtain the font used to render text in the table; Meant to be overriden if a different font is desired.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFooterFontStyle(com.lowagie.text.Chunk)" class="member-name-link">setFooterFontStyle</a><wbr>(com.lowagie.text.Chunk&nbsp;cellContent)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBoldStyle(com.lowagie.text.Chunk,java.awt.Color)" class="member-name-link">setBoldStyle</a><wbr>(com.lowagie.text.Chunk&nbsp;chunk,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a>&nbsp;color)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Set the font style used to render the header text; Meant to be overridden if a different header style is desired.</div>
+<div class="block">Makes chunk content bold.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHeaderFontStyle(com.lowagie.text.Chunk)" class="member-name-link">setHeaderFontStyle</a><wbr>(com.lowagie.text.Chunk&nbsp;cellContent)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFooterFontStyle(com.lowagie.text.Chunk)" class="member-name-link">setFooterFontStyle</a><wbr>(com.lowagie.text.Chunk&nbsp;cellContent)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the font style used to render the header text; Meant to be overridden if a different header style is desired.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeCaption(org.displaytag.model.TableModel)" class="member-name-link">writeCaption</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHeaderFontStyle(com.lowagie.text.Chunk)" class="member-name-link">setHeaderFontStyle</a><wbr>(com.lowagie.text.Chunk&nbsp;cellContent)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Set the font style used to render the header text; Meant to be overridden if a different header style is desired.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeCaption(org.displaytag.model.TableModel)" class="member-name-link">writeCaption</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write the table's caption to a iText document.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnOpener(org.displaytag.model.Column)" class="member-name-link">writeColumnOpener</a><wbr>(<a href="../model/Column.html" title="class in org.displaytag.model">Column</a>&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnOpener(org.displaytag.model.Column)" class="member-name-link">writeColumnOpener</a><wbr>(<a href="../model/Column.html" title="class in org.displaytag.model">Column</a>&nbsp;column)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write a column's opening structure to an iText document.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnValue(java.lang.Object,org.displaytag.model.Column)" class="member-name-link">writeColumnValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnValue(java.lang.Object,org.displaytag.model.Column)" class="member-name-link">writeColumnValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  <a href="../model/Column.html" title="class in org.displaytag.model">Column</a>&nbsp;column)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write a column's value to a iText document.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write decorated row finish.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowStart(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowStart</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowStart(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowStart</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Decorators that help render the table to an iText document must implement ItextDecorator.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedTableFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedTableFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedTableFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedTableFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write decorated table finish.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePostBodyFooter(org.displaytag.model.TableModel)" class="member-name-link">writePostBodyFooter</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePostBodyFooter(org.displaytag.model.TableModel)" class="member-name-link">writePostBodyFooter</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write post body footer.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableHeader(org.displaytag.model.TableModel)" class="member-name-link">writeTableHeader</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableHeader(org.displaytag.model.TableModel)" class="member-name-link">writeTableHeader</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write the table's header columns to an iText document.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableOpener(org.displaytag.model.TableModel)" class="member-name-link">writeTableOpener</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeTableOpener(org.displaytag.model.TableModel)" class="member-name-link">writeTableOpener</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Initialize the main info holder table, like the appropriate number of columns.</div>
 </div>
 </div>
@@ -306,6 +368,41 @@ desired.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="table">
+<h3>table</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.lowagie.text.pdf.PdfPTable</span>&nbsp;<span class="element-name">table</span></div>
+<div class="block">iText representation of the table.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="document">
+<h3>document</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">com.lowagie.text.Document</span>&nbsp;<span class="element-name">document</span></div>
+<div class="block">iText document to which the table is written.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="defaultFont">
+<h3>defaultFont</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">com.lowagie.text.Font</span>&nbsp;<span class="element-name">defaultFont</span></div>
+<div class="block">The default font used in the document.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -393,6 +490,22 @@ desired.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="decorateCaption(org.displaytag.model.TableModel)">
+<h3>decorateCaption</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">decorateCaption</span><wbr><span class="parameters">(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span>
+                      throws <span class="exceptions">com.lowagie.text.DocumentException</span></div>
+<div class="block">Writes the table caption according to a set style.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - The table model containing the caption.</dd>
+<dt>Throws:</dt>
+<dd><code>com.lowagie.text.DocumentException</code> - If an error occurrs while decorating the caption.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getCaptionFont()">
 <h3>getCaptionFont</h3>
 <div class="horizontal-scroll">
@@ -438,6 +551,21 @@ desired.</div>
 <li><a href="TableWriterTemplate.html#writeTableHeader(org.displaytag.model.TableModel)"><code>TableWriterTemplate.writeTableHeader(org.displaytag.model.TableModel)</code></a></li>
 </ul>
 </dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getCellWidth(org.displaytag.model.HeaderCell)">
+<h3>getCellWidth</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">getCellWidth</span><wbr><span class="parameters">(<a href="../model/HeaderCell.html" title="class in org.displaytag.model">HeaderCell</a>&nbsp;headerCell)</span></div>
+<div class="block">Returns the maximum size of all values in this column.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>headerCell</code> - Header cell for this column.</dd>
+<dt>Returns:</dt>
+<dd>The maximum size of all values in this column.</dd>
 </dl>
 </div>
 </section>
@@ -650,6 +778,36 @@ desired.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="getCell(java.lang.Object)">
+<h3>getCell</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">com.lowagie.text.pdf.PdfPCell</span>&nbsp;<span class="element-name">getCell</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</span></div>
+<div class="block">Returns a formatted cell for the given value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - cell value</dd>
+<dt>Returns:</dt>
+<dd>Cell</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHeaderCell(java.lang.String)">
+<h3>getHeaderCell</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">com.lowagie.text.pdf.PdfPCell</span>&nbsp;<span class="element-name">getHeaderCell</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value)</span></div>
+<div class="block">Obtain a header cell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Cell content.</dd>
+<dt>Returns:</dt>
+<dd>A header cell with the given content.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getHeaderFont()">
 <h3>getHeaderFont</h3>
 <div class="horizontal-scroll">
@@ -716,6 +874,21 @@ desired.</div>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="setBoldStyle(com.lowagie.text.Chunk,java.awt.Color)">
+<h3>setBoldStyle</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setBoldStyle</span><wbr><span class="parameters">(com.lowagie.text.Chunk&nbsp;chunk,
+ <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.desktop/java/awt/Color.html" title="class or interface in java.awt" class="external-link">Color</a>&nbsp;color)</span></div>
+<div class="block">Makes chunk content bold.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>chunk</code> - The chunk whose content is to be rendered bold.</dd>
+<dd><code>color</code> - The font color desired.</dd>
+</dl>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -724,7 +897,7 @@ desired.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

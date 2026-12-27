@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
+<li><a href="#log" tabindex="0">log</a></li>
 <li><a href="#DEFAULT_STYLESHEET" tabindex="0">DEFAULT_STYLESHEET</a></li>
 <li><a href="#SPECIFIC_STYLESHEET" tabindex="0">SPECIFIC_STYLESHEET</a></li>
 <li><a href="#model" tabindex="0">model</a></li>
@@ -152,14 +153,19 @@ a sample XSL-FO stylesheet. The basic structure of the intermediate XML is
 <div class="col-last even-row-color">
 <div class="block">Default stylesheet.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
+<div class="col-first odd-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">The log.</div>
+</div>
+<div class="col-first even-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
+<div class="col-second even-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">TableModel to render.</div>
 </div>
-<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#SPECIFIC_STYLESHEET" class="member-name-link">SPECIFIC_STYLESHEET</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#SPECIFIC_STYLESHEET" class="member-name-link">SPECIFIC_STYLESHEET</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">A stylesheet as a string on a property.</div>
 </div>
 </div>
@@ -174,7 +180,9 @@ a sample XSL-FO stylesheet. The basic structure of the intermediate XML is
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">FopExportView</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new fop export view.</div>
+</div>
 </div>
 </section>
 </li>
@@ -250,6 +258,15 @@ dummy data.</div>
 <h2>Field Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">The log.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="DEFAULT_STYLESHEET">
 <h3>DEFAULT_STYLESHEET</h3>
 <div class="horizontal-scroll">
@@ -305,6 +322,7 @@ dummy data.</div>
 <h3>FopExportView</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FopExportView</span>()</div>
+<div class="block">Instantiates a new fop export view.</div>
 </div>
 </section>
 </li>
@@ -465,7 +483,7 @@ dummy data.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

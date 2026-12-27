@@ -55,6 +55,7 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
@@ -63,8 +64,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#EMPTY_TEXT" tabindex="0">EMPTY_TEXT</a></li>
 <li><a href="#totalLabel" tabindex="0">totalLabel</a></li>
 <li><a href="#decorated" tabindex="0">decorated</a></li>
+<li><a href="#wb" tabindex="0">wb</a></li>
 <li><a href="#sheet" tabindex="0">sheet</a></li>
 <li><a href="#sheetRowNum" tabindex="0">sheetRowNum</a></li>
+<li><a href="#currentRow" tabindex="0">currentRow</a></li>
 <li><a href="#colNum" tabindex="0">colNum</a></li>
 <li><a href="#currentCell" tabindex="0">currentCell</a></li>
 <li><a href="#currentGrouping" tabindex="0">currentGrouping</a></li>
@@ -84,6 +87,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#writeTableOpener(org.displaytag.model.TableModel)" tabindex="0">writeTableOpener(TableModel)</a></li>
 <li><a href="#init(org.displaytag.model.TableModel)" tabindex="0">init(TableModel)</a></li>
 <li><a href="#writeCaption(org.displaytag.model.TableModel)" tabindex="0">writeCaption(TableModel)</a></li>
+<li><a href="#getMergeCellsRegion(int,int)" tabindex="0">getMergeCellsRegion(int, int)</a></li>
 <li><a href="#writeTableHeader(org.displaytag.model.TableModel)" tabindex="0">writeTableHeader(TableModel)</a></li>
 <li><a href="#writeDecoratedRowStart(org.displaytag.model.TableModel)" tabindex="0">writeDecoratedRowStart(TableModel)</a></li>
 <li><a href="#writeRowOpener(org.displaytag.model.Row)" tabindex="0">writeRowOpener(Row)</a></li>
@@ -92,8 +96,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#writeCellValue(java.lang.Object)" tabindex="0">writeCellValue(Object)</a></li>
 <li><a href="#writeDecoratedRowFinish(org.displaytag.model.TableModel)" tabindex="0">writeDecoratedRowFinish(TableModel)</a></li>
 <li><a href="#writePostBodyFooter(org.displaytag.model.TableModel)" tabindex="0">writePostBodyFooter(TableModel)</a></li>
+<li><a href="#rowSpanTable(org.displaytag.model.TableModel)" tabindex="0">rowSpanTable(TableModel)</a></li>
 <li><a href="#writeDecoratedTableFinish(org.displaytag.model.TableModel)" tabindex="0">writeDecoratedTableFinish(TableModel)</a></li>
 <li><a href="#isNumber(java.lang.String)" tabindex="0">isNumber(String)</a></li>
+<li><a href="#writeHeaderFooter(java.lang.String,org.apache.poi.hssf.usermodel.HSSFRow,org.apache.poi.hssf.usermodel.HSSFCellStyle)" tabindex="0">writeHeaderFooter(String, HSSFRow, HSSFCellStyle)</a></li>
+<li><a href="#getHeaderFooterStyle()" tabindex="0">getHeaderFooterStyle()</a></li>
 <li><a href="#writeBottomBanner(org.displaytag.model.TableModel)" tabindex="0">writeBottomBanner(TableModel)</a></li>
 <li><a href="#writeSubgroupStart(org.displaytag.model.TableModel)" tabindex="0">writeSubgroupStart(TableModel)</a></li>
 <li><a href="#asDtColNumber(int)" tabindex="0">asDtColNumber(int)</a></li>
@@ -139,6 +146,15 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="inherited-list">
+<h3 id="nested-classes-inherited-from-class-org.displaytag.render.TableWriterTemplate">Nested classes/interfaces inherited from class&nbsp;<a href="TableWriterTemplate.html#nested-class-summary" title="class in org.displaytag.render">TableWriterTemplate</a></h3>
+<code><a href="TableWriterTemplate.CellStruct.html" title="class in org.displaytag.render">TableWriterTemplate.CellStruct</a></code></div>
+</section>
+</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
@@ -163,55 +179,65 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">The current grouping.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected boolean</code></div>
-<div class="col-second odd-row-color"><code><a href="#decorated" class="member-name-link">decorated</a></code></div>
+<div class="col-first odd-row-color"><code>private org.apache.poi.hssf.usermodel.HSSFRow</code></div>
+<div class="col-second odd-row-color"><code><a href="#currentRow" class="member-name-link">currentRow</a></code></div>
 <div class="col-last odd-row-color">
+<div class="block">Current row.</div>
+</div>
+<div class="col-first even-row-color"><code>protected boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#decorated" class="member-name-link">decorated</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The decorated.</div>
 </div>
-<div class="col-first even-row-color"><code>static final org.apache.poi.hssf.usermodel.HSSFRichTextString</code></div>
-<div class="col-second even-row-color"><code><a href="#EMPTY_TEXT" class="member-name-link">EMPTY_TEXT</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>static final org.apache.poi.hssf.usermodel.HSSFRichTextString</code></div>
+<div class="col-second odd-row-color"><code><a href="#EMPTY_TEXT" class="member-name-link">EMPTY_TEXT</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The Constant EMPTY_TEXT.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected short</code></div>
-<div class="col-second odd-row-color"><code><a href="#intFormat" class="member-name-link">intFormat</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>protected short</code></div>
+<div class="col-second even-row-color"><code><a href="#intFormat" class="member-name-link">intFormat</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Percent Excel format.</div>
 </div>
-<div class="col-first even-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
-<div class="col-second even-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>protected <a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#model" class="member-name-link">model</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Some operations require the model.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected org.apache.poi.hssf.usermodel.HSSFSheet</code></div>
-<div class="col-second odd-row-color"><code><a href="#sheet" class="member-name-link">sheet</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>protected org.apache.poi.hssf.usermodel.HSSFSheet</code></div>
+<div class="col-second even-row-color"><code><a href="#sheet" class="member-name-link">sheet</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Generated sheet.</div>
 </div>
-<div class="col-first even-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color"><code><a href="#sheetName" class="member-name-link">sheetName</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#sheetName" class="member-name-link">sheetName</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The sheet name.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected int</code></div>
-<div class="col-second odd-row-color"><code><a href="#sheetRowNum" class="member-name-link">sheetRowNum</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>protected int</code></div>
+<div class="col-second even-row-color"><code><a href="#sheetRowNum" class="member-name-link">sheetRowNum</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">Current row number.</div>
 </div>
-<div class="col-first even-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/MessageFormat.html" title="class or interface in java.text" class="external-link">MessageFormat</a></code></div>
-<div class="col-second even-row-color"><code><a href="#totalLabel" class="member-name-link">totalLabel</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first odd-row-color"><code>protected <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/text/MessageFormat.html" title="class or interface in java.text" class="external-link">MessageFormat</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#totalLabel" class="member-name-link">totalLabel</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The total label.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected <a href="../export/excel/ExcelUtils.html" title="class in org.displaytag.export.excel">ExcelUtils</a></code></div>
-<div class="col-second odd-row-color"><code><a href="#utils" class="member-name-link">utils</a></code></div>
-<div class="col-last odd-row-color">
+<div class="col-first even-row-color"><code>protected <a href="../export/excel/ExcelUtils.html" title="class in org.displaytag.export.excel">ExcelUtils</a></code></div>
+<div class="col-second even-row-color"><code><a href="#utils" class="member-name-link">utils</a></code></div>
+<div class="col-last even-row-color">
 <div class="block">The utils.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final org.apache.poi.hssf.usermodel.HSSFWorkbook</code></div>
+<div class="col-second odd-row-color"><code><a href="#wb" class="member-name-link">wb</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The workbook to which the table is written.</div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.displaytag.render.TableWriterTemplate">Fields inherited from class&nbsp;<a href="TableWriterTemplate.html#field-summary" title="class in org.displaytag.render">TableWriterTemplate</a></h3>
-<code><a href="TableWriterTemplate.html#GROUP_END">GROUP_END</a>, <a href="TableWriterTemplate.html#GROUP_NO_CHANGE">GROUP_NO_CHANGE</a>, <a href="TableWriterTemplate.html#GROUP_START">GROUP_START</a>, <a href="TableWriterTemplate.html#GROUP_START_AND_END">GROUP_START_AND_END</a>, <a href="TableWriterTemplate.html#NO_RESET_GROUP">NO_RESET_GROUP</a></code></div>
+<code><a href="TableWriterTemplate.html#GROUP_END">GROUP_END</a>, <a href="TableWriterTemplate.html#GROUP_NO_CHANGE">GROUP_NO_CHANGE</a>, <a href="TableWriterTemplate.html#GROUP_START">GROUP_START</a>, <a href="TableWriterTemplate.html#GROUP_START_AND_END">GROUP_START_AND_END</a>, <a href="TableWriterTemplate.html#lowestEndedGroup">lowestEndedGroup</a>, <a href="TableWriterTemplate.html#lowestStartedGroup">lowestStartedGroup</a>, <a href="TableWriterTemplate.html#NO_RESET_GROUP">NO_RESET_GROUP</a></code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -245,6 +271,17 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">DT columns are 1 based, excel columns are 0 based.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private org.apache.poi.hssf.usermodel.HSSFCellStyle</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getHeaderFooterStyle()" class="member-name-link">getHeaderFooterStyle</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Obtain the style used to render a header or footer.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private org.apache.poi.ss.util.CellRangeAddress</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMergeCellsRegion(int,int)" class="member-name-link">getMergeCellsRegion</a><wbr>(int&nbsp;first,
+ int&nbsp;last)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Obtain the region over which to merge a cell.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.apache.poi.hssf.usermodel.HSSFSheet</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSheet()" class="member-name-link">getSheet</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -270,61 +307,73 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Is this value numeric?</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setModel(org.displaytag.model.TableModel)" class="member-name-link">setModel</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;m)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rowSpanTable(org.displaytag.model.TableModel)" class="member-name-link">rowSpanTable</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Sets the model.</div>
+<div class="block">Make a row span the width of the table.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSetSheetName(java.lang.String)" class="member-name-link">setSetSheetName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setModel(org.displaytag.model.TableModel)" class="member-name-link">setModel</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;m)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the model.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSetSheetName(java.lang.String)" class="member-name-link">setSetSheetName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sets the sets the sheet name.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeBottomBanner(org.displaytag.model.TableModel)" class="member-name-link">writeBottomBanner</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeBottomBanner(org.displaytag.model.TableModel)" class="member-name-link">writeBottomBanner</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write bottom banner.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeCaption(org.displaytag.model.TableModel)" class="member-name-link">writeCaption</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeCaption(org.displaytag.model.TableModel)" class="member-name-link">writeCaption</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write caption.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeCellValue(java.lang.Object)" class="member-name-link">writeCellValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeCellValue(java.lang.Object)" class="member-name-link">writeCellValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Override in subclasses to handle local data types.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnOpener(org.displaytag.model.Column)" class="member-name-link">writeColumnOpener</a><wbr>(<a href="../model/Column.html" title="class in org.displaytag.model">Column</a>&nbsp;column)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnOpener(org.displaytag.model.Column)" class="member-name-link">writeColumnOpener</a><wbr>(<a href="../model/Column.html" title="class in org.displaytag.model">Column</a>&nbsp;column)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write a column's opening structure to a HSSF document.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnValue(java.lang.Object,org.displaytag.model.Column)" class="member-name-link">writeColumnValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeColumnValue(java.lang.Object,org.displaytag.model.Column)" class="member-name-link">writeColumnValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;value,
  <a href="../model/Column.html" title="class in org.displaytag.model">Column</a>&nbsp;column)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write column value.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Decorators that help render the table to an HSSF table must implement DecoratesHssf.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowStart(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowStart</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedRowStart(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedRowStart</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write decorated row start.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedTableFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedTableFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeDecoratedTableFinish(org.displaytag.model.TableModel)" class="member-name-link">writeDecoratedTableFinish</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write decorated table finish.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeGroupExtraInfo(org.displaytag.model.TableModel)" class="member-name-link">writeGroupExtraInfo</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeGroupExtraInfo(org.displaytag.model.TableModel)" class="member-name-link">writeGroupExtraInfo</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Write group extra info.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writeHeaderFooter(java.lang.String,org.apache.poi.hssf.usermodel.HSSFRow,org.apache.poi.hssf.usermodel.HSSFCellStyle)" class="member-name-link">writeHeaderFooter</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ org.apache.poi.hssf.usermodel.HSSFRow&nbsp;row,
+ org.apache.poi.hssf.usermodel.HSSFCellStyle&nbsp;style)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Writes a table header or a footer.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePostBodyFooter(org.displaytag.model.TableModel)" class="member-name-link">writePostBodyFooter</a><wbr>(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</code></div>
@@ -412,6 +461,15 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="wb">
+<h3>wb</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">org.apache.poi.hssf.usermodel.HSSFWorkbook</span>&nbsp;<span class="element-name">wb</span></div>
+<div class="block">The workbook to which the table is written.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="sheet">
 <h3>sheet</h3>
 <div class="horizontal-scroll">
@@ -426,6 +484,15 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">sheetRowNum</span></div>
 <div class="block">Current row number.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="currentRow">
+<h3>currentRow</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.hssf.usermodel.HSSFRow</span>&nbsp;<span class="element-name">currentRow</span></div>
+<div class="block">Current row.</div>
 </div>
 </section>
 </li>
@@ -578,6 +645,23 @@ loadScripts(document, 'script');</script>
 <li><a href="TableWriterTemplate.html#writeCaption(org.displaytag.model.TableModel)"><code>TableWriterTemplate.writeCaption(org.displaytag.model.TableModel)</code></a></li>
 </ul>
 </dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getMergeCellsRegion(int,int)">
+<h3>getMergeCellsRegion</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.ss.util.CellRangeAddress</span>&nbsp;<span class="element-name">getMergeCellsRegion</span><wbr><span class="parameters">(int&nbsp;first,
+ int&nbsp;last)</span></div>
+<div class="block">Obtain the region over which to merge a cell.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>first</code> - Column number of first cell from which to merge.</dd>
+<dd><code>last</code> - Column number of last cell over which to merge.</dd>
+<dt>Returns:</dt>
+<dd>The region over which to merge a cell.</dd>
 </dl>
 </div>
 </section>
@@ -763,6 +847,19 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="rowSpanTable(org.displaytag.model.TableModel)">
+<h3>rowSpanTable</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rowSpanTable</span><wbr><span class="parameters">(<a href="../model/TableModel.html" title="class in org.displaytag.model">TableModel</a>&nbsp;model)</span></div>
+<div class="block">Make a row span the width of the table.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>model</code> - The table model representing the rendered table.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="writeDecoratedTableFinish(org.displaytag.model.TableModel)">
 <h3>writeDecoratedTableFinish</h3>
 <div class="horizontal-scroll">
@@ -794,6 +891,36 @@ loadScripts(document, 'script');</script>
 <dd><code>rawValue</code> - the object value</dd>
 <dt>Returns:</dt>
 <dd>true if numeric</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="writeHeaderFooter(java.lang.String,org.apache.poi.hssf.usermodel.HSSFRow,org.apache.poi.hssf.usermodel.HSSFCellStyle)">
+<h3>writeHeaderFooter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">writeHeaderFooter</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;value,
+ org.apache.poi.hssf.usermodel.HSSFRow&nbsp;row,
+ org.apache.poi.hssf.usermodel.HSSFCellStyle&nbsp;style)</span></div>
+<div class="block">Writes a table header or a footer.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>value</code> - Header or footer value to be rendered.</dd>
+<dd><code>row</code> - The row in which to write the header or footer.</dd>
+<dd><code>style</code> - Style used to render the header or footer.</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getHeaderFooterStyle()">
+<h3>getHeaderFooterStyle</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">org.apache.poi.hssf.usermodel.HSSFCellStyle</span>&nbsp;<span class="element-name">getHeaderFooterStyle</span>()</div>
+<div class="block">Obtain the style used to render a header or footer.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>The style used to render a header or footer.</dd>
 </dl>
 </div>
 </section>
@@ -988,7 +1115,7 @@ loadScripts(document, 'script');</script>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

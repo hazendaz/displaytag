@@ -55,6 +55,7 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
@@ -65,6 +66,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#GROUP_START_AND_END" tabindex="0">GROUP_START_AND_END</a></li>
 <li><a href="#GROUP_NO_CHANGE" tabindex="0">GROUP_NO_CHANGE</a></li>
 <li><a href="#NO_RESET_GROUP" tabindex="0">NO_RESET_GROUP</a></li>
+<li><a href="#log" tabindex="0">log</a></li>
+<li><a href="#id" tabindex="0">id</a></li>
+<li><a href="#lowestEndedGroup" tabindex="0">lowestEndedGroup</a></li>
+<li><a href="#lowestStartedGroup" tabindex="0">lowestStartedGroup</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
@@ -133,6 +138,23 @@ class to write tables in HTML format to a JSP page.)</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>(package private) static class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="TableWriterTemplate.CellStruct.html" class="type-name-link" title="class in org.displaytag.render">TableWriterTemplate.CellStruct</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The Class CellStruct.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- =========== FIELD SUMMARY =========== -->
 <li>
 <section class="field-summary" id="field-summary">
@@ -162,6 +184,26 @@ class to write tables in HTML format to a JSP page.)</div>
 <div class="col-last odd-row-color">
 <div class="block">The Constant GROUP_START_AND_END.</div>
 </div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#id" class="member-name-link">id</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Table unique id.</div>
+</div>
+<div class="col-first odd-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second odd-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">logger.</div>
+</div>
+<div class="col-first even-row-color"><code>(package private) int</code></div>
+<div class="col-second even-row-color"><code><a href="#lowestEndedGroup" class="member-name-link">lowestEndedGroup</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The lowest ended group.</div>
+</div>
+<div class="col-first odd-row-color"><code>(package private) int</code></div>
+<div class="col-second odd-row-color"><code><a href="#lowestStartedGroup" class="member-name-link">lowestStartedGroup</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The lowest started group.</div>
+</div>
 <div class="col-first even-row-color"><code>protected static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#NO_RESET_GROUP" class="member-name-link">NO_RESET_GROUP</a></code></div>
 <div class="col-last even-row-color">
@@ -179,7 +221,9 @@ class to write tables in HTML format to a JSP page.)</div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">TableWriterTemplate</a>()</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Instantiates a new table writer template.</div>
+</div>
 </div>
 </section>
 </li>
@@ -434,6 +478,42 @@ interface.</div>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">logger.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="id">
+<h3>id</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">id</span></div>
+<div class="block">Table unique id.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="lowestEndedGroup">
+<h3>lowestEndedGroup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">lowestEndedGroup</span></div>
+<div class="block">The lowest ended group.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="lowestStartedGroup">
+<h3>lowestStartedGroup</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="return-type">int</span>&nbsp;<span class="element-name">lowestStartedGroup</span></div>
+<div class="block">The lowest started group.</div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -447,6 +527,7 @@ interface.</div>
 <h3>TableWriterTemplate</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">TableWriterTemplate</span>()</div>
+<div class="block">Instantiates a new table writer template.</div>
 </div>
 </section>
 </li>
@@ -899,7 +980,7 @@ appropriate string back to the caller.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>

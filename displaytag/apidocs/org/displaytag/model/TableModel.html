@@ -55,8 +55,34 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#log" tabindex="0">log</a></li>
+<li><a href="#headerCellList" tabindex="0">headerCellList</a></li>
+<li><a href="#rowListFull" tabindex="0">rowListFull</a></li>
+<li><a href="#rowListPage" tabindex="0">rowListPage</a></li>
+<li><a href="#sortedColumnName" tabindex="0">sortedColumnName</a></li>
+<li><a href="#sortOrderAscending" tabindex="0">sortOrderAscending</a></li>
+<li><a href="#sortFullTable" tabindex="0">sortFullTable</a></li>
+<li><a href="#sortedColumn" tabindex="0">sortedColumn</a></li>
+<li><a href="#tableDecorator" tabindex="0">tableDecorator</a></li>
+<li><a href="#id" tabindex="0">id</a></li>
+<li><a href="#properties" tabindex="0">properties</a></li>
+<li><a href="#pageOffset" tabindex="0">pageOffset</a></li>
+<li><a href="#encoding" tabindex="0">encoding</a></li>
+<li><a href="#localSort" tabindex="0">localSort</a></li>
+<li><a href="#caption" tabindex="0">caption</a></li>
+<li><a href="#footer" tabindex="0">footer</a></li>
+<li><a href="#pageContext" tabindex="0">pageContext</a></li>
+<li><a href="#media" tabindex="0">media</a></li>
+<li><a href="#form" tabindex="0">form</a></li>
+<li><a href="#totaler" tabindex="0">totaler</a></li>
+<li><a href="#columnVisibilities" tabindex="0">columnVisibilities</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(org.displaytag.properties.TableProperties,java.lang.String,jakarta.servlet.jsp.PageContext)" tabindex="0">TableModel(TableProperties, String, PageContext)</a></li>
@@ -95,6 +121,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#addColumnHeader(org.displaytag.model.HeaderCell)" tabindex="0">addColumnHeader(HeaderCell)</a></li>
 <li><a href="#getHeaderCellList()" tabindex="0">getHeaderCellList()</a></li>
 <li><a href="#getRowIterator(boolean)" tabindex="0">getRowIterator(boolean)</a></li>
+<li><a href="#sortRowList(java.util.List)" tabindex="0">sortRowList(List)</a></li>
 <li><a href="#sortPageList()" tabindex="0">sortPageList()</a></li>
 <li><a href="#sortFullList()" tabindex="0">sortFullList()</a></li>
 <li><a href="#getProperties()" tabindex="0">getProperties()</a></li>
@@ -130,6 +157,123 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#caption" class="member-name-link">caption</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Table caption.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#columnVisibilities" class="member-name-link">columnVisibilities</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Column visibilities to apply sort column properly</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#encoding" class="member-name-link">encoding</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Response encoding.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#footer" class="member-name-link">footer</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Table footer.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#form" class="member-name-link">form</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Uses post for links.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="HeaderCell.html" title="class in org.displaytag.model">HeaderCell</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#headerCellList" class="member-name-link">headerCellList</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">list of HeaderCell.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#id" class="member-name-link">id</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">id inherited from the TableTag (needed only for logging).</div>
+</div>
+<div class="col-first odd-row-color"><code>private boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#localSort" class="member-name-link">localSort</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Are we sorting locally?</div>
+</div>
+<div class="col-first even-row-color"><code>private static org.slf4j.Logger</code></div>
+<div class="col-second even-row-color"><code><a href="#log" class="member-name-link">log</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">logger.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="../properties/MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#media" class="member-name-link">media</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Current media.</div>
+</div>
+<div class="col-first even-row-color"><code>private final jakarta.servlet.jsp.PageContext</code></div>
+<div class="col-second even-row-color"><code><a href="#pageContext" class="member-name-link">pageContext</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Jsp page context.</div>
+</div>
+<div class="col-first odd-row-color"><code>private int</code></div>
+<div class="col-second odd-row-color"><code><a href="#pageOffset" class="member-name-link">pageOffset</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Starting offset for elements in the viewable list.</div>
+</div>
+<div class="col-first even-row-color"><code>private final <a href="../properties/TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></code></div>
+<div class="col-second even-row-color"><code><a href="#properties" class="member-name-link">properties</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">configurable table properties.</div>
+</div>
+<div class="col-first odd-row-color"><code>private final <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Row.html" title="class in org.displaytag.model">Row</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#rowListFull" class="member-name-link">rowListFull</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">full list (contains Row objects).</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="Row.html" title="class in org.displaytag.model">Row</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#rowListPage" class="member-name-link">rowListPage</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">list of data to be displayed in page.</div>
+</div>
+<div class="col-first odd-row-color"><code>private int</code></div>
+<div class="col-second odd-row-color"><code><a href="#sortedColumn" class="member-name-link">sortedColumn</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">index of the sorted column (-1 if the table is not sorted).</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#sortedColumnName" class="member-name-link">sortedColumnName</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Name of the column currently sorted (only used when sort=external).</div>
+</div>
+<div class="col-first odd-row-color"><code>private boolean</code></div>
+<div class="col-second odd-row-color"><code><a href="#sortFullTable" class="member-name-link">sortFullTable</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">sort full List?</div>
+</div>
+<div class="col-first even-row-color"><code>private boolean</code></div>
+<div class="col-second even-row-color"><code><a href="#sortOrderAscending" class="member-name-link">sortOrderAscending</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">sort order = ascending?.</div>
+</div>
+<div class="col-first odd-row-color"><code>private <a href="../decorator/TableDecorator.html" title="class in org.displaytag.decorator">TableDecorator</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#tableDecorator" class="member-name-link">tableDecorator</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Table decorator.</div>
+</div>
+<div class="col-first even-row-color"><code>private <a href="../render/TableTotaler.html" title="class in org.displaytag.render">TableTotaler</a></code></div>
+<div class="col-second even-row-color"><code><a href="#totaler" class="member-name-link">totaler</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The totaler.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -373,9 +517,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">sort the list displayed in page.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>private void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sortRowList(java.util.List)" class="member-name-link">sortRowList</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Row.html" title="class in org.displaytag.model">Row</a>&gt;&nbsp;list)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">sorts the given list of Rows.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">To string.</div>
 </div>
 </div>
@@ -390,6 +539,203 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="log">
+<h3>log</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private static</span>&nbsp;<span class="return-type">org.slf4j.Logger</span>&nbsp;<span class="element-name">log</span></div>
+<div class="block">logger.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="headerCellList">
+<h3>headerCellList</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="HeaderCell.html" title="class in org.displaytag.model">HeaderCell</a>&gt;</span>&nbsp;<span class="element-name">headerCellList</span></div>
+<div class="block">list of HeaderCell.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="rowListFull">
+<h3>rowListFull</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Row.html" title="class in org.displaytag.model">Row</a>&gt;</span>&nbsp;<span class="element-name">rowListFull</span></div>
+<div class="block">full list (contains Row objects).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="rowListPage">
+<h3>rowListPage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Row.html" title="class in org.displaytag.model">Row</a>&gt;</span>&nbsp;<span class="element-name">rowListPage</span></div>
+<div class="block">list of data to be displayed in page.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sortedColumnName">
+<h3>sortedColumnName</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">sortedColumnName</span></div>
+<div class="block">Name of the column currently sorted (only used when sort=external).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sortOrderAscending">
+<h3>sortOrderAscending</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">sortOrderAscending</span></div>
+<div class="block">sort order = ascending?.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sortFullTable">
+<h3>sortFullTable</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">sortFullTable</span></div>
+<div class="block">sort full List? (false sort only displayed page).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sortedColumn">
+<h3>sortedColumn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">sortedColumn</span></div>
+<div class="block">index of the sorted column (-1 if the table is not sorted).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="tableDecorator">
+<h3>tableDecorator</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../decorator/TableDecorator.html" title="class in org.displaytag.decorator">TableDecorator</a></span>&nbsp;<span class="element-name">tableDecorator</span></div>
+<div class="block">Table decorator.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="id">
+<h3>id</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">id</span></div>
+<div class="block">id inherited from the TableTag (needed only for logging).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="properties">
+<h3>properties</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="../properties/TableProperties.html" title="class in org.displaytag.properties">TableProperties</a></span>&nbsp;<span class="element-name">properties</span></div>
+<div class="block">configurable table properties.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pageOffset">
+<h3>pageOffset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">pageOffset</span></div>
+<div class="block">Starting offset for elements in the viewable list.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="encoding">
+<h3>encoding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">encoding</span></div>
+<div class="block">Response encoding.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="localSort">
+<h3>localSort</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">localSort</span></div>
+<div class="block">Are we sorting locally? (Default True).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="caption">
+<h3>caption</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">caption</span></div>
+<div class="block">Table caption.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="footer">
+<h3>footer</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">footer</span></div>
+<div class="block">Table footer.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pageContext">
+<h3>pageContext</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private final</span>&nbsp;<span class="return-type">jakarta.servlet.jsp.PageContext</span>&nbsp;<span class="element-name">pageContext</span></div>
+<div class="block">Jsp page context.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="media">
+<h3>media</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../properties/MediaTypeEnum.html" title="class in org.displaytag.properties">MediaTypeEnum</a></span>&nbsp;<span class="element-name">media</span></div>
+<div class="block">Current media.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="form">
+<h3>form</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">form</span></div>
+<div class="block">Uses post for links.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="totaler">
+<h3>totaler</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="../render/TableTotaler.html" title="class in org.displaytag.render">TableTotaler</a></span>&nbsp;<span class="element-name">totaler</span></div>
+<div class="block">The totaler.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="columnVisibilities">
+<h3>columnVisibilities</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;</span>&nbsp;<span class="element-name">columnVisibilities</span></div>
+<div class="block">Column visibilities to apply sort column properly</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -834,6 +1180,19 @@ displayed sublist.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="sortRowList(java.util.List)">
+<h3>sortRowList</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">private</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sortRowList</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/11/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Row.html" title="class in org.displaytag.model">Row</a>&gt;&nbsp;list)</span></div>
+<div class="block">sorts the given list of Rows. The method is called internally by sortFullList() and sortPageList().</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>list</code> - List</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="sortPageList()">
 <h3>sortPageList</h3>
 <div class="horizontal-scroll">
@@ -1006,7 +1365,7 @@ displayed sublist.</div>
 <!-- ========= END OF CLASS DATA ========= -->
 <footer>
 <hr>
-<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="http://sourceforge.net/projects/displaytag">the Displaytag team</a>. All rights reserved.</small></p>
+<p class="legal-copy"><small>Copyright &#169; 2002&#x2013;2026 <a href="https://github.com/hazendaz/">hazendaz</a>. All rights reserved.</small></p>
 </footer>
 </main>
 </div>
