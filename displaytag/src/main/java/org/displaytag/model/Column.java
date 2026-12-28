@@ -38,7 +38,7 @@ public class Column {
     private final HeaderCell header;
 
     /**
-     * copy of the attribute map from the header cell. Needed to change attributes (title) in this cell only
+     * Attributes shared with the header until this cell needs its own title.
      */
     private HtmlAttributeMap htmlAttributes;
 
@@ -67,7 +67,6 @@ public class Column {
         this.row = parentRow;
         this.cell = currentCell;
 
-        // also copy html attributes
         this.htmlAttributes = headerCell.getHtmlAttributes();
     }
 
@@ -140,10 +139,17 @@ public class Column {
 
         HtmlAttributeMap atts = this.htmlAttributes;
         if (rowAttributes != null) {
-            atts = (HtmlAttributeMap) atts.clone();
+            atts = this.copyHtmlAttributes();
             atts.putAll(rowAttributes);
         }
         return HtmlTagUtil.createOpenTagString(TagConstants.TAGNAME_COLUMN, atts);
+    }
+
+    /**
+     * @return a writable copy of the cell attributes, or an empty map if none were set
+     */
+    private HtmlAttributeMap copyHtmlAttributes() {
+        return this.htmlAttributes == null ? new HtmlAttributeMap() : (HtmlAttributeMap) this.htmlAttributes.clone();
     }
 
     /**
@@ -198,9 +204,7 @@ public class Column {
         // note, simply checking that length is less than before can't be enough due to the "..." added if the string is
         // cropped
         if (!Objects.equals(fullValue, choppedValue)) {
-            // clone the attribute map, don't want to add title to all the columns
-            this.htmlAttributes = (HtmlAttributeMap) this.htmlAttributes.clone();
-            // add title
+            this.htmlAttributes = this.copyHtmlAttributes();
             this.htmlAttributes.put(TagConstants.ATTRIBUTE_TITLE, HtmlTagUtil.stripHTMLTags(fullValue));
         }
 
