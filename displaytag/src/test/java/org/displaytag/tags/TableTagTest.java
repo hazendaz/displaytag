@@ -31,7 +31,8 @@ class TableTagTest {
     /**
      * External sort preserves row order when full list sorting is enabled.
      *
-     * @throws JspException the jsp exception
+     * @throws JspException
+     *             the jsp exception
      */
     @Test
     void externalSortPreservesRowOrderWhenFullListSortingIsEnabled() throws JspException {
