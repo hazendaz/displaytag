@@ -6,8 +6,6 @@
  */
 package org.displaytag.export;
 
-import com.lowagie.text.pdf.PdfReader;
-
 import jakarta.servlet.jsp.JspException;
 
 import java.io.File;
@@ -27,6 +25,7 @@ import javax.xml.transform.stream.StreamSource;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openpdf.text.pdf.PdfReader;
 
 /**
  * Xsl Transformer Test.
@@ -44,9 +43,9 @@ class XslTransformerTest {
         final File f = Files.createTempFile("inline", "pdf").toFile();
         final String styleSheetPath = "/org/displaytag/export/asFo_us.xsl";
         FopExportView.transform(XslTransformerTest.XML, styleSheetPath, f);
-        final PdfReader reader = new PdfReader(f.getAbsolutePath());
-        // byte[] page = reader.getPageContent(1);
-        Assertions.assertEquals(1, reader.getNumberOfPages(), "Expected a valid pdf file with a single page");
+        try (PdfReader reader = new PdfReader(f.getAbsolutePath())) {
+            Assertions.assertEquals(1, reader.getNumberOfPages(), "Expected a valid pdf file with a single page");
+        }
     }
 
     /**

@@ -6,17 +6,17 @@
  */
 package org.displaytag.export;
 
-import com.lowagie.text.Document;
-import com.lowagie.text.DocumentException;
-import com.lowagie.text.pdf.BaseFont;
-import com.lowagie.text.pdf.PdfContentByte;
-import com.lowagie.text.pdf.PdfPTable;
-import com.lowagie.text.pdf.PdfPageEventHelper;
-import com.lowagie.text.pdf.PdfTemplate;
-import com.lowagie.text.pdf.PdfWriter;
-
 import java.io.IOException;
 import java.io.OutputStream;
+
+import org.openpdf.text.Document;
+import org.openpdf.text.DocumentException;
+import org.openpdf.text.pdf.BaseFont;
+import org.openpdf.text.pdf.PdfContentByte;
+import org.openpdf.text.pdf.PdfPTable;
+import org.openpdf.text.pdf.PdfPageEventHelper;
+import org.openpdf.text.pdf.PdfTemplate;
+import org.openpdf.text.pdf.PdfWriter;
 
 /**
  * PDF exporter using iText.
@@ -77,8 +77,8 @@ public class DefaultPdfExportView extends DefaultItextExportView {
          * @param document
          *            the document
          *
-         * @see com.lowagie.text.pdf.PdfPageEventHelper#onEndPage(com.lowagie.text.pdf.PdfWriter,
-         *      com.lowagie.text.Document)
+         * @see org.openpdf.text.pdf.PdfPageEventHelper#onEndPage(org.openpdf.text.pdf.PdfWriter,
+         *      org.openpdf.text.Document)
          */
         @Override
         public void onEndPage(final PdfWriter writer, final Document document) {

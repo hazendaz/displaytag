@@ -6,7 +6,6 @@
  */
 package org.displaytag.jsptests;
 
-import com.lowagie.text.pdf.PdfReader;
 import com.meterware.httpunit.GetMethodWebRequest;
 import com.meterware.httpunit.WebRequest;
 import com.meterware.httpunit.WebResponse;
@@ -28,6 +27,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openpdf.text.pdf.PdfReader;
 
 /**
  * Tests for pdf export.
@@ -160,13 +160,13 @@ class ExportPdfTest extends DisplaytagCase {
         // we are really testing an xml output?
         Assertions.assertEquals("application/pdf", response.getContentType(), "Expected a different content type.");
 
-        final InputStream stream = response.getInputStream();
-        final byte[] result = new byte[9000];
-        stream.read(result);
-
-        final PdfReader reader = new PdfReader(result);
-        // byte[] page = reader.getPageContent(1);
-        Assertions.assertEquals(1, reader.getNumberOfPages(), "Expected a valid pdf file with a single page");
+        final byte[] result;
+        try (InputStream stream = response.getInputStream()) {
+            result = stream.readAllBytes();
+        }
+        try (PdfReader reader = new PdfReader(result)) {
+            Assertions.assertEquals(1, reader.getNumberOfPages(), "Expected a valid pdf file with a single page");
+        }
 
         return result;
     }

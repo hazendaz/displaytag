@@ -26,11 +26,11 @@
   }, {
     "groupId" : "com.github.librepdf",
     "artifactId" : "openpdf",
-    "version" : "2.4.0",
+    "version" : "4.0.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:aXajGQiwvnhKzT/GaIypRIxtcSbYSWFDLkv/9eTL/Q5Ha7GweJAnYb4iSY6qaFVdpGZTBxjKz29z2QF7n6f8kA=="
+    "integrity" : "sha512:/N4ROM7JXmcnbDtPu891KWv+lGdx8j24pBvloSHVYkKVSuDFJHyIA2GSStrxdy2/fgWhDLYJmEadr98XmMSXBQ=="
   }, {
     "groupId" : "com.github.spotbugs",
     "artifactId" : "spotbugs-annotations",

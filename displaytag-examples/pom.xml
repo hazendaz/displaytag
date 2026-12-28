@@ -31,10 +31,10 @@
     </scm>
 
     <properties>
-        <java.version>21</java.version>
-        <java.release.version>21</java.release.version>
-        <java.test.version>21</java.test.version>
-        <java.test.release.version>21</java.test.release.version>
+        <java.version>25</java.version>
+        <java.release.version>25</java.release.version>
+        <java.test.version>25</java.test.version>
+        <java.test.release.version>25</java.test.release.version>
 
         <!-- Automatic Module Name -->
         <module.name>org.displaytag.examples</module.name>
@@ -106,7 +106,6 @@
         <dependency>
             <groupId>com.github.librepdf</groupId>
             <artifactId>openpdf</artifactId>
-            <version>2.4.1</version>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>

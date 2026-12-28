@@ -18,6 +18,8 @@ import org.displaytag.properties.TableProperties;
 import org.displaytag.util.HtmlAttributeMap;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openpdf.text.pdf.PdfReader;
+import org.openpdf.text.pdf.parser.PdfTextExtractor;
 
 /**
  * The Class PdfViewTest.
@@ -46,7 +48,14 @@ class PdfViewTest {
         view.doExport(out);
 
         Assertions.assertEquals("application/pdf", view.getMimeType());
-        Assertions.assertTrue(out.size() > 0);
+        try (PdfReader reader = new PdfReader(out.toByteArray())) {
+            Assertions.assertEquals(1, reader.getNumberOfPages());
+            final String text = new PdfTextExtractor(reader).getTextFromPage(1);
+            Assertions.assertTrue(text.contains("Visible title"));
+            Assertions.assertTrue(text.contains("Second"));
+            Assertions.assertTrue(text.contains("left"));
+            Assertions.assertTrue(text.contains("right"));
+        }
     }
 
     /**

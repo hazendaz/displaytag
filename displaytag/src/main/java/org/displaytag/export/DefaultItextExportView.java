@@ -6,11 +6,6 @@
  */
 package org.displaytag.export;
 
-import com.lowagie.text.Document;
-import com.lowagie.text.DocumentException;
-import com.lowagie.text.PageSize;
-import com.lowagie.text.pdf.PdfPTable;
-
 import jakarta.servlet.jsp.JspException;
 
 import java.io.OutputStream;
@@ -20,6 +15,10 @@ import org.displaytag.exception.BaseNestableJspTagException;
 import org.displaytag.exception.SeverityEnum;
 import org.displaytag.model.TableModel;
 import org.displaytag.render.ItextTableWriter;
+import org.openpdf.text.Document;
+import org.openpdf.text.DocumentException;
+import org.openpdf.text.PageSize;
+import org.openpdf.text.pdf.PdfPTable;
 
 /**
  * Exporter using iText: subclasses export to any of the iText document types, such as PDF and RTF.

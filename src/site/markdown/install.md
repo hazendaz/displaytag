@@ -34,7 +34,12 @@ application, do the following:
     -   commons-collections
     -   commons-beanutils
     -   log4j
-    -   openpdf (optional, for pdf/rtf export)
+    -   OpenPDF 4.0.1 (optional, for `PdfView` and `DefaultPdfExportView`)
+
+    OpenPDF 4.0.1 and the example web application require Java 25 or later.
+    If you upgrade from OpenPDF 2.x, replace `com.lowagie` imports with
+    `org.openpdf` in custom export views and decorators, then recompile them.
+    The default `FopExportView` uses Apache FOP and does not require OpenPDF.
 
     You may want to include also the `displaytag-export-poi` jar, which
     adds an excel binary export using jakarta POI. The `poi` jar is

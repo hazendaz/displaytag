@@ -6,7 +6,6 @@
  */
 package org.displaytag.jsptests;
 
-import com.lowagie.text.pdf.PdfReader;
 import com.meterware.httpunit.GetMethodWebRequest;
 import com.meterware.httpunit.WebRequest;
 import com.meterware.httpunit.WebResponse;
@@ -20,6 +19,7 @@ import org.displaytag.test.DisplaytagCase;
 import org.displaytag.util.ParamEncoder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openpdf.text.pdf.PdfReader;
 
 /**
  * Tests for pdf export.
@@ -73,13 +73,10 @@ class ExportPdfFilterTest extends DisplaytagCase {
         Assertions.assertEquals("application/pdf", response.getContentType(), "Expected a different content type.");
 
         Assertions.assertTrue(response.getContentLength() > -1, "Content length should be set.");
-        final InputStream stream = response.getInputStream();
-        final byte[] result = new byte[response.getContentLength()];
-        stream.read(result);
-
-        final PdfReader reader = new PdfReader(result);
-        Assertions.assertEquals(1, reader.getNumberOfPages(), "Expected a valid pdf file with a single page");
-
+        try (InputStream stream = response.getInputStream();
+                PdfReader reader = new PdfReader(stream)) {
+            Assertions.assertEquals(1, reader.getNumberOfPages(), "Expected a valid pdf file with a single page");
+        }
     }
 
 }
