@@ -645,6 +645,13 @@ or
     </example>
   </tag>
   <tag>
+    <name>header</name>
+    <tag-class>org.displaytag.tags.TableHeaderTag</tag-class>
+    <body-content>JSP</body-content>
+    <display-name>header</display-name>
+    <description>Add HTML rows above the generated column headings.</description>
+  </tag>
+  <tag>
     <name>footer</name>
     <tag-class>org.displaytag.tags.TableFooterTag</tag-class>
     <body-content>JSP</body-content>

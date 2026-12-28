@@ -644,6 +644,27 @@ or
   </tag>
   <tag>
     <description>
+      Add one or more HTML rows above the generated column headings. Nest this tag inside a table and supply
+      complete tr elements without a thead wrapper. The body is evaluated once for HTML and skipped for exports.
+    </description>
+    <display-name>header</display-name>
+    <name>header</name>
+    <tag-class>org.displaytag.tags.TableHeaderTag</tag-class>
+    <body-content>JSP</body-content>
+    <example>
+      <![CDATA[
+<display:table name="employees">
+  <display:header>
+    <tr><th colspan="2">Employee</th></tr>
+  </display:header>
+  <display:column property="firstName" sortable="true"/>
+  <display:column property="lastName" sortable="true"/>
+</display:table>
+]]>
+    </example>
+  </tag>
+  <tag>
+    <description>
       Tag wich should be nested into a table tag to provide a custom table footer. The body of the tag is into the tfoot
       section of the table. The totals variable, if designated, will be in pageContext in this tag.
     </description>

@@ -68,3 +68,36 @@ item in the list. So for the second column, getName is called. By
 default the property name is used as the header of the column unless you
 explicitly give the column a title.
 
+### Grouping columns under an extra header row
+
+Use `<display:header>` inside `<display:table>` to put a group label
+above several column titles. In this example, **Employee** covers the
+first two columns and **Compensation** covers the last two.
+
+```html
+<display:table name="employees">
+  <display:header>
+    <tr>
+      <th colspan="2">Employee</th>
+      <th colspan="2">Compensation</th>
+    </tr>
+  </display:header>
+  <display:column property="firstName" title="First name" sortable="true"/>
+  <display:column property="lastName" title="Last name" sortable="true"/>
+  <display:column property="salary" title="Salary" sortable="true"/>
+  <display:column property="bonus" title="Bonus" sortable="true"/>
+</display:table>
+```
+
+Supply complete `<tr>` rows. Displaytag puts them inside the same
+`<thead>` as the generated column titles and sort links. You can include
+several rows in one header tag or use several header tags in order.
+Match the spans to the columns visible in HTML. Keep any `rowspan`
+within the custom rows because Displaytag still generates a heading
+for every visible column.
+
+Displaytag evaluates each header body once for HTML and writes its markup
+as supplied. Escape any untrusted text, for example with `<c:out>`.
+Setting `basic.show.header` to `false` hides the entire header.
+Exports skip the custom rows and keep their own column title settings.
+

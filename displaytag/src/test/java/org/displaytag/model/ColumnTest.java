@@ -17,6 +17,12 @@ import org.junit.jupiter.api.Test;
 class ColumnTest {
 
     /**
+     * Instantiates a new column test.
+     */
+    ColumnTest() {
+    }
+
+    /**
      * Row attributes can be the only attributes on a cell.
      */
     @Test

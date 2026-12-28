@@ -96,6 +96,9 @@ public class TableModel {
      */
     private String caption;
 
+    /** Custom HTML rows above the generated column headings. */
+    private String headerRows;
+
     /**
      * Table footer.
      */
@@ -555,6 +558,25 @@ public class TableModel {
      */
     public void setCaption(final String caption) {
         this.caption = caption;
+    }
+
+    /**
+     * Returns the custom HTML header rows in declaration order.
+     *
+     * @return The rows, or null if none were supplied.
+     */
+    public String getHeaderRows() {
+        return this.headerRows;
+    }
+
+    /**
+     * Append rows supplied by a nested header tag.
+     *
+     * @param rows
+     *            Complete HTML table rows.
+     */
+    public void addHeaderRows(final String rows) {
+        this.headerRows = this.headerRows == null ? rows : this.headerRows + rows;
     }
 
     /**

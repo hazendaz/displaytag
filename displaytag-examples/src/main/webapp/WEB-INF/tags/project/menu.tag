@@ -3,6 +3,7 @@
   <ul class="nav">
     <tags:menuitem href="example-nocolumns.jsp">Simplest case, no columns</tags:menuitem>
     <tags:menuitem href="example-columns.jsp">Columns</tags:menuitem>
+    <tags:menuitem href="example-header.jsp">Multiple header rows</tags:menuitem>
     <tags:menuitem href="example-styles.jsp">Styles</tags:menuitem>
     <tags:menuitem href="example-datasource.jsp">Acquiring your List of data</tags:menuitem>
     <tags:menuitem href="example-imp-objects.jsp">Implicit objects</tags:menuitem>

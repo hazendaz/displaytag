@@ -44,8 +44,8 @@ displaytag\_IT.properties ).
     <td>basic.show.header</td>
     <td>true</td>
     <td>true, false</td>
-    <td>Indicates if you want the header to appear at the top of the table, the header contains the
-      column names, and any additional action banners that might be required (like paging, export, etc...)</td>
+    <td>Shows or hides the table header, including both custom rows from
+      <code>&lt;display:header&gt;</code> and the generated column titles and sort links.</td>
     <td>yes</td>
     <td>yes</td>
   </tr>

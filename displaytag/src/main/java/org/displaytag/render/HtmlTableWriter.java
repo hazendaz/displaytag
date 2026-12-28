@@ -511,6 +511,7 @@ public class HtmlTableWriter extends TableWriterAdapter {
 
         // open thead
         this.write(TagConstants.TAG_THEAD_OPEN);
+        this.write(model.getHeaderRows());
 
         // open tr
         this.write(TagConstants.TAG_TR_OPEN);

@@ -146,6 +146,8 @@ public class Column {
     }
 
     /**
+     * Copy html attributes.
+     *
      * @return a writable copy of the cell attributes, or an empty map if none were set
      */
     private HtmlAttributeMap copyHtmlAttributes() {
