@@ -22,7 +22,8 @@ import java.util.Properties;
 
 import org.apache.jasper.servlet.JasperInitializer;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
-import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.DateUtil;
+import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.tomcat.InstanceManager;
 import org.apache.tomcat.SimpleInstanceManager;
@@ -30,6 +31,7 @@ import org.displaytag.export.ExportViewFactory;
 import org.displaytag.properties.MediaTypeEnum;
 import org.displaytag.properties.TableProperties;
 import org.displaytag.tags.TableTagParameters;
+import org.displaytag.test.KnownValue;
 import org.displaytag.util.ParamEncoder;
 import org.gaul.modernizer_maven_annotations.SuppressModernizer;
 import org.junit.jupiter.api.AfterEach;
@@ -136,7 +138,7 @@ class ExportExcelHssfTest {
     }
 
     /**
-     * Test for content disposition and filename.
+     * Verify text, integer and date cells in the exported workbook.
      *
      * @throws Exception
      *             any exception thrown during test.
@@ -147,9 +149,12 @@ class ExportExcelHssfTest {
 
         try (ByteArrayInputStream input = new ByteArrayInputStream(res);
                 Workbook wb = new HSSFWorkbook(input)) {
-            final Sheet sh = wb.getSheetAt(0);
-            Assertions.assertNotNull(sh.getRow(4), "Not all rows have been exported");
-            Assertions.assertEquals("bee", sh.getRow(4).getCell(0).getStringCellValue());
+            final Row row = wb.getSheetAt(0).getRow(4);
+            Assertions.assertNotNull(row, "Not all rows have been exported");
+            Assertions.assertEquals(KnownValue.BEE, row.getCell(0).getStringCellValue());
+            Assertions.assertEquals(KnownValue.TWO, row.getCell(2).getNumericCellValue());
+            Assertions.assertEquals("#,##0", row.getCell(2).getCellStyle().getDataFormatString());
+            Assertions.assertTrue(DateUtil.isCellDateFormatted(row.getCell(3)));
         }
     }
 

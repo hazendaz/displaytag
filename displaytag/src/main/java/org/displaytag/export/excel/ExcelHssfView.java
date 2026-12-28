@@ -89,7 +89,7 @@ public class ExcelHssfView implements BinaryExportView {
         this.exportFull = exportFullList;
         this.header = includeHeader;
         this.decorated = decorateValues;
-        this.utils = new ExcelUtils(new HSSFWorkbook());
+        this.utils = new ExcelUtils(this.getWb());
         this.utils.initCellStyles(tableModel.getProperties());
     }
 
