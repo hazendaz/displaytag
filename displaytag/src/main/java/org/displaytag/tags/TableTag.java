@@ -1483,12 +1483,8 @@ public class TableTag extends HtmlTableTag {
      */
     protected void setupViewableData() {
 
-        // If the user has changed the way our default behavior works, then we need to look for it now, and resort
-        // things if needed before we ask for the viewable part. (this is a bad place for this, this should be
-        // refactored and moved somewhere else).
-
-        if ((this.paginatedList == null || this.tableModel.isLocalSort()) && this.tableModel.isSortFullTable()) {
-            // Sort the total list...
+        // Sort locally before selecting the visible rows only when full-list sorting is requested.
+        if (this.paginatedList == null && this.tableModel.isLocalSort() && this.tableModel.isSortFullTable()) {
             this.tableModel.sortFullList();
         }
 
