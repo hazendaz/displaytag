@@ -127,4 +127,18 @@ class ExceptionCoverageTest {
             events.stop();
         }
     }
+
+    /**
+     * Missing bean and cause still produce useful diagnostics.
+     */
+    @Test
+    void missingBeanAndCauseStillProduceUsefulDiagnostics() {
+        final ObjectLookupException lookup = new ObjectLookupException(getClass(), null, "amount", null);
+        Assertions.assertTrue(lookup.getMessage().contains("amount"));
+        Assertions.assertTrue(lookup.getMessage().contains("null"));
+        final DecoratorInstantiationException decorator = new DecoratorInstantiationException(
+                DefaultDecoratorFactory.class, "CurrencyDecorator", null);
+        Assertions.assertTrue(decorator.getMessage().contains("CurrencyDecorator"));
+        Assertions.assertNull(decorator.getCause());
+    }
 }

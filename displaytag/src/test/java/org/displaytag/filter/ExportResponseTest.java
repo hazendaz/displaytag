@@ -6,6 +6,7 @@
  */
 package org.displaytag.filter;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
 import org.displaytag.tags.TableTag;
@@ -134,6 +135,34 @@ class ExportResponseTest {
             ExportDelegate.writeExport(response, request, wrapper);
             Assertions.assertEquals("abc", response.getContentAsString());
             Assertions.assertFalse(response.containsHeader("Content-Disposition"));
+        }
+    }
+
+    /**
+     * Download uses wrapper charset for byte length and attachment name.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void downloadUsesWrapperCharsetForByteLengthAndAttachmentName() throws Exception {
+        for (final String type : new String[] { null, "text/html; charset=UTF-8" }) {
+            final MockHttpServletResponse response = new MockHttpServletResponse();
+            final MockHttpServletRequest request = new MockHttpServletRequest();
+            final BufferedResponseWrapper13Impl wrapper = new BufferedResponseWrapper13Impl(response) {
+                @Override
+                public String getContentType() {
+                    return type;
+                }
+            };
+            wrapper.setCharacterEncoding("ISO-8859-1");
+            request.setAttribute(TableTag.FILTER_CONTENT_OVERRIDE_BODY, Map.of(TableTagParameters.BEAN_BODY, "café",
+                    TableTagParameters.BEAN_CONTENTTYPE, "text/csv", TableTagParameters.BEAN_FILENAME, "items.csv"));
+            ExportDelegate.writeExport(response, request, wrapper);
+            Assertions.assertEquals("attachment; filename=\"items.csv\"", response.getHeader("Content-Disposition"));
+            Assertions.assertEquals("café", response.getContentAsString());
+            Assertions.assertEquals(type == null ? 4 : "café".getBytes(StandardCharsets.UTF_8).length,
+                    response.getContentLength());
         }
     }
 }

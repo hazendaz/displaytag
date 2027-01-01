@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * See LICENSE file for details.
  *
- * Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+ * Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
  */
 package org.displaytag.localization;
 
@@ -84,7 +84,7 @@ class I18nStruts2AdapterTest {
         final I18nStruts2Adapter adapter = new I18nStruts2Adapter();
         final TextProvider textProvider = (TextProvider) Proxy.newProxyInstance(TextProvider.class.getClassLoader(),
                 new Class<?>[] { TextProvider.class }, new TextProviderHandler());
-        final SimpleValueStack stack = new SimpleValueStack(List.of(textProvider));
+        final SimpleValueStack stack = new SimpleValueStack(List.of(new Object(), textProvider));
         final ActionContext context = ActionContext.of().withValueStack(stack);
         stack.setActionContext(context);
         ActionContext.bind(context);
@@ -99,6 +99,8 @@ class I18nStruts2AdapterTest {
             Assertions.assertEquals(I18nStruts2Adapter.UNDEFINED_KEY + "missing" + I18nStruts2Adapter.UNDEFINED_KEY,
                     adapter.getResource("missing", "default", (Tag) null, pageContext));
             Assertions.assertNull(adapter.getResource(null, "default", (Tag) null, pageContext));
+            stack.getRoot().clear();
+            Assertions.assertEquals("???title???", adapter.getResource("title", null, null, pageContext));
         } finally {
             ActionContext.clear();
         }

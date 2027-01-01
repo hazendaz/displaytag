@@ -12,9 +12,12 @@ import java.util.Set;
 
 import org.displaytag.decorator.DefaultDecoratorFactory;
 import org.displaytag.exception.FactoryInstantiationException;
+import org.displaytag.localization.I18nResourceProvider;
+import org.displaytag.localization.I18nSpringAdapter;
 import org.displaytag.util.DefaultRequestHelperFactory;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.springframework.mock.web.MockPageContext;
 import org.springframework.test.util.ReflectionTestUtils;
 
 /**
@@ -86,5 +89,37 @@ class TableConfigurationTest {
         Assertions.assertEquals(0, properties.getExportTypes().length);
         Assertions.assertInstanceOf(DefaultRequestHelperFactory.class, properties.getRequestHelperFactoryInstance());
         Assertions.assertInstanceOf(DefaultDecoratorFactory.class, properties.getDecoratorFactoryInstance());
+    }
+
+    /**
+     * Missing and invalid providers fall back to untranslated titles.
+     */
+    @Test
+    void missingAndInvalidProvidersFallBackToUntranslatedTitles() {
+        final TableProperties properties = TableProperties.getInstance(null);
+        final I18nResourceProvider previous = (I18nResourceProvider) ReflectionTestUtils.getField(TableProperties.class,
+                "resourceProvider");
+        try {
+            ReflectionTestUtils.setField(properties, "properties", new Properties());
+            for (final String provider : new String[] { null, "missing.Provider" }) {
+                TableProperties.setResourceProvider(null);
+                if (provider != null) {
+                    properties.setProperty(TableProperties.PROPERTY_CLASS_LOCALEPROVIDER, provider);
+                }
+                final I18nResourceProvider fallback = properties.geResourceProvider();
+                Assertions.assertNull(fallback.getResource("title", "label", null, new MockPageContext()));
+                Assertions.assertSame(fallback, properties.geResourceProvider());
+            }
+        } finally {
+            TableProperties.setResourceProvider(previous);
+        }
+    }
+
+    /**
+     * Spring without application context returns no title.
+     */
+    @Test
+    void springWithoutApplicationContextReturnsNoTitle() {
+        Assertions.assertNull(new I18nSpringAdapter().getResource("title", "name", null, new MockPageContext()));
     }
 }

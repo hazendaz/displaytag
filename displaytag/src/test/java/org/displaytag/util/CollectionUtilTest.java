@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * See LICENSE file for details.
  *
- * Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+ * Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
  */
 package org.displaytag.util;
 
@@ -77,4 +77,12 @@ class CollectionUtilTest {
         Assertions.assertSame(rows[2], cropped.get(1));
     }
 
+    /**
+     * Zero limit consumes all remaining iterator rows.
+     */
+    @Test
+    void zeroLimitConsumesAllRemainingIteratorRows() {
+        final List<Row> rows = List.of(new Row("first", 0), new Row("second", 1), new Row("third", 2));
+        Assertions.assertEquals(rows.subList(1, 3), CollectionUtil.getListFromObject(rows.iterator(), 1, 0));
+    }
 }

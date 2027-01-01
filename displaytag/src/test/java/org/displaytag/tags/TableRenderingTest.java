@@ -10,10 +10,19 @@ import jakarta.servlet.jsp.JspTagException;
 import jakarta.servlet.jsp.tagext.Tag;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
+import org.displaytag.export.CsvView;
+import org.displaytag.export.ExportView;
+import org.displaytag.model.Cell;
+import org.displaytag.model.HeaderCell;
+import org.displaytag.model.TableModel;
 import org.displaytag.pagination.SimplePaginatedList;
+import org.displaytag.properties.MediaTypeEnum;
 import org.displaytag.properties.SortOrderEnum;
+import org.displaytag.render.TableTotaler;
 import org.displaytag.test.KnownValue;
 import org.displaytag.util.ParamEncoder;
 import org.junit.jupiter.api.Assertions;
@@ -203,5 +212,253 @@ class TableRenderingTest {
         Assertions.assertTrue(html.contains("key=bee"), html);
         Assertions.assertTrue(html.contains("color: red"), html);
         Assertions.assertNotNull(page.getAttribute("totals"));
+    }
+
+    /**
+     * External sort accepts indices and explicit names only.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void externalSortAcceptsIndicesAndExplicitNamesOnly() throws Exception {
+        final ParamEncoder encoder = new ParamEncoder("data");
+        for (final String sort : List.of("2", "ant", "bad")) {
+            final MockPageContext page = new MockPageContext();
+            final MockHttpServletRequest request = (MockHttpServletRequest) page.getRequest();
+            request.setParameter(encoder.encodeParameterName(TableTagParameters.PARAMETER_SORT), sort);
+            if ("ant".equals(sort)) {
+                request.setParameter(encoder.encodeParameterName(TableTagParameters.PARAMETER_SORTUSINGNAME), "1");
+            }
+            final TableTag table = table(page);
+            table.setSort("external");
+            table.setName(List.of(new KnownValue()));
+            table.doStartTag();
+            final HeaderCell header = new HeaderCell();
+            header.setSortName("ant");
+            table.addColumn(header);
+            Assertions.assertEquals("ant".equals(sort), header.isAlreadySorted());
+            Assertions.assertEquals("2".equals(sort) ? 2 : -1, table.getTableModel().getSortedColumnNumber());
+        }
+    }
+
+    /**
+     * Clear status removes saved page and keeps encoded parameters.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void clearStatusRemovesSavedPageAndKeepsEncodedParameters() throws Exception {
+        final String key = new ParamEncoder("data").encodeParameterName(TableTagParameters.PARAMETER_PAGE);
+        for (final boolean session : new boolean[] { true, false }) {
+            final MockPageContext page = new MockPageContext();
+            final MockHttpServletRequest request = (MockHttpServletRequest) page.getRequest();
+            request.setSession(null);
+            request.setContextPath("/app");
+            request.setRequestURI("/app/list");
+            request.setParameter("private", "hidden");
+            request.setParameter(new ParamEncoder("data").encodeParameterName("custom"), "saved");
+            if (session) {
+                request.getSession().setAttribute(key, 3);
+            }
+            final TableTag table = table(page);
+            table.setRequestURI("list");
+            table.setKeepStatus(true);
+            table.setClearStatus(true);
+            table.setExcludedParams("*");
+            table.setItems(List.of(new KnownValue()));
+            table.doStartTag();
+            Assertions.assertNull(request.getSession().getAttribute(key));
+            Assertions.assertFalse(table.getBaseHref().toString().contains("hidden"));
+            Assertions.assertTrue(table.getBaseHref().toString().contains("saved"));
+        }
+    }
+
+    /**
+     * Empty exportable table has no links or default class when disabled.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void emptyExportableTableHasNoLinksOrDefaultClassWhenDisabled() throws Exception {
+        final MockPageContext page = new MockPageContext();
+        final TableTag table = table(page);
+        table.setItems(List.of());
+        table.setExport(true);
+        table.doStartTag();
+        table.setProperty("css.table", "");
+        table.setProperty("export.banner.placement", "both");
+        table.setProperty("basic.empty.showtable", "true");
+        table.setProperty("totaler", TableTotaler.class.getName());
+        final TableModel model = table.getTableModel();
+        Assertions.assertTrue(table.getTotals().isEmpty());
+        table.doEndTag();
+        final String html = page.getContentAsString();
+        Assertions.assertFalse(html.contains("class=\"table\""), html);
+        Assertions.assertFalse(html.contains("exportlinks"), html);
+        Assertions.assertNotNull(model.getTotaler());
+    }
+
+    /**
+     * Partial list retains full sort mode.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void partialListRetainsFullSortMode() throws Exception {
+        final TableTag table = table(new MockPageContext());
+        table.setPartialList(true);
+        table.setSort("list");
+        table.setSize(9);
+        table.setItems(List.of(new KnownValue()));
+        table.doStartTag();
+        Assertions.assertTrue(table.getTableModel().isSortFullTable());
+    }
+
+    /**
+     * Row links skip missing values and use column text by default.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void rowLinksSkipMissingValuesAndUseColumnTextByDefault() throws Exception {
+        final MockPageContext page = new MockPageContext();
+        final KnownValue bean = new KnownValue();
+        bean.beeValue = null;
+        page.getRequest().setAttribute("constant", "fixed");
+        final TableTag table = table(page);
+        table.setItems(List.of(bean));
+        table.doStartTag();
+        for (final String key : List.of("text", "missing", "fixed")) {
+            final ColumnTag column = new ColumnTag();
+            column.setParent(table);
+            column.setPageContext(page);
+            column.setClass("link");
+            column.setProperty("ant");
+            column.setHref("/details");
+            column.setParamId(key);
+            if ("missing".equals(key)) {
+                column.setParamProperty("bee");
+            } else if ("fixed".equals(key)) {
+                column.setParamName("constant");
+            }
+            column.doStartTag();
+            column.doEndTag();
+        }
+        page.removeAttribute(TableTag.PAGE_ATTRIBUTE_MEDIA);
+        table.doAfterBody();
+        table.doEndTag();
+        final String html = page.getContentAsString();
+        Assertions.assertTrue(html.contains("text=ant"), html);
+        Assertions.assertTrue(html.contains("fixed=fixed"), html);
+        Assertions.assertFalse(html.contains("missing="), html);
+    }
+
+    /**
+     * Invalid export view fails with and without buffering.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void invalidExportViewFailsWithAndWithoutBuffering() throws Exception {
+        final ExportView invalid = new ExportView() {
+            @Override
+            public void setParameters(final TableModel model, final boolean full, final boolean header,
+                    final boolean decorated) {
+            }
+
+            @Override
+            public String getMimeType() {
+                return "text/plain";
+            }
+        };
+        for (final boolean buffered : new boolean[] { true, false }) {
+            final MockPageContext page = new MockPageContext();
+            final TableTag table = table(page);
+            table.setItems(List.of());
+            table.doStartTag();
+            final Map<String, Object> attributes = new HashMap<>();
+            if (buffered) {
+                attributes.put(TableTagParameters.BEAN_BUFFER, true);
+            }
+            page.getRequest().setAttribute(TableTag.FILTER_CONTENT_OVERRIDE_BODY, attributes);
+            final JspTagException error = Assertions.assertThrows(JspTagException.class,
+                    () -> table.writeExport(invalid));
+            Assertions.assertTrue(error.getMessage().contains("TextExportView"));
+        }
+    }
+
+    /**
+     * Unbuffered filter streams csv to response.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void unbufferedFilterStreamsCsvToResponse() throws Exception {
+        final MockPageContext page = new MockPageContext();
+        final TableTag table = table(page);
+        table.setItems(List.of(new KnownValue()));
+        table.doStartTag();
+        final HeaderCell header = new HeaderCell();
+        header.setBeanPropertyName("ant");
+        table.addColumn(header);
+        table.doAfterBody();
+        page.getRequest().setAttribute(TableTag.FILTER_CONTENT_OVERRIDE_BODY, new HashMap<>());
+        final CsvView csv = new CsvView();
+        csv.setParameters(table.getTableModel(), true, true, false);
+        table.getTableModel().setMedia(MediaTypeEnum.CSV);
+        table.writeExport(csv);
+        Assertions.assertTrue(page.getContentAsString().contains("ant"));
+    }
+
+    /**
+     * Unknown export format falls back to html and skips class metadata.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void unknownExportFormatFallsBackToHtmlAndSkipsClassMetadata() throws Exception {
+        final MockPageContext page = new MockPageContext();
+        final MockHttpServletRequest request = (MockHttpServletRequest) page.getRequest();
+        request.setParameter(new ParamEncoder("data").encodeParameterName(TableTagParameters.PARAMETER_EXPORTTYPE),
+                "-1");
+        final TableTag table = table(page);
+        table.setItems(List.of(Map.of("class", "internal", "label", "Visible")));
+        table.doStartTag();
+        Assertions.assertEquals(MediaTypeEnum.HTML, table.getTableModel().getMedia());
+        table.doEndTag();
+        final String html = page.getContentAsString();
+        Assertions.assertTrue(html.contains("Visible"), html);
+        Assertions.assertFalse(html.contains("internal"), html);
+    }
+
+    /**
+     * Extra body cell does not change column definitions.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void extraBodyCellDoesNotChangeColumnDefinitions() throws Exception {
+        final TableTag table = table(new MockPageContext());
+        table.setItems(List.of("item"));
+        table.doStartTag();
+        final HeaderCell header = new HeaderCell();
+        header.addHeaderClass("primary");
+        header.addHeaderClass(" ");
+        table.addColumn(header);
+        table.addCell(new Cell("first"));
+        table.addCell(new Cell("extra"));
+        table.doAfterBody();
+        Assertions.assertEquals(1, table.getTableModel().getNumberOfColumns());
+        Assertions.assertEquals(2, table.getTableModel().getRowListFull().get(0).getCellList().size());
+        Assertions.assertEquals("primary", header.getHeaderAttributes().get("class").toString());
     }
 }
