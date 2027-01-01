@@ -13,6 +13,7 @@ import jakarta.servlet.jsp.jstl.fmt.LocalizationContext;
 import java.util.ListResourceBundle;
 import java.util.Locale;
 
+import org.apache.taglibs.standard.tag.common.fmt.BundleSupport;
 import org.displaytag.tags.ColumnTag;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -51,5 +52,20 @@ class JstlResourceTest {
         Assertions.assertEquals("Name", adapter.getResource("title", null, tag, page));
         page.setAttribute("caucho.bundle.prefix", "app.");
         Assertions.assertEquals("Full name", adapter.getResource(null, "title", tag, page));
+    }
+
+    /**
+     * Empty parent bundle and missing key leave the title unset.
+     */
+    @Test
+    void emptyParentBundleAndMissingKeyLeaveTheTitleUnset() {
+        final ColumnTag column = new ColumnTag();
+        column.setParent(new BundleSupport() {
+            @Override
+            public LocalizationContext getLocalizationContext() {
+                return new LocalizationContext();
+            }
+        });
+        Assertions.assertNull(new I18nJstlAdapter().getResource(null, null, column, new MockPageContext()));
     }
 }

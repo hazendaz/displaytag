@@ -6,9 +6,12 @@
  */
 package org.displaytag.render;
 
+import jakarta.servlet.jsp.JspException;
+
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.util.List;
 
@@ -267,5 +270,42 @@ public class TableTotalerTest {
         Assertions.assertEquals("n/a", totals.formatTotal(header, "n/a"));
         final Column column = new Column(header, new Cell("text"), model.getRowListFull().get(0));
         Assertions.assertThrows(UnsupportedOperationException.class, () -> totals.add(column, null, "text"));
+    }
+
+    /**
+     * Null and unreadable amounts do not contribute to total.
+     */
+    @Test
+    void nullAndUnreadableAmountsDoNotContributeToTotal() {
+        final TableModel model = new TableModel(TableProperties.getInstance(null), "", null);
+        final HeaderCell amount = new HeaderCell();
+        amount.setBeanPropertyName("missing");
+        amount.setShowNulls(true);
+        model.addColumnHeader(amount);
+        model.addRow(new Row(new Object(), 0));
+        model.addRow(new Row(java.util.Map.of(), 1));
+        final Row valid = new Row("item", 2);
+        valid.addCell(new Cell(8));
+        model.addRow(valid);
+        final TableTotaler totals = new TableTotaler();
+        totals.init(model);
+        Assertions.assertEquals(8.0, totals.getTotalForList(model.getRowListFull(), 0));
+    }
+
+    /**
+     * Table writer propagates opening failure.
+     */
+    @Test
+    void tableWriterPropagatesOpeningFailure() {
+        final IOException cause = new IOException("Closed");
+        final TableWriterAdapter writer = new TableWriterAdapter() {
+            @Override
+            protected void writeTableOpener(final TableModel model) throws IOException {
+                throw cause;
+            }
+        };
+        final TableModel model = getModel();
+        final JspException error = Assertions.assertThrows(JspException.class, () -> writer.writeTable(model, "data"));
+        Assertions.assertSame(cause, error.getCause());
     }
 }

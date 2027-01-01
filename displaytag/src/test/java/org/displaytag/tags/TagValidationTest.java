@@ -90,6 +90,22 @@ class TagValidationTest {
     }
 
     /**
+     * Comparator with a constructor inaccessible to the tag.
+     */
+    public static class PrivateComparator extends AbstractComparator {
+        /**
+         * Instantiates a new private comparator.
+         */
+        private PrivateComparator() {
+        }
+
+        @Override
+        public int compare(final Object left, final Object right) {
+            return 0;
+        }
+    }
+
+    /**
      * The Class BrokenComparator.
      */
     public static class BrokenComparator extends AbstractComparator {
@@ -114,6 +130,7 @@ class TagValidationTest {
         final ColumnTag column = new ColumnTag();
         column.setComparator(Comparator.naturalOrder());
         Assertions.assertThrows(IllegalArgumentException.class, () -> column.setComparator(42));
+        assertComparatorFailure(column, PrivateComparator.class.getName(), IllegalAccessException.class);
         assertComparatorFailure(column, "missing.Comparator", ClassNotFoundException.class);
         assertComparatorFailure(column, Comparator.class.getName(), NoSuchMethodException.class);
         assertComparatorFailure(column, AbstractComparator.class.getName(), InstantiationException.class);

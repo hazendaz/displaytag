@@ -6,7 +6,6 @@
  */
 package org.displaytag.util;
 
-import java.util.Collections;
 import java.util.Map;
 
 import org.junit.jupiter.api.Assertions;
@@ -33,7 +32,7 @@ class LinkParameterTest {
         href.setFullUrl("/items?a=1&&b=2");
         href.addParameterMap(null);
         Assertions.assertEquals(2, href.getParameterMap().size());
-        Assertions.assertNotEquals("/items", href);
+        Assertions.assertNotEquals(href, "/items");
         final DefaultHref plain = new DefaultHref("/items");
         Assertions.assertEquals(plain.hashCode(), new DefaultHref("/items").hashCode());
     }
@@ -46,7 +45,9 @@ class LinkParameterTest {
         final DefaultHref parent = new DefaultHref("/items") {
             @Override
             public Map<String, String[]> getParameterMap() {
-                return Collections.singletonMap("query", null);
+                final Map<String, String[]> parameters = super.getParameterMap();
+                parameters.put("query", null);
+                return parameters;
             }
         };
         final PostHref href = new PostHref(parent, "search");
@@ -64,6 +65,9 @@ class LinkParameterTest {
         attributes.addAttributeValue("active");
         attributes.addAttributeValue("active");
         Assertions.assertEquals("active", attributes.toString());
+        final MultipleHtmlAttribute copy = (MultipleHtmlAttribute) attributes.clone();
+        Assertions.assertNotSame(attributes, copy);
+        Assertions.assertEquals("active", copy.toString());
         Assertions.assertNull(HtmlTagUtil.abbreviateHtmlString(null, 10, false));
     }
 }

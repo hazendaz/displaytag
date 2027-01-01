@@ -6,6 +6,12 @@
  */
 package org.displaytag.decorator;
 
+import jakarta.servlet.jsp.JspWriter;
+
+import java.io.IOException;
+import java.io.StringWriter;
+import java.util.Locale;
+
 import org.displaytag.exception.DecoratorInstantiationException;
 import org.displaytag.model.Cell;
 import org.displaytag.model.Column;
@@ -16,10 +22,13 @@ import org.displaytag.properties.MediaTypeEnum;
 import org.displaytag.properties.TableProperties;
 import org.displaytag.render.TableWriterTemplate;
 import org.displaytag.tags.ColumnTag;
+import org.displaytag.test.KnownValueWithId;
 import org.displaytag.util.HtmlAttributeMap;
 import org.displaytag.util.MediaUtil;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockJspWriter;
 import org.springframework.mock.web.MockPageContext;
 
 /**
@@ -121,5 +130,116 @@ class MediaDecorationTest {
         Assertions.assertSame(EscapeXmlColumnDecorator.INSTANCE, factory.loadColumnDecorator(page, "escape"));
         Assertions.assertThrows(DecoratorInstantiationException.class,
                 () -> factory.loadColumnDecorator(page, "invalid"));
+    }
+
+    /**
+     * Unknown decorator classes identify missing implementation.
+     */
+    @Test
+    void unknownDecoratorClassesIdentifyMissingImplementation() {
+        final DefaultDecoratorFactory factory = new DefaultDecoratorFactory();
+        final MockPageContext page = new MockPageContext();
+        final DecoratorInstantiationException table = Assertions.assertThrows(DecoratorInstantiationException.class,
+                () -> factory.loadTableDecorator(page, "missing.Table"));
+        final DecoratorInstantiationException column = Assertions.assertThrows(DecoratorInstantiationException.class,
+                () -> factory.loadColumnDecorator(page, "missing.Column"));
+        Assertions.assertInstanceOf(ClassNotFoundException.class, table.getCause());
+        Assertions.assertInstanceOf(ClassNotFoundException.class, column.getCause());
+    }
+
+    /**
+     * Decorator resolves current row and ignores missing properties.
+     */
+    @Test
+    void decoratorResolvesCurrentRowAndIgnoresMissingProperties() {
+        final TableDecorator decorator = new TableDecorator() {
+        };
+        final KnownValueWithId row = new KnownValueWithId("old");
+        row.setId("new");
+        decorator.init(new MockPageContext(), row);
+        decorator.initRow(row, 0, 0);
+        Assertions.assertSame(row, decorator.getDecoratedObject());
+        Assertions.assertEquals("new", decorator.evaluate("id"));
+        Assertions.assertNull(decorator.evaluate("missing"));
+        Assertions.assertFalse(decorator.searchGetterFor("missing.nested"));
+    }
+
+    /**
+     * Currency formatter retains pattern and unformattable values.
+     */
+    @Test
+    void currencyFormatterRetainsPatternAndUnformattableValues() {
+        final String pattern = "{0,number,#.00}";
+        final MessageFormatColumnDecorator decorator = new MessageFormatColumnDecorator(pattern, Locale.US);
+        Assertions.assertEquals(pattern, decorator.getPattern());
+        Assertions.assertEquals("2.50", decorator.decorate(2.5, null, MediaTypeEnum.HTML));
+        Assertions.assertEquals("N/A", decorator.decorate("N/A", null, MediaTypeEnum.HTML));
+    }
+
+    /**
+     * Checkbox cleanup still runs when hidden field cannot be written.
+     */
+    @Test
+    void checkboxCleanupStillRunsWhenHiddenFieldCannotBeWritten() {
+        final MockPageContext page = new MockPageContext() {
+            @Override
+            public JspWriter getOut() {
+                return new MockJspWriter(new StringWriter()) {
+                    @Override
+                    public void write(final String value) throws IOException {
+                        throw new IOException("Closed");
+                    }
+                };
+            }
+        };
+        ((MockHttpServletRequest) page.getRequest()).setParameter("_chk", "previous");
+        final CheckboxTableDecorator decorator = new CheckboxTableDecorator();
+        decorator.init(page, "data", null);
+        decorator.finish();
+        Assertions.assertNull(decorator.getPageContext());
+        Assertions.assertNull(decorator.getDecoratedObject());
+    }
+
+    /**
+     * The Class WriteOnlyDecorator.
+     */
+    public static class WriteOnlyDecorator extends TableDecorator {
+        /**
+         * Instantiates a new write only decorator.
+         */
+        public WriteOnlyDecorator() {
+        }
+
+        /**
+         * Set indexed.
+         *
+         * @param index
+         *            the index
+         * @param value
+         *            the value
+         */
+        public void setIndexed(final int index, final String value) {
+        }
+
+        /**
+         * Set mapped.
+         *
+         * @param key
+         *            the key
+         * @param value
+         *            the value
+         */
+        public void setMapped(final String key, final String value) {
+        }
+    }
+
+    /**
+     * Write only properties are not readable columns.
+     */
+    @Test
+    void writeOnlyPropertiesAreNotReadableColumns() {
+        final WriteOnlyDecorator decorator = new WriteOnlyDecorator();
+        Assertions.assertFalse(decorator.hasGetterFor("indexed"));
+        Assertions.assertFalse(decorator.hasGetterFor("mapped"));
     }
 }

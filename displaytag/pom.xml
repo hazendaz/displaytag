@@ -31,7 +31,7 @@
         <tomcat.version>11.0.30</tomcat.version>
 
         <!-- Jacoco minimum code coverage -->
-        <jacoco.minimum.coverage>0.93</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.98</jacoco.minimum.coverage>
 
         <!-- Automatic Module Name -->
         <module.name>org.displaytag</module.name>

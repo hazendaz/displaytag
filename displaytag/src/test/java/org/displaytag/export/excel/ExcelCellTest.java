@@ -12,6 +12,7 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.util.Calendar;
 
+import org.apache.poi.hssf.usermodel.HSSFCellStyle;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.DateUtil;
 import org.displaytag.model.Cell;
@@ -102,5 +103,40 @@ class ExcelCellTest {
             Assertions.assertEquals("value", book.getSheetAt(0).getRow(0).getCell(0).getStringCellValue());
         }
         Assertions.assertNull(ExcelUtils.escapeColumnValue(null));
+    }
+
+    /**
+     * Custom styles use assigned workbook.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void customStylesUseAssignedWorkbook() throws Exception {
+        final ExcelHssfView detached = new ExcelHssfView() {
+            @Override
+            public HSSFWorkbook getWb() {
+                return null;
+            }
+        };
+        Assertions.assertNull(detached.getNewCellStyle());
+        final ExcelUtils utils = new ExcelUtils(null);
+        Assertions.assertNull(utils.getNewCellStyle());
+        try (HSSFWorkbook book = new HSSFWorkbook()) {
+            utils.setWb(book);
+            utils.initCellStyles(TableProperties.getInstance(null));
+            final HSSFCellStyle style = utils.getNewCellStyle();
+            utils.addCellStyle("currency", style);
+            Assertions.assertSame(style, utils.getStyle("currency"));
+            final ExcelHssfView view = new ExcelHssfView();
+            view.setWb(book);
+            final TableModel model = new TableModel(TableProperties.getInstance(null), "", null);
+            view.setModel(model);
+            Assertions.assertSame(model, view.getModel());
+            Assertions.assertNotNull(view.createRowStyle(book, 0, null));
+            for (final ExcelUtils.CellFormatTypes type : ExcelUtils.CellFormatTypes.values()) {
+                Assertions.assertNotNull(utils.getStyle(type.name().toLowerCase(java.util.Locale.ROOT)));
+            }
+        }
     }
 }

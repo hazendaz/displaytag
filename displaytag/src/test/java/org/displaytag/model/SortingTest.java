@@ -10,6 +10,8 @@ import java.text.Collator;
 import java.util.List;
 import java.util.Locale;
 
+import org.apache.commons.beanutils2.ConvertUtils;
+import org.apache.commons.beanutils2.Converter;
 import org.displaytag.decorator.TableDecorator;
 import org.displaytag.properties.TableProperties;
 import org.displaytag.test.NumberComparator;
@@ -37,6 +39,7 @@ class SortingTest {
         Assertions.assertEquals(0, comparator.compare(new Cell("Café"), new Cell("CAFE")));
         Assertions.assertTrue(comparator.compare(new Cell(2), new Cell(10)) < 0);
         Assertions.assertTrue(comparator.compare(new Cell(2), 1) > 0);
+        Assertions.assertThrows(ClassCastException.class, () -> comparator.compare(new Cell("2"), new Cell(2)));
         Assertions.assertTrue(comparator.compare(Cell.EMPTY_CELL, new Cell(1)) < 0);
         Assertions.assertTrue(comparator.compare(new Cell(1), Cell.EMPTY_CELL) > 0);
     }
@@ -109,5 +112,47 @@ class SortingTest {
         Assertions.assertEquals(0, comparator.compare(null, null));
         Assertions.assertTrue(comparator.compare(null, 1) < 0);
         Assertions.assertEquals(0, comparator.compare(2, 2.0));
+    }
+
+    /**
+     * Numeric strings use application number converter.
+     */
+    @Test
+    void numericStringsUseApplicationNumberConverter() {
+        // BeanUtils stores converters per context loader. Keep these registrations local to the test.
+        final Thread thread = Thread.currentThread();
+        final ClassLoader original = thread.getContextClassLoader();
+        try {
+            thread.setContextClassLoader(new ClassLoader(original) {
+            });
+            ConvertUtils.register(new Converter<Number>() {
+                @Override
+                public <R> R convert(final Class<R> type, final Object value) {
+                    return type.cast(Double.valueOf(value.toString()));
+                }
+            }, Number.class);
+            final NumberComparator comparator = new NumberComparator();
+            Assertions.assertTrue(comparator.compare("10", "2") > 0);
+            Assertions.assertEquals(0, comparator.compare("2.5", 2.5));
+        } finally {
+            thread.setContextClassLoader(original);
+        }
+    }
+
+    /**
+     * Old decorator without row styling still renders row.
+     */
+    @Test
+    void oldDecoratorWithoutRowStylingStillRendersRow() {
+        final TableModel model = new TableModel(TableProperties.getInstance(null), "UTF-8", null);
+        model.setTableDecorator(new TableDecorator() {
+            @Override
+            public String addRowClass() {
+                throw new NoSuchMethodError("addRowClass");
+            }
+        });
+        final Row row = new Row("item", 0);
+        model.addRow(row);
+        Assertions.assertTrue(row.getOpenTag().stripLeading().startsWith("<tr"));
     }
 }

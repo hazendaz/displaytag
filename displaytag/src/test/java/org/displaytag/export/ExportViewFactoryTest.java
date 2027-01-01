@@ -2,18 +2,25 @@
  * SPDX-License-Identifier: MIT
  * See LICENSE file for details.
  *
- * Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+ * Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
  */
 package org.displaytag.export;
+
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.Logger;
 
 import java.lang.reflect.Field;
 
 import org.displaytag.exception.WrappedRuntimeException;
+import org.displaytag.model.HeaderCell;
 import org.displaytag.model.TableModel;
 import org.displaytag.properties.MediaTypeEnum;
 import org.displaytag.properties.TableProperties;
+import org.displaytag.test.DebugLogging;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.slf4j.LoggerFactory;
 
 /**
  * Tests for {@link ExportViewFactory}.
@@ -57,7 +64,15 @@ class ExportViewFactoryTest {
     @Test
     void testGetViewWrapsInstantiationFailure() throws Exception {
         resetSingleton();
-        final ExportViewFactory factory = ExportViewFactory.getInstance();
+        final Logger logger = (Logger) LoggerFactory.getLogger(ExportViewFactory.class);
+        final Level original = logger.getLevel();
+        final ExportViewFactory factory;
+        try {
+            logger.setLevel(Level.WARN);
+            factory = ExportViewFactory.getInstance();
+        } finally {
+            logger.setLevel(original);
+        }
 
         FlakyExportView.failOnConstruct = false;
         factory.registerExportView("flaky-view", FlakyExportView.class.getName());
@@ -205,5 +220,65 @@ class ExportViewFactoryTest {
          */
         public AbstractTestExportView() {
         }
+    }
+
+    /**
+     * Missing optional dependency does not prevent other registrations.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    @ExtendWith(DebugLogging.class)
+    void missingOptionalDependencyDoesNotPreventOtherRegistrations() throws Exception {
+        resetSingleton();
+        final ExportViewFactory factory = ExportViewFactory.getInstance();
+        final int before = MediaTypeEnum.getSize();
+        factory.registerExportView("missing-library", UnavailableExport.class.getName());
+        Assertions.assertNull(MediaTypeEnum.fromName("missing-library"));
+        Assertions.assertEquals(before, MediaTypeEnum.getSize());
+        Assertions.assertSame(MediaTypeEnum.CSV, MediaTypeEnum.fromIntegerCode(MediaTypeEnum.CSV.getCode()));
+    }
+
+    /**
+     * The Class UnavailableExport.
+     */
+    public static class UnavailableExport extends TestExportView {
+        static {
+            requireOptionalLibrary();
+        }
+
+        /**
+         * Instantiates a new unavailable export.
+         */
+        public UnavailableExport() {
+        }
+
+        /**
+         * Require optional library.
+         */
+        private static void requireOptionalLibrary() {
+            throw new NoClassDefFoundError("Optional export library unavailable");
+        }
+    }
+
+    /**
+     * Base view falls back to property name and omits row suffix.
+     */
+    @Test
+    void baseViewFallsBackToPropertyNameAndOmitsRowSuffix() {
+        final TableModel model = new TableModel(TableProperties.getInstance(null), "UTF-8", null);
+        final HeaderCell header = new HeaderCell() {
+            @Override
+            public String getTitle() {
+                return null;
+            }
+        };
+        header.setBeanPropertyName("price");
+        model.addColumnHeader(header);
+        final TestExportView view = new TestExportView();
+        view.setParameters(model, true, true, false);
+        Assertions.assertEquals("Price,", view.doHeaders());
+        Assertions.assertFalse(view.outputPage());
     }
 }

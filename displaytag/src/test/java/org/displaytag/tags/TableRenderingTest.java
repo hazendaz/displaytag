@@ -7,13 +7,18 @@
 package org.displaytag.tags;
 
 import jakarta.servlet.jsp.JspTagException;
+import jakarta.servlet.jsp.JspWriter;
 import jakarta.servlet.jsp.tagext.Tag;
 
+import java.io.IOException;
+import java.io.StringWriter;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.displaytag.exception.ExportException;
+import org.displaytag.exception.WrappedRuntimeException;
 import org.displaytag.export.CsvView;
 import org.displaytag.export.ExportView;
 import org.displaytag.model.Cell;
@@ -22,12 +27,14 @@ import org.displaytag.model.TableModel;
 import org.displaytag.pagination.SimplePaginatedList;
 import org.displaytag.properties.MediaTypeEnum;
 import org.displaytag.properties.SortOrderEnum;
-import org.displaytag.render.TableTotaler;
 import org.displaytag.test.KnownValue;
+import org.displaytag.util.DefaultRequestHelper;
 import org.displaytag.util.ParamEncoder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
+import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.mock.web.MockJspWriter;
 import org.springframework.mock.web.MockPageContext;
 
 /**
@@ -85,6 +92,7 @@ class TableRenderingTest {
         page.getRequest().setAttribute("count", 10);
         final TableTag table = table(page);
         table.setNameString("rows");
+        Assertions.assertEquals("rows", table.getName());
         table.setSizeObjectName("count");
         table.setPagesize(1);
         table.setPartialList(true);
@@ -202,6 +210,7 @@ class TableRenderingTest {
             column.doEndTag();
         }
         final TableFooterTag footer = new TableFooterTag();
+        footer.setShowAsLastRow(true);
         footer.setParent(table);
         footer.setPageContext(page);
         footer.doStartTag();
@@ -291,14 +300,14 @@ class TableRenderingTest {
         table.setProperty("css.table", "");
         table.setProperty("export.banner.placement", "both");
         table.setProperty("basic.empty.showtable", "true");
-        table.setProperty("totaler", TableTotaler.class.getName());
+        table.setProperty("totaler", "");
         final TableModel model = table.getTableModel();
         Assertions.assertTrue(table.getTotals().isEmpty());
         table.doEndTag();
         final String html = page.getContentAsString();
         Assertions.assertFalse(html.contains("class=\"table\""), html);
         Assertions.assertFalse(html.contains("exportlinks"), html);
-        Assertions.assertNotNull(model.getTotaler());
+        Assertions.assertNull(model.getTotaler());
     }
 
     /**
@@ -460,5 +469,175 @@ class TableRenderingTest {
         Assertions.assertEquals(1, table.getTableModel().getNumberOfColumns());
         Assertions.assertEquals(2, table.getTableModel().getRowListFull().get(0).getCellList().size());
         Assertions.assertEquals("primary", header.getHeaderAttributes().get("class").toString());
+    }
+
+    /**
+     * Export reports failure to clear jsp buffer.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void exportReportsFailureToClearJspBuffer() throws Exception {
+        final MockPageContext page = new MockPageContext() {
+            @Override
+            public JspWriter getOut() {
+                return new MockJspWriter(new StringWriter()) {
+                    @Override
+                    public void clearBuffer() throws IOException {
+                        throw new IOException("Already flushed");
+                    }
+                };
+            }
+        };
+        final TableTag table = table(page);
+        table.setItems(List.of());
+        table.doStartTag();
+        Assertions.assertThrows(ExportException.class, () -> table.writeExport(new CsvView()));
+    }
+
+    /**
+     * Export reports failure to write response.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void exportReportsFailureToWriteResponse() throws Exception {
+        final IOException closed = new IOException("Closed");
+        final MockPageContext page = new MockPageContext() {
+            @Override
+            public JspWriter getOut() {
+                return new MockJspWriter(new StringWriter()) {
+                    @Override
+                    public void write(final String text) throws IOException {
+                        throw closed;
+                    }
+                };
+            }
+        };
+        final MockHttpServletRequest request = (MockHttpServletRequest) page.getRequest();
+        request.setParameter(new ParamEncoder("data").encodeParameterName(TableTagParameters.PARAMETER_EXPORTTYPE),
+                String.valueOf(MediaTypeEnum.CSV.getCode()));
+        final TableTag table = table(page);
+        table.setItems(List.of(new KnownValue()));
+        table.doStartTag();
+        final WrappedRuntimeException failure = Assertions.assertThrows(WrappedRuntimeException.class, table::doEndTag);
+        Assertions.assertSame(closed, failure.getCause());
+    }
+
+    /**
+     * The Class BrokenRow.
+     */
+    public static class BrokenRow {
+        /**
+         * Instantiates a new broken row.
+         */
+        public BrokenRow() {
+        }
+
+        /**
+         * Gets the value.
+         *
+         * @return the value
+         */
+        public String getValue() {
+            throw new IllegalArgumentException("unavailable");
+        }
+
+        @Override
+        public String toString() {
+            return "Fallback row";
+        }
+    }
+
+    /**
+     * Failed automatic bean description renders row text.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void failedAutomaticBeanDescriptionRendersRowText() throws Exception {
+        final MockPageContext page = new MockPageContext();
+        final TableTag table = table(page);
+        table.setItems(List.of(new BrokenRow()));
+        table.doStartTag();
+        table.doEndTag();
+        Assertions.assertTrue(page.getContentAsString().contains("Fallback row"), page.getContentAsString());
+    }
+
+    /**
+     * Export preserves explicit charset and handles unspecified response encoding.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void exportPreservesExplicitCharsetAndHandlesUnspecifiedResponseEncoding() throws Exception {
+        for (final String encoding : new String[] { null, "ISO-8859-1" }) {
+            final MockHttpServletResponse response = new MockHttpServletResponse() {
+                @Override
+                public String getCharacterEncoding() {
+                    return encoding;
+                }
+            };
+            final MockPageContext page = new MockPageContext(null, new MockHttpServletRequest(), response);
+            final TableTag table = table(page);
+            table.setItems(List.of());
+            table.doStartTag();
+            final CsvView csv = new CsvView() {
+                @Override
+                public String getMimeType() {
+                    return "text/csv; charset=UTF-8";
+                }
+            };
+            csv.setParameters(table.getTableModel(), true, false, false);
+            table.writeExport(csv);
+            Assertions.assertEquals("text/csv; charset=UTF-8", response.getContentType());
+        }
+    }
+
+    /**
+     * Href initialization before iteration preserves table parameters.
+     */
+    @Test
+    void hrefInitializationBeforeIterationPreservesTableParameters() {
+        final MockPageContext page = new MockPageContext();
+        final TableTag table = table(page);
+        final MockHttpServletRequest request = (MockHttpServletRequest) page.getRequest();
+        request.setParameter("other", "ignored");
+        final String key = new ParamEncoder("data").encodeParameterName("page");
+        request.setParameter(key, "3");
+        table.setExcludedParams("*");
+        table.initHref(new DefaultRequestHelper(request, new MockHttpServletResponse()));
+        Assertions.assertEquals(1, table.getBaseHref().getParameterMap().size());
+        Assertions.assertArrayEquals(new String[] { "3" }, table.getBaseHref().getParameterMap().get(key));
+    }
+
+    /**
+     * Length alone limits included rows without media attribute.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void lengthAloneLimitsIncludedRowsWithoutMediaAttribute() throws Exception {
+        final MockPageContext page = new MockPageContext();
+        final TableTag table = table(page);
+        table.setItems(List.of(new KnownValue(), new KnownValue()));
+        table.setLength(1);
+        table.doStartTag();
+        page.removeAttribute(TableTag.PAGE_ATTRIBUTE_MEDIA);
+        final ColumnTag column = new ColumnTag();
+        column.setPageContext(page);
+        column.setParent(table);
+        column.setProperty("ant");
+        column.doStartTag();
+        column.doEndTag();
+        Assertions.assertTrue(table.isIncludedRow());
+        table.doAfterBody();
+        Assertions.assertFalse(table.isIncludedRow());
+        Assertions.assertEquals(1, table.getTableModel().getNumberOfColumns());
     }
 }

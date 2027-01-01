@@ -6,6 +6,8 @@
  */
 package org.displaytag.filter;
 
+import jakarta.servlet.WriteListener;
+
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
@@ -16,11 +18,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockFilterConfig;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.web.servlet.mvc.Controller;
 
 /**
  * The Class ExportResponseTest.
  */
-@org.junit.jupiter.api.extension.ExtendWith(org.displaytag.test.DebugLogging.class)
 class ExportResponseTest {
 
     /**
@@ -92,6 +94,7 @@ class ExportResponseTest {
      *             the exception
      */
     @Test
+    @org.junit.jupiter.api.extension.ExtendWith(org.displaytag.test.DebugLogging.class)
     void filterHonorsBufferConfigurationAndPassesThroughNormalRequests() throws Exception {
         for (final String setting : new String[] { "TRUE", "false" }) {
             final ResponseOverrideFilter filter = new ResponseOverrideFilter();
@@ -110,6 +113,7 @@ class ExportResponseTest {
                 res.getWriter().write("fallback");
             });
             Assertions.assertEquals("fallback", response.getContentAsString());
+            filter.destroy();
         }
     }
 
@@ -164,5 +168,52 @@ class ExportResponseTest {
             Assertions.assertEquals(type == null ? 4 : "café".getBytes(StandardCharsets.UTF_8).length,
                     response.getContentLength());
         }
+    }
+
+    /**
+     * Buffered stream remains synchronous and resettable.
+     */
+    @Test
+    void bufferedStreamRemainsSynchronousAndResettable() {
+        final SimpleServletOutputStream stream = new SimpleServletOutputStream();
+        stream.setWriteListener(new WriteListener() {
+            @Override
+            public void onWritePossible() {
+                Assertions.fail("Unexpected asynchronous write");
+            }
+
+            @Override
+            public void onError(final Throwable cause) {
+                Assertions.fail(cause);
+            }
+        });
+        Assertions.assertFalse(stream.isReady());
+        stream.write('A');
+        Assertions.assertEquals("A", stream.toString());
+        stream.reset();
+        Assertions.assertEquals("", stream.toString());
+    }
+
+    /**
+     * Spring interceptor returns buffered attachment instead of page.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void springInterceptorReturnsBufferedAttachmentInsteadOfPage() throws Exception {
+        final MockHttpServletRequest request = new MockHttpServletRequest();
+        final MockHttpServletResponse response = new MockHttpServletResponse();
+        request.setParameter(TableTagParameters.PARAMETER_EXPORTING, "1");
+        final Controller handler = (req, res) -> {
+            res.setContentType("text/html");
+            res.getWriter().write("Page");
+            req.setAttribute(TableTag.FILTER_CONTENT_OVERRIDE_BODY, Map.of(TableTagParameters.BEAN_BODY, "Export",
+                    TableTagParameters.BEAN_FILENAME, "list.csv", TableTagParameters.BEAN_CONTENTTYPE, "text/csv"));
+            return null;
+        };
+        Assertions.assertFalse(new DisplayTagSpringInterceptor().preHandle(request, response, handler));
+        Assertions.assertEquals("Export", response.getContentAsString());
+        Assertions.assertEquals("attachment; filename=\"list.csv\"", response.getHeader("Content-Disposition"));
     }
 }
