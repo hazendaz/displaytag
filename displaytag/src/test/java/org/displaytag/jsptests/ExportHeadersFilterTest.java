@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * See LICENSE file for details.
  *
- * Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+ * Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
  */
 package org.displaytag.jsptests;
 
@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 /**
  * Tests removal of no-cache headers.
  */
+@org.junit.jupiter.api.extension.ExtendWith(org.displaytag.test.DebugLogging.class)
 class ExportHeadersFilterTest extends ExportHeadersTest {
 
     /**

@@ -12,14 +12,27 @@ import java.util.Comparator;
 import java.util.List;
 
 import org.displaytag.exception.InvalidTagAttributeValueException;
+import org.displaytag.exception.MissingAttributeException;
 import org.displaytag.exception.TagStructureException;
 import org.displaytag.properties.MediaTypeEnum;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockPageContext;
 
+/**
+ * The Class TagValidationTest.
+ */
 class TagValidationTest {
 
+    /**
+     * Instantiates a new tag validation test.
+     */
+    TagValidationTest() {
+    }
+
+    /**
+     * Child tags require table.
+     */
     @Test
     void childTagsRequireTable() {
         Assertions.assertThrows(TagStructureException.class, new ColumnTag()::doStartTag);
@@ -29,6 +42,12 @@ class TagValidationTest {
         }
     }
 
+    /**
+     * Csv only content is skipped in html.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void csvOnlyContentIsSkippedInHtml() throws Exception {
         final MockPageContext page = new MockPageContext();
@@ -48,6 +67,9 @@ class TagValidationTest {
         Assertions.assertNull(footer.getSupportedMedia());
     }
 
+    /**
+     * Invalid sort order is rejected.
+     */
     @Test
     void invalidSortOrderIsRejected() {
         Assertions.assertThrows(InvalidTagAttributeValueException.class,
@@ -56,12 +78,24 @@ class TagValidationTest {
                 () -> new ColumnTag().setDefaultorder("unknown"));
     }
 
+    /**
+     * The Class AbstractComparator.
+     */
     public abstract static class AbstractComparator implements Comparator<Object> {
+        /**
+         * Instantiates a new abstract comparator.
+         */
         public AbstractComparator() {
         }
     }
 
+    /**
+     * The Class BrokenComparator.
+     */
     public static class BrokenComparator extends AbstractComparator {
+        /**
+         * Instantiates a new broken comparator.
+         */
         public BrokenComparator() {
             throw new IllegalStateException();
         }
@@ -72,6 +106,9 @@ class TagValidationTest {
         }
     }
 
+    /**
+     * Comparator configuration reports construction failures.
+     */
     @Test
     void comparatorConfigurationReportsConstructionFailures() {
         final ColumnTag column = new ColumnTag();
@@ -84,10 +121,75 @@ class TagValidationTest {
                 java.lang.reflect.InvocationTargetException.class);
     }
 
+    /**
+     * Assert comparator failure.
+     *
+     * @param column
+     *            the column
+     * @param name
+     *            the name
+     * @param cause
+     *            the cause
+     */
     private static void assertComparatorFailure(final ColumnTag column, final String name, final Class<?> cause) {
         final RuntimeException failure = Assertions.assertThrows(RuntimeException.class,
                 () -> column.setComparator(name));
         Assertions.assertInstanceOf(cause, failure.getCause());
         Assertions.assertTrue(failure.getMessage().contains(name));
+    }
+
+    /**
+     * Property requires table and value.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void propertyRequiresTableAndValue() throws Exception {
+        final SetPropertyTag property = new SetPropertyTag();
+        property.setName("paging.banner.full");
+        Assertions.assertThrows(TagStructureException.class, property::doStartTag);
+        final MockPageContext page = new MockPageContext();
+        final TableTag table = new TableTag();
+        table.setPageContext(page);
+        table.setItems(List.of("item"));
+        table.doStartTag();
+        property.setParent(table);
+        property.setPageContext(page);
+        property.doStartTag();
+        Assertions.assertThrows(MissingAttributeException.class, property::doEndTag);
+    }
+
+    /**
+     * Empty caption and footer without media do not set content.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void emptyCaptionAndFooterWithoutMediaDoNotSetContent() throws Exception {
+        final MockPageContext page = new MockPageContext();
+        final TableTag table = new TableTag();
+        table.setPageContext(page);
+        table.setItems(List.of("item"));
+        table.doStartTag();
+        page.removeAttribute(TableTag.PAGE_ATTRIBUTE_MEDIA);
+        for (final Tag tag : List.of(new CaptionTag(), new TableFooterTag())) {
+            tag.setPageContext(page);
+            tag.setParent(table);
+            tag.doStartTag();
+            Assertions.assertEquals(Tag.EVAL_PAGE, tag.doEndTag());
+        }
+        Assertions.assertNull(table.getTableModel().getCaption());
+        Assertions.assertNull(table.getTableModel().getFooter());
+    }
+
+    /**
+     * Missing ids cannot be scripting variables.
+     */
+    @Test
+    void missingIdsCannotBeScriptingVariables() {
+        Assertions.assertFalse(TableTagExtraInfo.isJavaId(null));
+        Assertions.assertFalse(TableTagExtraInfo.isJavaId(""));
     }
 }

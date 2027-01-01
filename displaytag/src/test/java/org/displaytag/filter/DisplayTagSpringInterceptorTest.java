@@ -19,6 +19,7 @@ import org.springframework.web.servlet.mvc.Controller;
 /**
  * The Class DisplayTagSpringInterceptorTest.
  */
+@org.junit.jupiter.api.extension.ExtendWith(org.displaytag.test.DebugLogging.class)
 class DisplayTagSpringInterceptorTest {
 
     /**
@@ -46,6 +47,12 @@ class DisplayTagSpringInterceptorTest {
         interceptor.afterCompletion(request, response, new Object(), null);
     }
 
+    /**
+     * Export writes controller response and stops dispatch.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void exportWritesControllerResponseAndStopsDispatch() throws Exception {
         for (final boolean buffer : new boolean[] { true, false }) {

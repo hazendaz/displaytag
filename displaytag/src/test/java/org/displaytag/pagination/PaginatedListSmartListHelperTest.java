@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: MIT
  * See LICENSE file for details.
  *
- * Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+ * Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
  */
 package org.displaytag.pagination;
 
@@ -12,12 +12,14 @@ import org.displaytag.model.Row;
 import org.displaytag.properties.SortOrderEnum;
 import org.displaytag.properties.TableProperties;
 import org.displaytag.util.DefaultHref;
+import org.displaytag.util.ParamEncoder;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 /**
  * Tests for {@link PaginatedListSmartListHelper}.
  */
+@org.junit.jupiter.api.extension.ExtendWith(org.displaytag.test.DebugLogging.class)
 class PaginatedListSmartListHelperTest {
 
     /**
@@ -185,6 +187,28 @@ class PaginatedListSmartListHelperTest {
         @Override
         public String getSearchId() {
             return "search";
+        }
+    }
+
+    /**
+     * Handles empty and out of range pages.
+     */
+    @Test
+    void handlesEmptyAndOutOfRangePages() {
+        Assertions.assertFalse(new ParamEncoder("table").isParameterEncoded(null));
+        final TableProperties props = TableProperties.getInstance(null);
+        final SmartListHelper empty = new SmartListHelper(List.of(), 0, 5, props, false);
+        empty.setCurrentPage(-2);
+        Assertions.assertEquals(0, empty.getFirstIndexForPage(-2));
+        Assertions.assertTrue(empty.getListForCurrentPage().isEmpty());
+        Assertions.assertFalse(empty.getSearchResultsSummary().isBlank());
+        Assertions.assertNotNull(empty.getPageNavigationBar(new DefaultHref("/"), "page"));
+        for (final int page : new int[] { 1, 3 }) {
+            final ExposedHelper helper = new ExposedHelper(new TestPaginatedList(page, 2, 5, List.of(new Row("a", 0))),
+                    props);
+            Assertions.assertEquals(4, helper.getFirstIndexForPage(7));
+            Assertions.assertEquals(4, helper.getLastIndexForPage(7));
+            Assertions.assertTrue(helper.getPageNavigationBar(new DefaultHref("/"), "page").contains("page=2"));
         }
     }
 }

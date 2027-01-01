@@ -19,6 +19,8 @@ import org.displaytag.export.DefaultPdfExportView;
 import org.displaytag.export.FopExportView;
 import org.displaytag.export.XmlTotalsWriter;
 import org.displaytag.export.excel.DefaultHssfExportView;
+import org.displaytag.model.Cell;
+import org.displaytag.model.Column;
 import org.displaytag.model.HeaderCell;
 import org.displaytag.model.Row;
 import org.displaytag.model.TableModel;
@@ -147,6 +149,12 @@ public class TableTotalerTest {
 
     }
 
+    /**
+     * Spreadsheet merges caption and footer across all columns.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void spreadsheetMergesCaptionAndFooterAcrossAllColumns() throws Exception {
         final TableModel model = this.getModel();
@@ -167,6 +175,12 @@ public class TableTotalerTest {
         }
     }
 
+    /**
+     * Pdf includes caption and footer.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void pdfIncludesCaptionAndFooter() throws Exception {
         final TableModel model = this.getModel();
@@ -183,6 +197,12 @@ public class TableTotalerTest {
         }
     }
 
+    /**
+     * Spreadsheet recognizes formatted numbers.
+     *
+     * @throws Exception
+     *             the exception
+     */
     @Test
     void spreadsheetRecognizesFormattedNumbers() throws Exception {
         try (HSSFWorkbook book = new HSSFWorkbook()) {
@@ -194,6 +214,9 @@ public class TableTotalerTest {
         }
     }
 
+    /**
+     * Group change resets subtotal and preserves grand total.
+     */
     @Test
     void groupChangeResetsSubtotalAndPreservesGrandTotal() {
         final TableModel model = this.getModel();
@@ -219,5 +242,30 @@ public class TableTotalerTest {
         Assertions.assertTrue(last.contains("$4.0"), last);
         Assertions.assertTrue(last.contains("Grand total"), last);
         Assertions.assertTrue(last.contains("$11.0"), last);
+    }
+
+    /**
+     * Totals ignore missing and empty values but reject text.
+     */
+    @Test
+    void totalsIgnoreMissingAndEmptyValuesButRejectText() {
+        final TableModel model = new TableModel(TableProperties.getInstance(null), "", null);
+        final HeaderCell header = new HeaderCell();
+        header.setTitle("Amount");
+        header.setTotaled(true);
+        model.addColumnHeader(header);
+        for (final Object value : new Object[] { null, "", 2, 3 }) {
+            final Row row = new Row(value, model.getRowListFull().size());
+            row.addCell(new Cell(value));
+            model.addRow(row);
+        }
+        final TableTotaler totals = new TableTotaler();
+        totals.init(model);
+        Assertions.assertEquals(5.0, totals.getTotalForList(model.getRowListFull(), header.getColumnNumber()));
+        Assertions.assertEquals(2, totals.add(null, 2, null));
+        Assertions.assertEquals("", totals.formatTotal(header, null));
+        Assertions.assertEquals("n/a", totals.formatTotal(header, "n/a"));
+        final Column column = new Column(header, new Cell("text"), model.getRowListFull().get(0));
+        Assertions.assertThrows(UnsupportedOperationException.class, () -> totals.add(column, null, "text"));
     }
 }

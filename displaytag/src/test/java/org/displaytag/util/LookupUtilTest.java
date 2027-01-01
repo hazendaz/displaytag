@@ -2,10 +2,11 @@
  * SPDX-License-Identifier: MIT
  * See LICENSE file for details.
  *
- * Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+ * Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
  */
 package org.displaytag.util;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,7 @@ import org.springframework.mock.web.MockPageContext;
 /**
  * Tests for {@link LookupUtil}.
  */
+@org.junit.jupiter.api.extension.ExtendWith(org.displaytag.test.DebugLogging.class)
 class LookupUtilTest {
 
     /**
@@ -176,5 +178,56 @@ class LookupUtilTest {
         public String getValue() {
             return this.value;
         }
+    }
+
+    /**
+     * The Class Directory.
+     */
+    public static class Directory {
+        /**
+         * Instantiates a new directory.
+         */
+        public Directory() {
+        }
+
+        /**
+         * Get entry.
+         *
+         * @param key
+         *            the key
+         *
+         * @return the map
+         */
+        public Map<String, String> getEntry(final String key) {
+            return Map.of("name", key);
+        }
+
+        /**
+         * Gets the entries.
+         *
+         * @return the entries
+         */
+        public List<Map<String, String>> getEntries() {
+            return List.of(Map.of("name", "first"));
+        }
+    }
+
+    /**
+     * Nested lookups preserve dots inside map keys.
+     *
+     * @throws Exception
+     *             the exception
+     */
+    @Test
+    void nestedLookupsPreserveDotsInsideMapKeys() throws Exception {
+        final Directory directory = new Directory();
+        Assertions.assertEquals("a.b", LookupUtil.getBeanProperty(directory, "entry(a.b).name"));
+        Assertions.assertEquals("first", LookupUtil.getProperty(directory, "entries[0].name"));
+        Assertions.assertEquals("key",
+                LookupUtil.getProperty(new HashMap<>(Map.of("dir", directory)), "dir.entry(key).name"));
+        Assertions.assertEquals("literal", LookupUtil.getProperty(Map.of("end)", "literal"), "end)"));
+        Assertions.assertThrows(IllegalArgumentException.class,
+                () -> LookupUtil.getIndexedProperty(directory, "entries["));
+        Assertions.assertThrows(NoSuchMethodException.class, () -> LookupUtil.getIndexedProperty(directory, "[0]"));
     }
 }
