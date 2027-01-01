@@ -4,7 +4,7 @@
     SPDX-License-Identifier: MIT
     See LICENSE file for details.
 
-    Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+    Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
 
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -31,7 +31,7 @@
         <tomcat.version>11.0.30</tomcat.version>
 
         <!-- Jacoco minimum code coverage -->
-        <jacoco.minimum.coverage>0.75</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.79</jacoco.minimum.coverage>
 
         <!-- Automatic Module Name -->
         <module.name>org.displaytag</module.name>

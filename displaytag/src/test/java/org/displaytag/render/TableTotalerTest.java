@@ -2,15 +2,23 @@
  * SPDX-License-Identifier: MIT
  * See LICENSE file for details.
  *
- * Copyright 2002-2026 Fabrizio Giustina, the Displaytag team
+ * Copyright 2002-2027 Fabrizio Giustina, the Displaytag team
  */
 package org.displaytag.render;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.nio.file.Files;
+import java.util.List;
 
+import org.apache.poi.hssf.usermodel.HSSFWorkbook;
+import org.displaytag.decorator.DisplaytagColumnDecorator;
+import org.displaytag.decorator.TotalTableDecorator;
+import org.displaytag.export.DefaultPdfExportView;
 import org.displaytag.export.FopExportView;
 import org.displaytag.export.XmlTotalsWriter;
+import org.displaytag.export.excel.DefaultHssfExportView;
 import org.displaytag.model.HeaderCell;
 import org.displaytag.model.Row;
 import org.displaytag.model.TableModel;
@@ -19,7 +27,11 @@ import org.displaytag.test.KnownValue;
 import org.displaytag.util.HtmlAttributeMap;
 import org.displaytag.util.MultipleHtmlAttribute;
 import org.displaytag.util.TagConstants;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.openpdf.text.pdf.PdfReader;
+import org.openpdf.text.pdf.parser.PdfTextExtractor;
+import org.springframework.mock.web.MockPageContext;
 import org.xmlunit.assertj3.XmlAssert;
 
 /**
@@ -133,5 +145,79 @@ public class TableTotalerTest {
         // so, GroupTotal[] = getGroups(colNumber) for colNumber = 1 gives GroupTotal[a],GroupTotal[b]
         // for colNumber = 2 gives GroupTotal[a:b],GroupTotal[a:ba],GroupTotal[b:b]
 
+    }
+
+    @Test
+    void spreadsheetMergesCaptionAndFooterAcrossAllColumns() throws Exception {
+        final TableModel model = this.getModel();
+        model.setCaption("Sales");
+        model.setFooter("End of report");
+        final DefaultHssfExportView view = new DefaultHssfExportView();
+        view.setParameters(model, true, true, false);
+        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+        view.doExport(out);
+        try (HSSFWorkbook book = new HSSFWorkbook(new ByteArrayInputStream(out.toByteArray()))) {
+            final var sheet = book.getSheetAt(0);
+            Assertions.assertEquals("Sales", sheet.getRow(0).getCell(0).getStringCellValue());
+            Assertions.assertEquals("End of report",
+                    sheet.getRow(sheet.getLastRowNum()).getCell(0).getStringCellValue());
+            Assertions.assertEquals("A1:D1", sheet.getMergedRegion(0).formatAsString());
+            Assertions.assertEquals(sheet.getLastRowNum(),
+                    sheet.getMergedRegion(sheet.getNumMergedRegions() - 1).getFirstRow());
+        }
+    }
+
+    @Test
+    void pdfIncludesCaptionAndFooter() throws Exception {
+        final TableModel model = this.getModel();
+        model.setCaption("Sales");
+        model.setFooter("End of report");
+        final DefaultPdfExportView view = new DefaultPdfExportView();
+        view.setParameters(model, true, true, false);
+        final ByteArrayOutputStream out = new ByteArrayOutputStream();
+        view.doExport(out);
+        try (PdfReader reader = new PdfReader(out.toByteArray())) {
+            final String text = new PdfTextExtractor(reader).getTextFromPage(1);
+            Assertions.assertTrue(text.contains("Sales"), text);
+            Assertions.assertTrue(text.contains("End of report"), text);
+        }
+    }
+
+    @Test
+    void spreadsheetRecognizesFormattedNumbers() throws Exception {
+        try (HSSFWorkbook book = new HSSFWorkbook()) {
+            final HssfTableWriter writer = new HssfTableWriter(book);
+            Assertions.assertTrue(writer.isNumber("$1,200.50"));
+            Assertions.assertTrue(writer.isNumber("42%"));
+            Assertions.assertFalse(writer.isNumber(null));
+            Assertions.assertFalse(writer.isNumber("unknown"));
+        }
+    }
+
+    @Test
+    void groupChangeResetsSubtotalAndPreservesGrandTotal() {
+        final TableModel model = this.getModel();
+        final List<Row> rows = model.getRowListFull();
+        model.getHeaderCellList().get(3)
+                .setColumnDecorators(new DisplaytagColumnDecorator[] { (value, page, media) -> "$" + value });
+        final TotalTableDecorator totals = new TotalTableDecorator();
+        totals.setSubtotalLabel("Subtotal for {0}");
+        totals.setTotalLabel("Grand total");
+        totals.init(new MockPageContext(), rows, model);
+        for (int i = 0; i < 3; i++) {
+            totals.initRow(rows.get(i).getObject(), i, i);
+            Assertions.assertNull(totals.startRow());
+            Assertions.assertEquals("", totals.finishRow());
+        }
+        totals.initRow(rows.get(3).getObject(), 3, 3);
+        final String first = totals.startRow();
+        Assertions.assertTrue(first.contains("Subtotal for ant"), first);
+        Assertions.assertTrue(first.contains("$7.0"), first);
+        Assertions.assertTrue(first.contains("right rowish"), first);
+        final String last = totals.finishRow();
+        Assertions.assertTrue(last.contains("Subtotal for bee"), last);
+        Assertions.assertTrue(last.contains("$4.0"), last);
+        Assertions.assertTrue(last.contains("Grand total"), last);
+        Assertions.assertTrue(last.contains("$11.0"), last);
     }
 }
